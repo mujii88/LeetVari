@@ -4,6 +4,7 @@ import (
 	"backend_clone/engine"
 	"encoding/json"
 	"net/http"
+	"backend_clone/db"
 )
 
 type SubmitRequest struct {
@@ -49,6 +50,12 @@ func StartWorker(workerName string) {
 
 func get_testbench(id int) string {
 
-	return ""
+	var testbench string
 
+	query:="SELECT testbench FROM Problems WHERE id=$1"
+	err:=db.DB.QueryRow(query,id).Scan(&testbench)
+	if err!=nil{
+		return ""
+	}
+	return testbench
 }
