@@ -85,18 +85,18 @@ func StartWorker(workerName string) {
 }
 
 func updateUserStats(userID int, status string) {
-	updateTotalQuery := "UPDATE users SET total_submissions = total_submissions + 1 WHERE id = $1"
+	updateTotalQuery := "UPDATE Users SET total_submissions = total_submissions + 1 WHERE id = $1"
 	db.DB.Exec(updateTotalQuery, userID)
 
 	if status == "Accepted" {
-		updateSolvedQuery := "UPDATE users SET problems_solved = problems_solved + 1 WHERE id = $1"
+		updateSolvedQuery := "UPDATE Users SET problems_solved = problems_solved + 1 WHERE id = $1"
 		db.DB.Exec(updateSolvedQuery, userID)
 	}
 }
 
 func get_testbench(id int) string {
 	var testbench string
-	query := "SELECT testbench FROM problems WHERE id=$1"
+	query := "SELECT testbench FROM Problems WHERE id=$1"
 	err := db.DB.QueryRow(query, id).Scan(&testbench)
 	if err != nil {
 		return ""
