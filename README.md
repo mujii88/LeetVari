@@ -17,7 +17,7 @@ The whole point: you shouldn't need a full FPGA toolchain on your machine just t
 ## How it works
 
 ```
-User submits code
+User logs in (Google OAuth)
        │
        ▼
 ┌─────────────┐     ┌────────────────────────────────────┐
@@ -31,7 +31,8 @@ User submits code
        ▼                            ▼
 ┌─────────────┐              JSON response
 │ PostgreSQL  │              with verdict +
-│ (problems,  │              synthesis stats
+│ (users,     │              synthesis stats
+│  problems,  │
 │  testbench) │
 └─────────────┘
 ```
@@ -42,8 +43,10 @@ Each submission goes through three stages. If compilation fails, you get the err
 
 ```
 backend/
-├── main.go              # starts db, workers, http server
+├── main.go              # starts db, workers, routes, http server
 ├── Dockerfile           # sandbox image (iverilog + yosys)
+├── auth/
+│   └── auth.go          # google oauth login, jwt generation
 ├── db/
 │   └── db_init.go       # postgres connection
 ├── engine/
@@ -65,6 +68,8 @@ Set up your `.env`:
 
 ```
 DATABASE_URL=postgres://user:password@localhost:5432/leetvari?sslmode=disable
+JWT_SECRET=your_jwt_secret_here
+GOOGLE_CLIENT_ID=your_google_client_id_here
 ```
 
 Build the sandbox and spin up workers:
@@ -86,7 +91,26 @@ go run main.go
 
 ## API
 
-**POST** `/submit`
+### POST `/login`
+
+Send a Google ID token, get back a JWT.
+
+```bash
+curl -X POST http://localhost:8080/login \
+  -H "Content-Type: application/json" \
+  -d '{"token": "<google_id_token>"}'
+```
+
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "message": "Welcome John!"
+}
+```
+
+### POST `/submit`
+
+Submit Verilog code for evaluation.
 
 ```bash
 curl -X POST http://localhost:8080/submit \
@@ -129,7 +153,7 @@ If it doesn't compile:
 | `Accepted` | Tests passed, synthesis metrics included |
 | `WRONG_ANSWER` | Ran fine but output didn't have the pass marker |
 | `Compile Error` | iverilog couldn't compile it |
-| `TIme Limit Exceed` | Simulation took longer than 5 seconds |
+| `Time Limit Exceeded` | Simulation took longer than 5 seconds |
 | `Run time error` | vvp crashed |
 | `INTERNAL_ERROR` | Something broke on our end (yosys, file I/O, etc.) |
 
@@ -141,11 +165,10 @@ If it doesn't compile:
 - [x] Synthesis metrics from yosys
 - [x] PostgreSQL for problems and testbenches
 - [x] Docker sandboxing
-- [ ] Auth
+- [x] Google OAuth login
+- [x] JWT authentication
+- [x] CORS middleware
 - [ ] Frontend (code editor, problem viewer)
-- [ ] Leaderboard
-- [ ] WebSocket for live updates
-- [ ] VHDL / SystemVerilog support
 
 ---
 
