@@ -1,48 +1,215 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#181820"/>
-      <stop offset="100%" style="stop-color:#1e1e2e"/>
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16162a"/>
     </linearGradient>
-
-    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="1.5" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <linearGradient id="editorBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#282c34"/>
+      <stop offset="100%" style="stop-color:#21252b"/>
+    </linearGradient>
+    <linearGradient id="barFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f89f1b"/>
+      <stop offset="100%" style="stop-color:#e8850a"/>
+    </linearGradient>
+    <clipPath id="editorClip"><rect x="40" y="55" width="370" height="215" rx="0"/></clipPath>
+    <clipPath id="barClip"><rect x="530" y="198" width="190" height="10" rx="5"/></clipPath>
   </defs>
 
-  <!-- bg -->
-  <rect width="900" height="280" fill="url(#bg)" rx="12"/>
+  <!-- Background -->
+  <rect width="900" height="320" fill="url(#bg)" rx="10"/>
 
-  <!-- subtle waveform running across the middle -->
-  <g transform="translate(0, 175)" opacity="0.12">
-    <polyline points="0,20 30,20 30,0 60,0 60,20 80,20 80,0 130,0 130,20 150,20 150,0 170,0 170,20 200,20 200,0 250,0 250,20 260,20 260,0 290,0 290,20 320,20 320,0 360,0 360,20 380,20 380,0 430,0 430,20 450,20 450,0 480,0 480,20 510,20 510,0 560,0 560,20 580,20 580,0 610,0 610,20 650,20 650,0 700,0 700,20 720,20 720,0 750,0 750,20 790,20 790,0 840,0 840,20 870,20 870,0 900,0"
-      fill="none" stroke="#d4a053" stroke-width="1.5"/>
+  <!-- ==================== LEFT: CODE EDITOR ==================== -->
+
+  <!-- Editor window frame -->
+  <rect x="35" y="30" width="380" height="260" rx="8" fill="url(#editorBg)" stroke="#333846" stroke-width="1"/>
+
+  <!-- Title bar -->
+  <rect x="35" y="30" width="380" height="28" rx="8" fill="#21252b"/>
+  <rect x="35" y="50" width="380" height="8" fill="#21252b"/>
+  <!-- Window dots -->
+  <circle cx="53" cy="44" r="5" fill="#e06c75" opacity="0.8"/>
+  <circle cx="70" cy="44" r="5" fill="#e5c07b" opacity="0.8"/>
+  <circle cx="87" cy="44" r="5" fill="#98c379" opacity="0.8"/>
+  <!-- Filename tab -->
+  <text x="225" y="48" text-anchor="middle" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="10" fill="#5c6370">solution.v</text>
+
+  <!-- Code content area -->
+  <g clip-path="url(#editorClip)">
+
+    <!-- Line numbers gutter -->
+    <rect x="40" y="55" width="28" height="215" fill="#1e2127"/>
+    <text font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="10" fill="#4b5263" text-anchor="right">
+      <tspan x="62" y="78">1</tspan>
+      <tspan x="62" y="94">2</tspan>
+      <tspan x="62" y="110">3</tspan>
+      <tspan x="62" y="126">4</tspan>
+      <tspan x="62" y="142">5</tspan>
+      <tspan x="62" y="158">6</tspan>
+      <tspan x="62" y="174">7</tspan>
+      <tspan x="62" y="190">8</tspan>
+      <tspan x="62" y="206">9</tspan>
+    </text>
+
+    <!-- Line 1: module and_gate( -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.15s" begin="0.6s" fill="freeze"/>
+      <text x="75" y="78" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="11">
+        <tspan fill="#c678dd">module </tspan><tspan fill="#61afef">and_gate</tspan><tspan fill="#abb2bf">(</tspan>
+      </text>
+    </g>
+
+    <!-- Line 2: input a, -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.15s" begin="1.1s" fill="freeze"/>
+      <text x="90" y="94" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="11">
+        <tspan fill="#c678dd">input </tspan><tspan fill="#e06c75">wire </tspan><tspan fill="#abb2bf">a,</tspan>
+      </text>
+    </g>
+
+    <!-- Line 3: input b, -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.15s" begin="1.5s" fill="freeze"/>
+      <text x="90" y="110" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="11">
+        <tspan fill="#c678dd">input </tspan><tspan fill="#e06c75">wire </tspan><tspan fill="#abb2bf">b,</tspan>
+      </text>
+    </g>
+
+    <!-- Line 4: output y -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.15s" begin="1.9s" fill="freeze"/>
+      <text x="90" y="126" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="11">
+        <tspan fill="#c678dd">output </tspan><tspan fill="#e06c75">wire </tspan><tspan fill="#abb2bf">y</tspan>
+      </text>
+    </g>
+
+    <!-- Line 5: ); -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.15s" begin="2.2s" fill="freeze"/>
+      <text x="75" y="142" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="11" fill="#abb2bf">);</text>
+    </g>
+
+    <!-- Line 6: (blank) -->
+
+    <!-- Line 7: assign y = a & b; -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.15s" begin="2.6s" fill="freeze"/>
+      <text x="90" y="174" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="11">
+        <tspan fill="#c678dd">assign </tspan><tspan fill="#abb2bf">y = a </tspan><tspan fill="#56b6c2">&amp;</tspan><tspan fill="#abb2bf"> b;</tspan>
+      </text>
+    </g>
+
+    <!-- Line 8: (blank) -->
+
+    <!-- Line 9: endmodule -->
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.15s" begin="3.0s" fill="freeze"/>
+      <text x="75" y="206" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="11" fill="#c678dd">endmodule</text>
+    </g>
+
+    <!-- Blinking cursor -->
+    <rect x="75" y="68" width="1.5" height="13" fill="#528bff">
+      <!-- Cursor blinks -->
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+      <!-- Cursor moves down with each line typed -->
+      <animate attributeName="y" values="68;68;84;84;100;100;116;116;132;132;164;164;196;196" dur="3.5s" keyTimes="0;0.17;0.17;0.31;0.31;0.43;0.43;0.54;0.54;0.63;0.63;0.74;0.74;1" fill="freeze"/>
+    </rect>
+
   </g>
 
-  <!-- second waveform, offset -->
-  <g transform="translate(0, 195)" opacity="0.07">
-    <polyline points="0,0 20,0 20,16 70,16 70,0 90,0 90,16 110,16 110,0 160,0 160,16 180,16 180,0 220,0 220,16 270,16 270,0 300,0 300,16 330,16 330,0 380,0 380,16 400,16 400,0 450,0 450,16 490,16 490,0 520,0 520,16 560,16 560,0 600,0 600,16 640,16 640,0 680,0 680,16 710,16 710,0 760,0 760,16 800,16 800,0 850,0 850,16 900,16"
-      fill="none" stroke="#8a8a9a" stroke-width="1"/>
-  </g>
+  <!-- ==================== RIGHT: BRANDING + EVAL ==================== -->
 
   <!-- Title -->
-  <text x="450" y="95" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" fill="#e8e8ed" letter-spacing="-1" filter="url(#soft)">
-    LeetVari
-  </text>
+  <text x="620" y="95" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="44" font-weight="700" fill="#ececf1" letter-spacing="-0.5">LeetVari</text>
 
   <!-- Tagline -->
-  <text x="450" y="135" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#8a8a9a" font-weight="400" letter-spacing="1.5">
-    competitive programming for hardware designers
-  </text>
+  <text x="620" y="125" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" fill="#7a7a8c" letter-spacing="0.5">competitive programming for hardware</text>
 
-  <!-- Small accent line under tagline -->
-  <line x1="385" y1="152" x2="515" y2="152" stroke="#d4a053" stroke-width="1.5" opacity="0.5">
-    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="4s" repeatCount="indefinite"/>
+  <!-- Small accent under tagline -->
+  <line x1="565" y1="138" x2="675" y2="138" stroke="#f89f1b" stroke-width="1.2" opacity="0.35">
+    <animate attributeName="opacity" values="0.2;0.45;0.2" dur="4s" repeatCount="indefinite"/>
   </line>
 
-  <!-- Bottom text -->
-  <text x="450" y="250" text-anchor="middle" font-family="'SF Mono', 'Fira Code', 'Courier New', monospace" font-size="11" fill="#555566" letter-spacing="2">
-    verilog · go · docker · yosys
-  </text>
+  <!-- ====== Evaluation sequence (starts after code is typed) ====== -->
+
+  <!-- "Evaluating..." label -->
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="3.8s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" dur="0.3s" begin="7.0s" fill="freeze"/>
+    <text x="530" y="185" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="10" fill="#7a7a8c">Evaluating...</text>
+  </g>
+
+  <!-- Progress bar background -->
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.2s" begin="3.8s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" dur="0.3s" begin="7.0s" fill="freeze"/>
+    <rect x="530" y="198" width="190" height="10" rx="5" fill="#2a2a3e"/>
+  </g>
+
+  <!-- Progress bar fill -->
+  <g opacity="0" clip-path="url(#barClip)">
+    <animate attributeName="opacity" from="0" to="1" dur="0.1s" begin="3.8s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0" dur="0.3s" begin="7.0s" fill="freeze"/>
+    <rect x="530" y="198" width="0" height="10" rx="5" fill="url(#barFill)">
+      <animate attributeName="width" from="0" to="190" dur="3s" begin="3.9s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Stage labels appearing sequentially -->
+  <g font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="9.5">
+    <!-- Compiling... -->
+    <text x="530" y="228" fill="#5c6370" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.2s" begin="4.0s" fill="freeze"/>
+      <animate attributeName="fill" from="#5c6370" to="#98c379" dur="0.2s" begin="4.9s" fill="freeze"/>
+      <animate attributeName="opacity" from="1" to="0" dur="0.3s" begin="7.0s" fill="freeze"/>
+      ✓ compiled
+    </text>
+    <!-- Simulating... -->
+    <text x="600" y="228" fill="#5c6370" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.2s" begin="5.0s" fill="freeze"/>
+      <animate attributeName="fill" from="#5c6370" to="#98c379" dur="0.2s" begin="5.9s" fill="freeze"/>
+      <animate attributeName="opacity" from="1" to="0" dur="0.3s" begin="7.0s" fill="freeze"/>
+      ✓ simulated
+    </text>
+    <!-- Synthesizing... -->
+    <text x="680" y="228" fill="#5c6370" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.2s" begin="6.0s" fill="freeze"/>
+      <animate attributeName="fill" from="#5c6370" to="#98c379" dur="0.2s" begin="6.7s" fill="freeze"/>
+      <animate attributeName="opacity" from="1" to="0" dur="0.3s" begin="7.0s" fill="freeze"/>
+      ✓ synth
+    </text>
+  </g>
+
+  <!-- ====== ACCEPTED result ====== -->
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="7.2s" fill="freeze"/>
+
+    <!-- Result box -->
+    <rect x="530" y="170" width="190" height="52" rx="8" fill="#1a2e1a" stroke="#2cbb5d" stroke-width="1" opacity="0.6"/>
+
+    <!-- Accepted text -->
+    <text x="625" y="202" text-anchor="middle" font-family="'Segoe UI',system-ui,sans-serif" font-size="20" font-weight="700" fill="#2cbb5d">Accepted</text>
+  </g>
+
+  <!-- ====== Metrics fading in ====== -->
+  <g opacity="0" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="9.5">
+    <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="7.8s" fill="freeze"/>
+
+    <text x="535" y="245" fill="#5c6370">wires: <tspan fill="#abb2bf">4</tspan></text>
+    <text x="605" y="245" fill="#5c6370">cells: <tspan fill="#abb2bf">1</tspan></text>
+    <text x="675" y="245" fill="#5c6370">mem: <tspan fill="#abb2bf">0</tspan></text>
+
+    <text x="535" y="260" fill="#5c6370">bits: <tspan fill="#abb2bf">4</tspan></text>
+    <text x="605" y="260" fill="#5c6370">procs: <tspan fill="#abb2bf">0</tspan></text>
+    <text x="675" y="260" fill="#5c6370">pub: <tspan fill="#abb2bf">4</tspan></text>
+  </g>
+
+  <!-- ==================== BOTTOM TECH LABELS ==================== -->
+  <text x="620" y="300" text-anchor="middle" font-family="'SF Mono','Fira Code','Consolas',monospace" font-size="9" fill="#3a3a4c" letter-spacing="3">verilog · go · docker · yosys</text>
+
+  <!-- Subtle corner accents -->
+  <path d="M 2 18 L 2 2 L 18 2" fill="none" stroke="#f89f1b" stroke-width="1" opacity="0.15"/>
+  <path d="M 882 2 L 898 2 L 898 18" fill="none" stroke="#f89f1b" stroke-width="1" opacity="0.15"/>
+  <path d="M 2 302 L 2 318 L 18 318" fill="none" stroke="#f89f1b" stroke-width="1" opacity="0.15"/>
+  <path d="M 882 318 L 898 318 L 898 302" fill="none" stroke="#f89f1b" stroke-width="1" opacity="0.15"/>
 </svg>
