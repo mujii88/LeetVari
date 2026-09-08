@@ -79,7 +79,7 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 func getOrCreateUser(email, name string) (int, error) {
 	var id int
 	query := `
-		INSERT INTO users (email, name) 
+		INSERT INTO Users (email, name) 
 		VALUES ($1, $2) 
 		ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name 
 		RETURNING id;
