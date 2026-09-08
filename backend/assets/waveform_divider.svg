@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 30" width="600" height="30">
+  <line x1="100" y1="15" x2="500" y2="15" stroke="#d4a053" stroke-width="0.5" opacity="0.25"/>
+  <circle cx="300" cy="15" r="2" fill="#d4a053" opacity="0.4">
+    <animate attributeName="opacity" values="0.2;0.5;0.2" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>

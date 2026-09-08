@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#181820"/>
+      <stop offset="100%" style="stop-color:#1e1e2e"/>
+    </linearGradient>
+
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- bg -->
+  <rect width="900" height="280" fill="url(#bg)" rx="12"/>
+
+  <!-- subtle waveform running across the middle -->
+  <g transform="translate(0, 175)" opacity="0.12">
+    <polyline points="0,20 30,20 30,0 60,0 60,20 80,20 80,0 130,0 130,20 150,20 150,0 170,0 170,20 200,20 200,0 250,0 250,20 260,20 260,0 290,0 290,20 320,20 320,0 360,0 360,20 380,20 380,0 430,0 430,20 450,20 450,0 480,0 480,20 510,20 510,0 560,0 560,20 580,20 580,0 610,0 610,20 650,20 650,0 700,0 700,20 720,20 720,0 750,0 750,20 790,20 790,0 840,0 840,20 870,20 870,0 900,0"
+      fill="none" stroke="#d4a053" stroke-width="1.5"/>
+  </g>
+
+  <!-- second waveform, offset -->
+  <g transform="translate(0, 195)" opacity="0.07">
+    <polyline points="0,0 20,0 20,16 70,16 70,0 90,0 90,16 110,16 110,0 160,0 160,16 180,16 180,0 220,0 220,16 270,16 270,0 300,0 300,16 330,16 330,0 380,0 380,16 400,16 400,0 450,0 450,16 490,16 490,0 520,0 520,16 560,16 560,0 600,0 600,16 640,16 640,0 680,0 680,16 710,16 710,0 760,0 760,16 800,16 800,0 850,0 850,16 900,16"
+      fill="none" stroke="#8a8a9a" stroke-width="1"/>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="95" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" fill="#e8e8ed" letter-spacing="-1" filter="url(#soft)">
+    LeetVari
+  </text>
+
+  <!-- Tagline -->
+  <text x="450" y="135" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#8a8a9a" font-weight="400" letter-spacing="1.5">
+    competitive programming for hardware designers
+  </text>
+
+  <!-- Small accent line under tagline -->
+  <line x1="385" y1="152" x2="515" y2="152" stroke="#d4a053" stroke-width="1.5" opacity="0.5">
+    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="4s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Bottom text -->
+  <text x="450" y="250" text-anchor="middle" font-family="'SF Mono', 'Fira Code', 'Courier New', monospace" font-size="11" fill="#555566" letter-spacing="2">
+    verilog · go · docker · yosys
+  </text>
+</svg>
