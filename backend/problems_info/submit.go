@@ -1,0 +1,5 @@
+package problemsinfo
+
+func SubmitCode() {
+
+}
