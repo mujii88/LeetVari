@@ -23,8 +23,6 @@ func main() {
 	fmt.Println("3 Background workers started...")
 
 	http.HandleFunc("/submit",problemsinfo.SubmitCode)
-
-	
 	fmt.Println("LeetVari backend running on port 8080...")
 	if err := http.ListenAndServe(":8080", nil); err != nil {
 		log.Fatal("Server crashed: ", err)
