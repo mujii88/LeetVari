@@ -52,7 +52,7 @@ func get_testbench(id int) string {
 
 	var testbench string
 
-	query:="SELECT testbench FROM problems WHERE id=$1"
+	query:="SELECT testbench FROM Problems WHERE id=$1"
 	err:=db.DB.QueryRow(query,id).Scan(&testbench)
 	if err!=nil{
 		return ""
