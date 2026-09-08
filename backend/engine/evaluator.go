@@ -110,7 +110,7 @@ func Evaluate(code string , testbench string , workerName string) Result {
 
 		if ctx.Err()==context.DeadlineExceeded{
 			return Result{
-				Status: "TIme Limit Exceed",
+				Status: "Time Limit Exceeded",
 
 			}
 		}

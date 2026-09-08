@@ -5,7 +5,6 @@ import (
 	"errors"
 	"os"
 
-	"github.com/joho/godotenv"
 	_ "github.com/lib/pq"
 )
 
@@ -18,12 +17,6 @@ type DB_conn struct {
 }
 
 func Dbinit() DB_conn {
-
-	if err:=godotenv.Load(); err!=nil{
-		return DB_conn {
-			Error: err,
-		}
-	}
 
 	connStr:=os.Getenv("DATABASE_URL")
 	if connStr == "" {

@@ -46,8 +46,15 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	email := payload.Claims["email"].(string)
-	name := payload.Claims["name"].(string)
+	email, ok := payload.Claims["email"].(string)
+	if !ok || email == "" {
+		http.Error(w, "Missing email in Google token", http.StatusBadRequest)
+		return
+	}
+	name, ok := payload.Claims["name"].(string)
+	if !ok {
+		name = email // fallback to email if name is missing
+	}
 
 	userID, err := getOrCreateUser(email, name)
 	if err != nil {
@@ -85,7 +92,7 @@ func getOrCreateUser(email, name string) (int, error) {
 }
 
 func generateJWT(userID int, email string) (string, error) {
-	jwtSecretKey := []byte(os.Getenv("JWT_SECRET_KEY"))
+	jwtSecretKey := []byte(os.Getenv("JWT_SECRET"))
 	if len(jwtSecretKey) == 0 {
 		jwtSecretKey = []byte("default_fallback_secret_key_change_in_production")
 	}
