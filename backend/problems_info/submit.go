@@ -22,7 +22,7 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 
 	var req SubmitRequest
 
-	if err := json.Decoder(r.Body).Decode(&req); err != nil {
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request", http.StatusBadRequest)
 		return
 	}
@@ -48,6 +48,7 @@ func StartWorker(workerName string) {
 }
 
 func get_testbench(id int) string {
+
 	return ""
 
 }
