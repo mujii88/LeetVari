@@ -3,6 +3,7 @@ package auth
 import (
 	"context"
 	"encoding/json"
+	"log"
 	"net/http"
 	"os"
 	"time"
@@ -94,6 +95,7 @@ func getOrCreateUser(email, name string) (int, error) {
 func generateJWT(userID int, email string) (string, error) {
 	jwtSecretKey := []byte(os.Getenv("JWT_SECRET"))
 	if len(jwtSecretKey) == 0 {
+		log.Println("WARNING: JWT_SECRET not set, using fallback key — do NOT use in production")
 		jwtSecretKey = []byte("default_fallback_secret_key_change_in_production")
 	}
 

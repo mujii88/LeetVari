@@ -2,9 +2,11 @@ package problemsinfo
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 
 	"backend_clone/db"
 	"backend_clone/engine"
@@ -53,7 +55,12 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	secureUserID := int(claims["user_id"].(float64))
+	userIDFloat, ok := claims["user_id"].(float64)
+	if !ok {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+	secureUserID := int(userIDFloat)
 
 	var req SubmitRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -64,7 +71,13 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 	req.UserId = secureUserID
 	req.Result = make(chan engine.Result, 1)
 
-	JOB_Channel <- req
+	select {
+	case JOB_Channel <- req:
+		// job queued successfully
+	case <-time.After(10 * time.Second):
+		http.Error(w, "Server busy, try again later", http.StatusServiceUnavailable)
+		return
+	}
 
 	response := <-req.Result
 
@@ -75,31 +88,39 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 
 func StartWorker(workerName string) {
 	for job := range JOB_Channel {
-		tb := get_testbench(job.Id)
+		tb, err := get_testbench(job.Id)
+		if err != nil {
+			job.Result <- engine.Result{Status: "Error", Error: "Problem not found", Output: ""}
+			continue
+		}
 		result := engine.Evaluate(job.Code, tb, workerName)
-		
+
 		updateUserStats(job.UserId, result.Status)
-		
+
 		job.Result <- result
 	}
 }
 
 func updateUserStats(userID int, status string) {
 	updateTotalQuery := "UPDATE Users SET total_submissions = total_submissions + 1 WHERE id = $1"
-	db.DB.Exec(updateTotalQuery, userID)
+	if _, err := db.DB.Exec(updateTotalQuery, userID); err != nil {
+		log.Printf("Failed to update total_submissions for user %d: %v", userID, err)
+	}
 
 	if status == "Accepted" {
 		updateSolvedQuery := "UPDATE Users SET problems_solved = problems_solved + 1 WHERE id = $1"
-		db.DB.Exec(updateSolvedQuery, userID)
+		if _, err := db.DB.Exec(updateSolvedQuery, userID); err != nil {
+			log.Printf("Failed to update problems_solved for user %d: %v", userID, err)
+		}
 	}
 }
 
-func get_testbench(id int) string {
+func get_testbench(id int) (string, error) {
 	var testbench string
 	query := "SELECT testbench FROM Problems WHERE id=$1"
 	err := db.DB.QueryRow(query, id).Scan(&testbench)
 	if err != nil {
-		return ""
+		return "", err
 	}
-	return testbench
+	return testbench, nil
 }

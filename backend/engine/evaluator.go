@@ -17,7 +17,7 @@ type Result struct {
 	Status  string `json:"status"`
 	Output string `json:"output"`
 	Error string `json:"error,omitempty"`
-	Metrices Metric `json:"metrics,omitempty"`
+	Metrics Metric `json:"metrics,omitempty"`
 
 }
 
@@ -165,7 +165,7 @@ func Evaluate(code string , testbench string , workerName string) Result {
 		return Result{
 			Status:   "Accepted",
 			Output:   cleanoutput,
-			Metrices: finalMetrics,
+			Metrics: finalMetrics,
 		}
 
 		
