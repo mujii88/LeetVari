@@ -39,9 +39,9 @@ func main() {
 	}
 	fmt.Println("Database connection successful")
 
-	go problemsinfo.StartWorker("worker1")
-	go problemsinfo.StartWorker("worker2")
-	go problemsinfo.StartWorker("worker3")
+	go problemsinfo.StartWorker("leetvari-worker-1")
+	go problemsinfo.StartWorker("leetvari-worker-2")
+	go problemsinfo.StartWorker("leetvari-worker-3")
 	fmt.Println("3 Background workers started...")
 
 	http.HandleFunc("/submit", corsMiddleware(problemsinfo.SubmitCode))
