@@ -211,17 +211,6 @@ function Navbar({
 
       {/* Right — Theme toggle + Avatar */}
       <div className="flex flex-1 items-center justify-end gap-3">
-        {/* Streak / progress ring placeholder */}
-        <div
-          className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium tabular-nums"
-          style={{
-            background: "var(--lv-accent-soft)",
-            color: "var(--lv-accent)",
-          }}
-        >
-          <Zap className="size-3" />3 day streak
-        </div>
-
         {/* Theme toggle */}
         <button
           onClick={cycleTheme}
@@ -1018,7 +1007,6 @@ function OutputPanel({
   const tabs = [
     { key: "testcases", label: "Testcases" },
     { key: "result", label: "Result" },
-    { key: "log", label: "Log" },
   ];
 
   // Test vectors
@@ -1315,22 +1303,6 @@ function OutputPanel({
                 </pre>
               </div>
             )}
-          </div>
-        )}
-
-        {/* LOG TAB */}
-        {activeTab === "log" && (
-          <div className="p-4">
-            <pre
-              className="whitespace-pre-wrap font-mono text-[13px] leading-relaxed"
-              style={{
-                color: terminalOutput.startsWith("Error:")
-                  ? "var(--lv-danger)"
-                  : "var(--lv-text-2)",
-              }}
-            >
-              {terminalOutput || "No logs yet."}
-            </pre>
           </div>
         )}
       </div>
