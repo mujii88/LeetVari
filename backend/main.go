@@ -46,8 +46,8 @@ func main() {
 
 	http.HandleFunc("/submit", corsMiddleware(problemsinfo.SubmitCode))
 	http.HandleFunc("/login", corsMiddleware(auth.LoginHandler))
-	fmt.Println("LeetVari backend running on port 8080...")
-	if err := http.ListenAndServe(":8080", nil); err != nil {
+	fmt.Println("LeetVari backend running on port 80...")
+	if err := http.ListenAndServe(":80", nil); err != nil {
 		log.Fatal("Server crashed: ", err)
 	}
 }
