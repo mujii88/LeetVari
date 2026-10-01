@@ -15,6 +15,7 @@ type DB_conn struct {
 }
 
 func Dbinit() DB_conn {
+export { cn } from "cn";
 
 	connStr := os.Getenv("DATABASE_URL")
 	if connStr == "" {
