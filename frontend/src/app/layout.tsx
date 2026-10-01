@@ -30,7 +30,11 @@ export const metadata: Metadata = {
     "Practice Verilog and SystemVerilog problems with an integrated code editor and instant feedback.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"
