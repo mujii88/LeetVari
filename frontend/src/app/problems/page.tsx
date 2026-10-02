@@ -1,0 +1,173 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ThemeProvider, useTheme } from "@/components/theme-provider";
+import { Sun, Moon, Loader2, ChevronLeft } from "lucide-react";
+
+type Problem = {
+  id: number;
+  title: string;
+  difficulty: string;
+};
+
+export default function ProblemsPage() {
+  return (
+    <ThemeProvider defaultTheme="dark">
+      <ProblemsContent />
+    </ThemeProvider>
+  );
+}
+
+function ProblemsContent() {
+  const { theme, setTheme } = useTheme();
+  const [problems, setProblems] = useState<Problem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const cycleTheme = () => {
+    if (theme === "dark") setTheme("light");
+    else if (theme === "light") setTheme("system");
+    else setTheme("dark");
+  };
+
+  const themeIcon =
+    theme === "dark" ? <Moon className="size-4" /> : <Sun className="size-4" />;
+  const themeLabel =
+    theme === "dark" ? "Dark" : theme === "light" ? "Light" : "System";
+
+  useEffect(() => {
+    async function fetchProblems() {
+      try {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/problems`);
+        if (!response.ok) {
+          throw new Error("Failed to fetch problems");
+        }
+        const data = await response.json();
+        setProblems(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProblems();
+  }, []);
+
+  return (
+    <main className="flex h-screen flex-col overflow-hidden text-sm">
+      <header
+        className="flex shrink-0 items-center gap-4 px-4 py-3"
+        style={{
+          background: "var(--bg-panel)",
+          borderBottom: "1px solid var(--lv-border)",
+        }}
+      >
+        <Link
+          href="/"
+          className="btn-press flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors focus-ring"
+          style={{
+            color: "var(--lv-text-2)",
+            background: "var(--bg-raised)",
+            border: "1px solid var(--lv-border)",
+          }}
+        >
+          <ChevronLeft className="size-4" />
+          Back to Editor
+        </Link>
+        <div className="font-bold tracking-tight ml-2" style={{ color: "var(--lv-text)", fontSize: 16 }}>
+          LeetVari Problems
+        </div>
+
+        <div className="flex flex-1 items-center justify-end gap-3">
+          <button
+            onClick={cycleTheme}
+            className="btn-press flex items-center justify-center rounded-md focus-ring"
+            style={{
+              width: 32,
+              height: 32,
+              background: "var(--bg-raised)",
+              color: "var(--lv-text-2)",
+              border: "1px solid var(--lv-border)",
+            }}
+            aria-label={`Switch theme (current: ${themeLabel})`}
+            title={`Theme: ${themeLabel}`}
+          >
+            {themeIcon}
+          </button>
+        </div>
+      </header>
+
+      <div
+        className="flex-1 overflow-y-auto p-8"
+        style={{ background: "var(--bg-app)" }}
+      >
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-3xl font-bold mb-8" style={{ color: "var(--lv-text)" }}>
+            Problems list
+          </h1>
+
+          {loading && (
+            <div className="flex items-center justify-center p-12">
+              <Loader2 className="size-8 animate-spin" style={{ color: "var(--lv-accent)" }} />
+            </div>
+          )}
+
+          {error && (
+            <div className="p-4 rounded-lg text-center" style={{ background: "rgba(239, 68, 68, 0.1)", color: "#ef4444" }}>
+              {error}
+            </div>
+          )}
+
+          {!loading && !error && problems.length > 0 && (
+            <div
+              className="rounded-xl overflow-hidden"
+              style={{ border: "1px solid var(--lv-border)", background: "var(--bg-panel)" }}
+            >
+              <table className="w-full text-left" style={{ borderCollapse: "collapse" }}>
+                <thead>
+                  <tr style={{ borderBottom: "1px solid var(--lv-border-strong)" }}>
+                    <th className="p-4 font-semibold" style={{ color: "var(--lv-text-2)" }}>ID</th>
+                    <th className="p-4 font-semibold" style={{ color: "var(--lv-text-2)" }}>Title</th>
+                    <th className="p-4 font-semibold" style={{ color: "var(--lv-text-2)" }}>Difficulty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {problems.map((prob, index) => (
+                    <tr
+                      key={prob.id}
+                      className="group cursor-pointer transition-colors"
+                      style={{
+                        borderBottom: index < problems.length - 1 ? "1px solid var(--lv-border)" : "none",
+                      }}
+                    >
+                      <td className="p-4 align-middle" style={{ color: "var(--lv-text-2)" }}>
+                        {prob.id}
+                      </td>
+                      <td className="p-4 align-middle font-medium" style={{ color: "var(--lv-text)" }}>
+                        <Link href={`/?id=${prob.id}`} className="hover:underline flex-1 block">
+                          {prob.title}
+                        </Link>
+                      </td>
+                      <td className="p-4 align-middle">
+                        <span className={`badge-${prob.difficulty.toLowerCase()} inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold`}>
+                          {prob.difficulty}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {!loading && !error && problems.length === 0 && (
+            <div className="text-center p-12" style={{ color: "var(--lv-text-3)" }}>
+              No problems found.
+            </div>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

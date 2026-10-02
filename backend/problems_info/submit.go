@@ -61,6 +61,40 @@ func GetProblem(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(problem)
 }
 
+type ProblemSummary struct {
+	Id         int    `json:"id"`
+	Title      string `json:"title"`
+	Difficulty string `json:"difficulty"`
+}
+
+func GetAllProblems(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	query := "SELECT id, title, difficulty FROM Problems ORDER BY id ASC"
+	rows, err := db.DB.Query(query)
+	if err != nil {
+		http.Error(w, "Database error", http.StatusInternalServerError)
+		return
+	}
+	defer rows.Close()
+
+	var problems []ProblemSummary
+	for rows.Next() {
+		var p ProblemSummary
+		if err := rows.Scan(&p.Id, &p.Title, &p.Difficulty); err != nil {
+			continue
+		}
+		problems = append(problems, p)
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(problems)
+}
+
 type SubmitRequest struct {
 	Code   string            `json:"code"`
 	Id     int               `json:"id"`

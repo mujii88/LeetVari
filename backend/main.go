@@ -44,6 +44,7 @@ func main() {
 	go problemsinfo.StartWorker("leetvari-worker-3")
 	fmt.Println("3 Background workers started...")
 
+	http.HandleFunc("/problems", corsMiddleware(problemsinfo.GetAllProblems))
 	http.HandleFunc("/problem", corsMiddleware(problemsinfo.GetProblem))
 	http.HandleFunc("/submit", corsMiddleware(problemsinfo.SubmitCode))
 	http.HandleFunc("/run", corsMiddleware(problemsinfo.RunCode))

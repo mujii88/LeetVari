@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, Suspense } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -105,8 +107,8 @@ function Navbar({
           </span>
         </div>
 
-        <button
-          onClick={() => alert("Problems list coming soon!")}
+        <Link
+          href="/problems"
           className="btn-press flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors focus-ring"
           style={{
             color: "var(--lv-text-2)",
@@ -117,8 +119,7 @@ function Navbar({
         >
           <FileCode2 className="size-3.5 opacity-60" />
           Problems
-          <ChevronDown className="size-3 opacity-50" />
-        </button>
+        </Link>
 
         {/* Prev / Next arrows */}
         <div className="flex items-center gap-1">
@@ -725,6 +726,9 @@ function OutputPanel({
    MAIN PAGE
    ═══════════════════════════════════════════════════════ */
 function HomeContent() {
+  const searchParams = useSearchParams();
+  const problemId = searchParams.get("id") || "1";
+
   const { theme } = useTheme();
   const [code, setCode] = useState<string | undefined>(DEFAULT_STARTER);
   const [starterCode, setStarterCode] = useState<string>(DEFAULT_STARTER);
@@ -742,7 +746,7 @@ function HomeContent() {
   useEffect(() => {
     const fetchProblem = async () => {
       try {
-        const res = await fetch(`${API_URL}/problem?id=1`);
+        const res = await fetch(`${API_URL}/problem?id=${problemId}`);
         if (!res.ok) throw new Error("Failed to fetch problem");
         const data = await res.json();
         setProblem(data);
@@ -755,7 +759,7 @@ function HomeContent() {
       }
     };
     fetchProblem();
-  }, []);
+  }, [problemId]);
 
   // Elaborate — POST /run (syntax check only)
   const handleRun = useCallback(async () => {
@@ -996,7 +1000,9 @@ function HomeContent() {
 export default function Home() {
   return (
     <ThemeProvider>
-      <HomeContent />
+      <Suspense fallback={<div className="flex h-screen items-center justify-center"><Loader2 className="size-8 animate-spin text-gray-500" /></div>}>
+        <HomeContent />
+      </Suspense>
     </ThemeProvider>
   );
 }
