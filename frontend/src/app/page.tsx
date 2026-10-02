@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   ResizablePanelGroup,
   ResizablePanel,
@@ -277,457 +279,6 @@ function TabBar({
 }
 
 /* ═══════════════════════════════════════════════════════
-   INTERFACE CODE BLOCK (collapsible, syntax-highlighted)
-   ═══════════════════════════════════════════════════════ */
-function InterfaceBlock() {
-  const [open, setOpen] = useState(true);
-  const [copied, setCopied] = useState(false);
-
-  const code = `module half_adder (
-  input  wire a,
-  input  wire b,
-  output wire sum,
-  output wire carry
-);`;
-
-  const handleCopy = useCallback(() => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }, [code]);
-
-  // Syntax highlight tokens
-  const highlighted = code.split("\n").map((line, i) => {
-    const parts: React.ReactNode[] = [];
-    let remaining = line;
-    let key = 0;
-
-    const tokenize = (text: string): React.ReactNode[] => {
-      const tokens: React.ReactNode[] = [];
-      const regex =
-        /\b(module|endmodule|assign|always|begin|end|if|else|case|endcase|for|while)\b|\b(input|output|wire|reg|integer|parameter|localparam|inout)\b|\b([a-zA-Z_]\w*)\b|(\(|\)|,|;)|(\s+)/g;
-      let match;
-      let lastIdx = 0;
-
-      while ((match = regex.exec(text)) !== null) {
-        if (match.index > lastIdx) {
-          tokens.push(
-            <span key={key++} style={{ color: "var(--lv-text)" }}>
-              {text.slice(lastIdx, match.index)}
-            </span>,
-          );
-        }
-        if (match[1]) {
-          // keyword
-          tokens.push(
-            <span
-              key={key++}
-              style={{ color: "var(--syn-keyword)", fontWeight: 600 }}
-            >
-              {match[0]}
-            </span>,
-          );
-        } else if (match[2]) {
-          // type / declaration
-          tokens.push(
-            <span key={key++} style={{ color: "var(--syn-type)" }}>
-              {match[0]}
-            </span>,
-          );
-        } else if (match[3]) {
-          // identifier
-          const isModuleName = i === 0 && match[3] === "half_adder";
-          tokens.push(
-            <span
-              key={key++}
-              style={{
-                color: isModuleName ? "var(--syn-module)" : "var(--lv-text)",
-              }}
-            >
-              {match[0]}
-            </span>,
-          );
-        } else if (match[4]) {
-          // punctuation
-          tokens.push(
-            <span key={key++} style={{ color: "var(--syn-operator)" }}>
-              {match[0]}
-            </span>,
-          );
-        } else {
-          tokens.push(<span key={key++}>{match[0]}</span>);
-        }
-        lastIdx = regex.lastIndex;
-      }
-      if (lastIdx < text.length) {
-        tokens.push(
-          <span key={key++} style={{ color: "var(--lv-text)" }}>
-            {text.slice(lastIdx)}
-          </span>,
-        );
-      }
-      return tokens;
-    };
-
-    return (
-      <div key={i} style={{ minHeight: 22 }}>
-        {tokenize(remaining)}
-      </div>
-    );
-  });
-
-  return (
-    <div>
-      <button
-        className="collapsible-trigger"
-        onClick={() => setOpen(!open)}
-        data-open={open}
-        aria-expanded={open}
-      >
-        <ChevronRightIcon className="size-3.5" />
-        <span className="section-label" style={{ margin: 0 }}>
-          Interface
-        </span>
-      </button>
-      {open && (
-        <div className="relative mt-1">
-          <pre
-            className="rounded-lg p-4 font-mono text-[13px] leading-relaxed overflow-x-auto"
-            style={{
-              background: "var(--bg-editor)",
-              border: "1px solid var(--lv-border)",
-            }}
-          >
-            {highlighted}
-          </pre>
-          <button
-            onClick={handleCopy}
-            className="btn-press absolute top-2 right-2 flex items-center justify-center rounded-md focus-ring"
-            style={{
-              width: 28,
-              height: 28,
-              background: "var(--bg-raised)",
-              color: copied ? "var(--lv-success)" : "var(--lv-text-3)",
-              border: "1px solid var(--lv-border)",
-            }}
-            aria-label="Copy interface code"
-          >
-            {copied ? (
-              <Check className="size-3.5" />
-            ) : (
-              <Copy className="size-3.5" />
-            )}
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════
-   TRUTH TABLE
-   ═══════════════════════════════════════════════════════ */
-function TruthTable() {
-  const inputs = ["a", "b"];
-  const outputs = ["sum", "carry"];
-  const rows = [
-    [0, 0, 0, 0],
-    [0, 1, 1, 0],
-    [1, 0, 1, 0],
-    [1, 1, 0, 1],
-  ];
-
-  return (
-    <div className="overflow-x-auto">
-      <table
-        className="truth-table w-full text-sm"
-        style={{ borderCollapse: "collapse" }}
-      >
-        <thead>
-          <tr style={{ borderBottom: "1px solid var(--lv-border-strong)" }}>
-            {inputs.map((name) => (
-              <th
-                key={name}
-                className="px-4 font-medium"
-                style={{
-                  height: 44,
-                  color: "var(--lv-text-2)",
-                  fontSize: 12,
-                  letterSpacing: "0.04em",
-                }}
-              >
-                {name}
-              </th>
-            ))}
-            {/* Vertical divider via border */}
-            {outputs.map((name, i) => (
-              <th
-                key={name}
-                className="px-4 font-medium"
-                style={{
-                  height: 44,
-                  color: "var(--lv-accent)",
-                  fontSize: 12,
-                  letterSpacing: "0.04em",
-                  borderLeft:
-                    i === 0 ? "1px solid var(--lv-border-strong)" : undefined,
-                }}
-              >
-                {name}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, ri) => (
-            <tr
-              key={ri}
-              style={{
-                borderBottom:
-                  ri < rows.length - 1
-                    ? "1px solid var(--lv-border)"
-                    : undefined,
-              }}
-            >
-              {row.map((val, ci) => (
-                <td
-                  key={ci}
-                  className={`px-4 ${val === 1 ? "truth-val-1" : "truth-val-0"}`}
-                  style={{
-                    height: 44,
-                    fontSize: 14,
-                    borderLeft:
-                      ci === inputs.length
-                        ? "1px solid var(--lv-border-strong)"
-                        : undefined,
-                  }}
-                >
-                  {val}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════
-   CIRCUIT SCHEMATIC (collapsible SVG)
-   ═══════════════════════════════════════════════════════ */
-function CircuitSchematic() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div>
-      <button
-        className="collapsible-trigger"
-        onClick={() => setOpen(!open)}
-        data-open={open}
-        aria-expanded={open}
-      >
-        <ChevronRightIcon className="size-3.5" />
-        <span className="section-label" style={{ margin: 0 }}>
-          Circuit
-        </span>
-      </button>
-      {open && (
-        <div
-          className="mt-1 rounded-lg p-6 flex justify-center"
-          style={{
-            background: "var(--bg-editor)",
-            border: "1px solid var(--lv-border)",
-          }}
-        >
-          <svg
-            width="340"
-            height="160"
-            viewBox="0 0 340 160"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {/* Input labels */}
-            <text
-              x="12"
-              y="52"
-              fontSize="13"
-              fontFamily="'JetBrains Mono', monospace"
-              fill="var(--lv-text-2)"
-            >
-              a
-            </text>
-            <text
-              x="12"
-              y="122"
-              fontSize="13"
-              fontFamily="'JetBrains Mono', monospace"
-              fill="var(--lv-text-2)"
-            >
-              b
-            </text>
-
-            {/* Input wires */}
-            <line
-              x1="28"
-              y1="48"
-              x2="100"
-              y2="48"
-              stroke="var(--lv-text-3)"
-              strokeWidth="1.5"
-            />
-            <line
-              x1="28"
-              y1="118"
-              x2="100"
-              y2="118"
-              stroke="var(--lv-text-3)"
-              strokeWidth="1.5"
-            />
-
-            {/* Wire split dots */}
-            <circle cx="64" cy="48" r="3" fill="var(--lv-accent)" />
-            <circle cx="64" cy="118" r="3" fill="var(--lv-accent)" />
-
-            {/* Split wires to XOR and AND */}
-            <line
-              x1="64"
-              y1="48"
-              x2="64"
-              y2="36"
-              stroke="var(--lv-text-3)"
-              strokeWidth="1.5"
-            />
-            <line
-              x1="64"
-              y1="36"
-              x2="100"
-              y2="36"
-              stroke="var(--lv-text-3)"
-              strokeWidth="1.5"
-            />
-            <line
-              x1="64"
-              y1="48"
-              x2="100"
-              y2="48"
-              stroke="var(--lv-text-3)"
-              strokeWidth="1.5"
-            />
-            <line
-              x1="64"
-              y1="118"
-              x2="64"
-              y2="106"
-              stroke="var(--lv-text-3)"
-              strokeWidth="1.5"
-            />
-            <line
-              x1="64"
-              y1="106"
-              x2="100"
-              y2="106"
-              stroke="var(--lv-text-3)"
-              strokeWidth="1.5"
-            />
-            <line
-              x1="64"
-              y1="118"
-              x2="100"
-              y2="118"
-              stroke="var(--lv-text-3)"
-              strokeWidth="1.5"
-            />
-
-            {/* XOR gate body */}
-            <rect
-              x="100"
-              y="24"
-              width="80"
-              height="40"
-              rx="6"
-              fill="var(--bg-raised)"
-              stroke="var(--lv-accent)"
-              strokeWidth="1.5"
-            />
-            <text
-              x="126"
-              y="50"
-              fontSize="13"
-              fontFamily="'JetBrains Mono', monospace"
-              fill="var(--lv-accent)"
-              fontWeight="600"
-            >
-              XOR
-            </text>
-
-            {/* AND gate body */}
-            <rect
-              x="100"
-              y="94"
-              width="80"
-              height="40"
-              rx="6"
-              fill="var(--bg-raised)"
-              stroke="var(--lv-success)"
-              strokeWidth="1.5"
-            />
-            <text
-              x="126"
-              y="120"
-              fontSize="13"
-              fontFamily="'JetBrains Mono', monospace"
-              fill="var(--lv-success)"
-              fontWeight="600"
-            >
-              AND
-            </text>
-
-            {/* Output wires */}
-            <line
-              x1="180"
-              y1="44"
-              x2="270"
-              y2="44"
-              stroke="var(--lv-accent)"
-              strokeWidth="1.5"
-            />
-            <line
-              x1="180"
-              y1="114"
-              x2="270"
-              y2="114"
-              stroke="var(--lv-success)"
-              strokeWidth="1.5"
-            />
-
-            {/* Output labels */}
-            <text
-              x="280"
-              y="48"
-              fontSize="13"
-              fontFamily="'JetBrains Mono', monospace"
-              fill="var(--lv-accent)"
-            >
-              sum
-            </text>
-            <text
-              x="280"
-              y="118"
-              fontSize="13"
-              fontFamily="'JetBrains Mono', monospace"
-              fill="var(--lv-success)"
-            >
-              carry
-            </text>
-          </svg>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════
    PROBLEM PANEL
    ═══════════════════════════════════════════════════════ */
 function ProblemPanel({ problem }: { problem: { id: number; title: string; description: string; difficulty: string } | null }) {
@@ -771,48 +322,56 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
 
             {/* Description (from backend markdown) */}
             {problem && (
-            <div
-              style={{
-                fontSize: 15,
-                lineHeight: 1.7,
-                color: "var(--lv-text-2)",
-              }}
-              dangerouslySetInnerHTML={{ __html: problem.description }}
-            />
+              <div
+                style={{
+                  fontSize: 15,
+                  lineHeight: 1.7,
+                  color: "var(--lv-text-2)",
+                }}
+              >
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    table: ({ node, ...props }) => (
+                      <div className="overflow-x-auto my-4 rounded-lg" style={{ border: "1px solid var(--lv-border)" }}>
+                        <table className="truth-table w-full text-sm" style={{ borderCollapse: "collapse" }} {...props} />
+                      </div>
+                    ),
+                    thead: ({ node, ...props }) => (
+                      <thead style={{ borderBottom: "1px solid var(--lv-border-strong)" }} {...props} />
+                    ),
+                    th: ({ node, ...props }) => (
+                      <th className="px-4 font-medium" style={{ height: 44, color: "var(--lv-text-2)", fontSize: 12, borderLeft: "1px solid var(--lv-border-strong)" }} {...props} />
+                    ),
+                    td: ({ node, ...props }) => (
+                      <td className="px-4" style={{ height: 44, fontSize: 14, borderLeft: "1px solid var(--lv-border-strong)", borderBottom: "1px solid var(--lv-border)" }} {...props} />
+                    ),
+                    code: ({ node, className, ...props }) => {
+                      const match = /language-(\w+)/.exec(className || "");
+                      return !match ? (
+                        <code className="code-chip" {...props} />
+                      ) : (
+                        <pre
+                          className="rounded-lg p-4 font-mono text-[13px] leading-relaxed block overflow-x-auto my-4"
+                          style={{ background: "var(--bg-editor)", border: "1px solid var(--lv-border)" }}
+                        >
+                          <code className={className} {...props} />
+                        </pre>
+                      );
+                    },
+                    h1: ({ node, ...props }) => <h1 className="text-xl font-bold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
+                    h2: ({ node, ...props }) => <h2 className="text-lg font-semibold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
+                    h3: ({ node, ...props }) => <h3 className="section-label mt-6 mb-3" {...props} />,
+                    p: ({ node, ...props }) => <p className="mb-4" {...props} />,
+                    ul: ({ node, ...props }) => <ul className="list-disc pl-5 mb-4 space-y-2" {...props} />,
+                    ol: ({ node, ...props }) => <ol className="list-decimal pl-5 mb-4 space-y-2" {...props} />,
+                    li: ({ node, ...props }) => <li {...props} />
+                  }}
+                >
+                  {problem.description}
+                </ReactMarkdown>
+              </div>
             )}
-
-            {/* Interface */}
-            <div className="mt-6">
-              <InterfaceBlock />
-            </div>
-
-            {/* Truth Table */}
-            <p className="section-label">Truth Table</p>
-            <div
-              className="rounded-lg overflow-hidden"
-              style={{ border: "1px solid var(--lv-border)" }}
-            >
-              <TruthTable />
-            </div>
-
-            {/* Circuit */}
-            <div className="mt-4">
-              <CircuitSchematic />
-            </div>
-
-            {/* Constraints */}
-            <p className="section-label">Constraints</p>
-            <ul className="constraint-list">
-              <li>
-                Use only combinational logic (no clocks or sequential elements).
-              </li>
-              <li>
-                You may use continuous assignments (
-                <code className="code-chip">assign</code>) or gate-level
-                primitives.
-              </li>
-              <li>Do not modify the module interface.</li>
-            </ul>
           </>
         )}
 
