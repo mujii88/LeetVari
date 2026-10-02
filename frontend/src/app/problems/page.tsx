@@ -39,7 +39,7 @@ function ProblemsContent() {
   useEffect(() => {
     async function fetchProblems() {
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/problems`);
+        const response = await fetch(`http://20.215.190.250/problems`);
         if (!response.ok) {
           throw new Error("Failed to fetch problems");
         }
