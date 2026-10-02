@@ -10,13 +10,8 @@ import {
   ResizablePanel,
   ResizableHandle,
 } from "@/components/ui/resizable";
-import {
-  ThemeProvider,
-  useTheme,
-  type Theme,
-} from "@/components/theme-provider";
+import { useTheme } from "@/components/theme-provider";
 import CodeEditor from "@/components/code-editor";
-import { AuthProvider } from "@/components/auth-provider";
 import { ProfileButton } from "@/components/profile-button";
 import {
   ChevronDown,
@@ -1021,12 +1016,8 @@ function HomeContent() {
 
 export default function Home() {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <Suspense fallback={<div className="flex h-screen items-center justify-center"><Loader2 className="size-8 animate-spin text-gray-500" /></div>}>
-          <HomeContent />
-        </Suspense>
-      </AuthProvider>
-    </ThemeProvider>
+    <Suspense fallback={<div className="flex h-screen items-center justify-center"><Loader2 className="size-8 animate-spin text-gray-500" /></div>}>
+      <HomeContent />
+    </Suspense>
   );
 }

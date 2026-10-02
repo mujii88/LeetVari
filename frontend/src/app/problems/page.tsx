@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ThemeProvider, useTheme } from "@/components/theme-provider";
-import { AuthProvider } from "@/components/auth-provider";
+import { useTheme } from "@/components/theme-provider";
 import { ProfileButton } from "@/components/profile-button";
 import { Sun, Moon, Loader2, ChevronLeft } from "lucide-react";
 
@@ -15,11 +14,7 @@ type Problem = {
 
 export default function ProblemsPage() {
   return (
-    <ThemeProvider defaultTheme="dark">
-      <AuthProvider>
-        <ProblemsContent />
-      </AuthProvider>
-    </ThemeProvider>
+    <ProblemsContent />
   );
 }
 

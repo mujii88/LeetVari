@@ -451,7 +451,7 @@ export function ProfileButton() {
     : null;
 
   return (
-    <div className="relative" ref={avatarRef}>
+    <div className="relative" ref={avatarRef} suppressHydrationWarning>
       <div
         onClick={handleClick}
         className="flex items-center justify-center rounded-full cursor-pointer overflow-hidden transition-all btn-press"
