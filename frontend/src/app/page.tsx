@@ -16,6 +16,8 @@ import {
   type Theme,
 } from "@/components/theme-provider";
 import CodeEditor from "@/components/code-editor";
+import { AuthProvider } from "@/components/auth-provider";
+import { ProfileButton } from "@/components/profile-button";
 import {
   ChevronDown,
   ChevronLeft,
@@ -229,22 +231,7 @@ function Navbar({
         </button>
 
         {/* Avatar */}
-        <div
-          className="flex items-center justify-center rounded-full cursor-pointer overflow-hidden"
-          style={{
-            width: 32,
-            height: 32,
-            background: "var(--lv-accent-soft)",
-            border: "1px solid var(--lv-border)",
-          }}
-        >
-          <span
-            className="text-xs font-semibold"
-            style={{ color: "var(--lv-accent)" }}
-          >
-            M
-          </span>
-        </div>
+        <ProfileButton />
       </div>
     </header>
   );
@@ -1035,9 +1022,11 @@ function HomeContent() {
 export default function Home() {
   return (
     <ThemeProvider>
-      <Suspense fallback={<div className="flex h-screen items-center justify-center"><Loader2 className="size-8 animate-spin text-gray-500" /></div>}>
-        <HomeContent />
-      </Suspense>
+      <AuthProvider>
+        <Suspense fallback={<div className="flex h-screen items-center justify-center"><Loader2 className="size-8 animate-spin text-gray-500" /></div>}>
+          <HomeContent />
+        </Suspense>
+      </AuthProvider>
     </ThemeProvider>
   );
 }
