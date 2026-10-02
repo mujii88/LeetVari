@@ -62,9 +62,14 @@ function Navbar({
   handleRun: () => void;
   isRunning: boolean;
 }) {
-  const { theme, mounted, cycleTheme } = useTheme();
+  const { theme, cycleTheme } = useTheme();
+  const [navMounted, setNavMounted] = useState(false);
 
-  const themeIcon = !mounted ? null : theme === "paper" ? (
+  useEffect(() => {
+    setNavMounted(true);
+  }, []);
+
+  const themeIcon = !navMounted ? null : theme === "paper" ? (
     <Sun className="size-4" />
   ) : theme === "ember" ? (
     <Flame className="size-4" />
@@ -72,7 +77,7 @@ function Navbar({
     <Moon className="size-4" />
   );
 
-  const themeLabel = !mounted
+  const themeLabel = !navMounted
     ? "Midnight"
     : theme === "paper" ? "Paper" : theme === "ember" ? "Ember" : "Midnight";
 
