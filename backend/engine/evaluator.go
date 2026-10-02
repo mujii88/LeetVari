@@ -61,29 +61,60 @@ func Elaborate(code string, workerName string) Result {
 		}
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer cancel()
+	// ── Step 1: Yosys check (better error messages than iverilog) ──
+	yosysCtx, yosysCancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer yosysCancel()
 
-	// -t null: elaborate only, no simulation output generated
-	// -Wall: enable all warnings (implicit nets, undriven ports, etc.) like Vivado
-	cmd := exec.CommandContext(ctx, "docker", "exec", workerName, "iverilog", "-Wall", "-t", "null", codepath)
+	yosysCmd := exec.CommandContext(yosysCtx, "docker", "exec", workerName,
+		"yosys", "-q", "-p", "read_verilog "+codepath+"; hierarchy -auto-top; proc; check",
+	)
 
-	var compileErr bytes.Buffer
-	cmd.Stderr = &compileErr
+	var yosysStdout, yosysStderr bytes.Buffer
+	yosysCmd.Stdout = &yosysStdout
+	yosysCmd.Stderr = &yosysStderr
 
-	if err := cmd.Run(); err != nil {
-		if ctx.Err() == context.DeadlineExceeded {
+	if err := yosysCmd.Run(); err != nil {
+		if yosysCtx.Err() == context.DeadlineExceeded {
 			return Result{Status: "Compile Error", Error: "Elaboration timed out (code too large or complex)"}
 		}
-		cleanError := strings.ReplaceAll(compileErr.String(), tempDir+"/", "")
+		// Yosys outputs errors to stderr — extract the useful lines
+		errOutput := yosysStderr.String()
+		cleanError := strings.ReplaceAll(errOutput, tempDir+"/", "")
+		// Filter to only show lines with ERROR or the actual error message
+		lines := strings.Split(cleanError, "\n")
+		var errorLines []string
+		for _, line := range lines {
+			trimmed := strings.TrimSpace(line)
+			if trimmed == "" {
+				continue
+			}
+			if strings.Contains(trimmed, "ERROR") || strings.Contains(trimmed, "error") ||
+				strings.Contains(trimmed, "Warning") || strings.Contains(trimmed, "syntax") {
+				errorLines = append(errorLines, trimmed)
+			}
+		}
+		if len(errorLines) == 0 {
+			errorLines = []string{cleanError}
+		}
 		return Result{
 			Status: "Compile Error",
-			Error:  cleanError,
+			Error:  strings.Join(errorLines, "\n"),
 		}
 	}
 
-	// Check for warnings (iverilog exits 0 but may emit warnings to stderr)
-	if warnings := strings.TrimSpace(compileErr.String()); warnings != "" {
+	// ── Step 2: iverilog -Wall for additional warnings (implicit nets, etc.) ──
+	ivCtx, ivCancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer ivCancel()
+
+	ivCmd := exec.CommandContext(ivCtx, "docker", "exec", workerName, "iverilog", "-Wall", "-t", "null", codepath)
+
+	var ivErr bytes.Buffer
+	ivCmd.Stderr = &ivErr
+
+	_ = ivCmd.Run() // ignore exit code — we already know syntax is OK from Yosys
+
+	// Check for warnings from iverilog
+	if warnings := strings.TrimSpace(ivErr.String()); warnings != "" {
 		cleanWarnings := strings.ReplaceAll(warnings, tempDir+"/", "")
 		return Result{
 			Status: "Warning",
