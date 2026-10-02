@@ -967,6 +967,18 @@ function OutputPanel({
 }) {
   const [activeTab, setActiveTab] = useState("elaborate");
 
+  useEffect(() => {
+    if (elaborateState === "running") {
+      setActiveTab("elaborate");
+    }
+  }, [elaborateState]);
+
+  useEffect(() => {
+    if (submitState === "running") {
+      setActiveTab("result");
+    }
+  }, [submitState]);
+
   const tabs = [
     { key: "elaborate", label: "Elaborate", icon: <SearchCode className="size-3.5" /> },
     { key: "result", label: "Result", icon: <Terminal className="size-3.5" /> },
