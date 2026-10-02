@@ -62,19 +62,21 @@ function Navbar({
   handleRun: () => void;
   isRunning: boolean;
 }) {
-  const { theme, cycleTheme } = useTheme();
+  const { theme, mounted, cycleTheme } = useTheme();
 
-  const themeIcon =
-    theme === "paper" ? (
-      <Sun className="size-4" />
-    ) : theme === "ember" ? (
-      <Flame className="size-4" />
-    ) : (
-      <Moon className="size-4" />
-    );
+  const themeIcon = !mounted ? (
+    <Moon className="size-4" />
+  ) : theme === "paper" ? (
+    <Sun className="size-4" />
+  ) : theme === "ember" ? (
+    <Flame className="size-4" />
+  ) : (
+    <Moon className="size-4" />
+  );
 
-  const themeLabel =
-    theme === "paper" ? "Paper" : theme === "ember" ? "Ember" : "Midnight";
+  const themeLabel = !mounted
+    ? "Midnight"
+    : theme === "paper" ? "Paper" : theme === "ember" ? "Ember" : "Midnight";
 
   return (
     <header

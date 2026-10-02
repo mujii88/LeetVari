@@ -13,12 +13,14 @@ export type Theme = "midnight" | "paper" | "ember";
 
 interface ThemeContextValue {
   theme: Theme;
+  mounted: boolean;
   setTheme: (t: Theme) => void;
   cycleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: "midnight",
+  mounted: false,
   setTheme: () => {},
   cycleTheme: () => {},
 });
@@ -28,6 +30,7 @@ const THEMES: Theme[] = ["midnight", "paper", "ember"];
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("midnight");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem(THEME_KEY) as Theme | null;
@@ -36,6 +39,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       document.documentElement.setAttribute("data-theme", stored);
       document.documentElement.classList.toggle("dark", stored !== "paper");
     }
+    setMounted(true);
   }, []);
 
   const setTheme = useCallback((t: Theme) => {
@@ -57,7 +61,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, cycleTheme }}>
+    <ThemeContext.Provider value={{ theme, mounted, setTheme, cycleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
