@@ -64,9 +64,7 @@ function Navbar({
 }) {
   const { theme, mounted, cycleTheme } = useTheme();
 
-  const themeIcon = !mounted ? (
-    <Moon className="size-4" />
-  ) : theme === "paper" ? (
+  const themeIcon = !mounted ? null : theme === "paper" ? (
     <Sun className="size-4" />
   ) : theme === "ember" ? (
     <Flame className="size-4" />
@@ -220,6 +218,7 @@ function Navbar({
           }}
           aria-label={`Switch theme (current: ${themeLabel})`}
           title={`Theme: ${themeLabel}`}
+          suppressHydrationWarning
         >
           {themeIcon}
         </button>
