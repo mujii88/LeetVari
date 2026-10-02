@@ -482,7 +482,7 @@ function EditorToolbar({
 /* ═══════════════════════════════════════════════════════
    OUTPUT / CONSOLE PANEL
    ═══════════════════════════════════════════════════════ */
-type ResultState = "idle" | "running" | "accepted" | "wrong" | "error";
+type ResultState = "idle" | "running" | "accepted" | "wrong" | "error" | "warning";
 
 function OutputPanel({
   elaborateOutput,
@@ -572,6 +572,32 @@ function OutputPanel({
                 <p className="text-xs" style={{ color: "var(--lv-text-3)" }}>
                   {elaborateOutput}
                 </p>
+              </div>
+            )}
+            {elaborateState === "warning" && (
+              <div className="py-4">
+                <div className="flex flex-col items-center justify-center gap-2 mb-3">
+                  <AlertTriangle
+                    className="size-10"
+                    style={{ color: "#f59e0b" }}
+                  />
+                  <span
+                    className="text-lg font-semibold"
+                    style={{ color: "#f59e0b" }}
+                  >
+                    Warnings Found
+                  </span>
+                </div>
+                <pre
+                  className="rounded-lg p-3 text-xs font-mono leading-relaxed overflow-x-auto"
+                  style={{
+                    background: "var(--bg-editor)",
+                    border: "1px solid #f59e0b33",
+                    color: "#f59e0b",
+                  }}
+                >
+                  {elaborateOutput}
+                </pre>
               </div>
             )}
             {elaborateState === "error" && (
@@ -788,6 +814,9 @@ function HomeContent() {
       if (data.status === "OK") {
         setElaborateState("accepted");
         setElaborateOutput(data.output || "Design elaborated successfully.");
+      } else if (data.status === "Warning") {
+        setElaborateState("warning");
+        setElaborateOutput(data.error || "Design elaborated with warnings.");
       } else if (data.status === "Compile Error") {
         setElaborateState("error");
         setElaborateOutput(data.error || "Compilation failed.");
