@@ -286,9 +286,6 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
 
   const tabs = [
     { key: "description", label: "Description" },
-    { key: "solutions", label: "Solutions" },
-    { key: "submissions", label: "Submissions" },
-    { key: "discussion", label: "Discussion" },
   ];
 
   return (
@@ -373,35 +370,6 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
               </div>
             )}
           </>
-        )}
-
-        {activeTab === "solutions" && (
-          <div
-            className="flex h-40 items-center justify-center"
-            style={{ color: "var(--lv-text-3)" }}
-          >
-            <p className="text-sm">
-              Solutions will appear here after you solve the problem.
-            </p>
-          </div>
-        )}
-
-        {activeTab === "submissions" && (
-          <div
-            className="flex h-40 items-center justify-center"
-            style={{ color: "var(--lv-text-3)" }}
-          >
-            <p className="text-sm">Your submission history will appear here.</p>
-          </div>
-        )}
-
-        {activeTab === "discussion" && (
-          <div
-            className="flex h-40 items-center justify-center"
-            style={{ color: "var(--lv-text-3)" }}
-          >
-            <p className="text-sm">Discussion threads will appear here.</p>
-          </div>
         )}
       </div>
     </div>
