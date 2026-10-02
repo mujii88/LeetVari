@@ -38,4 +38,4 @@ __debug_bin*
 # Temporary files
 tmp/
 *.tmp
-*.log
+*.logleetvari-server
