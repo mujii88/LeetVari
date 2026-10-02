@@ -65,7 +65,8 @@ func Elaborate(code string, workerName string) Result {
 	defer cancel()
 
 	// -t null: elaborate only, no simulation output generated
-	cmd := exec.CommandContext(ctx, "docker", "exec", workerName, "iverilog", "-t", "null", codepath)
+	// -Wall: enable all warnings (implicit nets, undriven ports, etc.) like Vivado
+	cmd := exec.CommandContext(ctx, "docker", "exec", workerName, "iverilog", "-Wall", "-t", "null", codepath)
 
 	var compileErr bytes.Buffer
 	cmd.Stderr = &compileErr
@@ -78,6 +79,16 @@ func Elaborate(code string, workerName string) Result {
 		return Result{
 			Status: "Compile Error",
 			Error:  cleanError,
+		}
+	}
+
+	// Check for warnings (iverilog exits 0 but may emit warnings to stderr)
+	if warnings := strings.TrimSpace(compileErr.String()); warnings != "" {
+		cleanWarnings := strings.ReplaceAll(warnings, tempDir+"/", "")
+		return Result{
+			Status: "Warning",
+			Output: "Design elaborated with warnings.",
+			Error:  cleanWarnings,
 		}
 	}
 
