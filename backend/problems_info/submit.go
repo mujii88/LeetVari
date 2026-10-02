@@ -82,38 +82,26 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	var secureUserID int = 0
 	authHeader := r.Header.Get("Authorization")
-	if authHeader == "" || !strings.HasPrefix(authHeader, "Bearer ") {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
-		return
-	}
-	tokenString := authHeader[7:]
+	if authHeader != "" && strings.HasPrefix(authHeader, "Bearer ") {
+		tokenString := authHeader[7:]
+		token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+			secret := os.Getenv("JWT_SECRET")
+			if secret == "" {
+				secret = "default_fallback_secret_key_change_in_production"
+			}
+			return []byte(secret), nil
+		})
 
-	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-		secret := os.Getenv("JWT_SECRET")
-		if secret == "" {
-			secret = "default_fallback_secret_key_change_in_production"
+		if err == nil && token.Valid {
+			if claims, ok := token.Claims.(jwt.MapClaims); ok {
+				if userIDFloat, ok := claims["user_id"].(float64); ok {
+					secureUserID = int(userIDFloat)
+				}
+			}
 		}
-		return []byte(secret), nil
-	})
-
-	if err != nil || !token.Valid {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
-		return
 	}
-
-	claims, ok := token.Claims.(jwt.MapClaims)
-	if !ok {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
-		return
-	}
-
-	userIDFloat, ok := claims["user_id"].(float64)
-	if !ok {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
-		return
-	}
-	secureUserID := int(userIDFloat)
 
 	var req SubmitRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -143,26 +131,6 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 func RunCode(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-
-	authHeader := r.Header.Get("Authorization")
-	if authHeader == "" || !strings.HasPrefix(authHeader, "Bearer ") {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
-		return
-	}
-	tokenString := authHeader[7:]
-
-	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-		secret := os.Getenv("JWT_SECRET")
-		if secret == "" {
-			secret = "default_fallback_secret_key_change_in_production"
-		}
-		return []byte(secret), nil
-	})
-
-	if err != nil || !token.Valid {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
@@ -210,6 +178,10 @@ func StartWorker(workerName string) {
 }
 
 func updateUserStats(userID int, status string) {
+	if userID == 0 {
+		return // Do not update stats for unauthenticated guest users
+	}
+
 	updateTotalQuery := "UPDATE Users SET total_submissions = total_submissions + 1 WHERE id = $1"
 	if _, err := db.DB.Exec(updateTotalQuery, userID); err != nil {
 		log.Printf("Failed to update total_submissions for user %d: %v", userID, err)
