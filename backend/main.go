@@ -3,7 +3,7 @@ package main
 import (
 	"backend_clone/auth"
 	"backend_clone/db"
-	"backend_clone/problems_info"
+	problemsinfo "backend_clone/problems_info"
 	"fmt"
 	"log"
 	"net/http"
@@ -49,6 +49,7 @@ func main() {
 	http.HandleFunc("/submit", corsMiddleware(problemsinfo.SubmitCode))
 	http.HandleFunc("/run", corsMiddleware(problemsinfo.RunCode))
 	http.HandleFunc("/login", corsMiddleware(auth.LoginHandler))
+	http.HandleFunc("/profile", corsMiddleware(auth.ProfileHandler))
 	fmt.Println("LeetVari backend running on port 80...")
 	if err := http.ListenAndServe(":80", nil); err != nil {
 		log.Fatal("Server crashed: ", err)
