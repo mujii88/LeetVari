@@ -195,7 +195,7 @@ export default function CodeEditor({
   return (
     <Editor
       height="100%"
-      defaultLanguage="systemverilog"
+      defaultLanguage="verilog"
       value={value}
       onChange={onChange}
       theme={monacoTheme}

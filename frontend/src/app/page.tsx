@@ -36,21 +36,13 @@ import {
   AlertTriangle,
   Zap,
   FileCode2,
+  SearchCode,
 } from "lucide-react";
 
-/* ─── Starter code ─── */
-const STARTER_CODE = `module half_adder (
-  input  wire a,
-  input  wire b,
-  output wire sum,
-  output wire carry
-);
+const API_URL = "http://20.215.190.250";
 
-  assign sum   = a ^ b;
-  assign carry = a & b;
-
-endmodule
-`;
+/* ─── Default fallback starter code ─── */
+const DEFAULT_STARTER = `// Loading problem...\n`;
 
 /* ═══════════════════════════════════════════════════════
    HEADER / NAVBAR (52px)
@@ -111,8 +103,8 @@ function Navbar({
           </span>
         </div>
 
-        {/* Problems dropdown */}
         <button
+          onClick={() => alert("Problems list coming soon!")}
           className="btn-press flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors focus-ring"
           style={{
             color: "var(--lv-text-2)",
@@ -168,14 +160,14 @@ function Navbar({
             color: "var(--lv-text)",
             border: "1px solid var(--lv-border)",
           }}
-          aria-label="Run code"
+          aria-label="Elaborate design"
         >
           {isRunning ? (
             <Loader2 className="size-3.5 animate-spin" />
           ) : (
-            <Play className="size-3.5" />
+            <SearchCode className="size-3.5" />
           )}
-          Run
+          Elaborate
           <kbd
             className="ml-1 hidden rounded px-1 py-0.5 text-[10px] font-normal sm:inline-block"
             style={{
@@ -738,7 +730,7 @@ function CircuitSchematic() {
 /* ═══════════════════════════════════════════════════════
    PROBLEM PANEL
    ═══════════════════════════════════════════════════════ */
-function ProblemPanel() {
+function ProblemPanel({ problem }: { problem: { id: number; title: string; description: string; difficulty: string } | null }) {
   const [activeTab, setActiveTab] = useState("description");
 
   const tabs = [
@@ -759,67 +751,35 @@ function ProblemPanel() {
         {activeTab === "description" && (
           <>
             {/* Title row */}
+            {problem ? (
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <h1
                 className="text-xl font-bold tracking-tight"
                 style={{ color: "var(--lv-text)", fontSize: 22 }}
               >
-                1. Half Adder
+                {problem.id}. {problem.title}
               </h1>
-              <span className="badge-easy inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold">
-                Easy
-              </span>
-              {/* Topic tags */}
-              <span
-                className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium"
-                style={{
-                  background: "var(--bg-raised)",
-                  color: "var(--lv-text-3)",
-                  border: "1px solid var(--lv-border)",
-                }}
-              >
-                Combinational
-              </span>
-              <span
-                className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium"
-                style={{
-                  background: "var(--bg-raised)",
-                  color: "var(--lv-text-3)",
-                  border: "1px solid var(--lv-border)",
-                }}
-              >
-                Gates
+              <span className={`badge-${problem.difficulty.toLowerCase()} inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold`}>
+                {problem.difficulty}
               </span>
             </div>
-
-            {/* Acceptance rate */}
-            <div
-              className="mb-5 flex items-center gap-3 text-xs"
-              style={{ color: "var(--lv-text-3)" }}
-            >
-              <span className="tabular-nums">Acceptance: 89.2%</span>
-              <span>·</span>
-              <span>342 submissions</span>
+            ) : (
+            <div className="mb-5">
+              <p className="text-sm" style={{ color: "var(--lv-text-3)" }}>Loading problem...</p>
             </div>
+            )}
 
-            {/* Description */}
+            {/* Description (from backend markdown) */}
+            {problem && (
             <div
               style={{
                 fontSize: 15,
                 lineHeight: 1.7,
                 color: "var(--lv-text-2)",
               }}
-            >
-              <p>
-                Design a combinational circuit that implements a{" "}
-                <strong style={{ color: "var(--lv-text)", fontWeight: 500 }}>
-                  half adder
-                </strong>
-                . A half adder adds two single binary digits and produces a{" "}
-                <code className="code-chip">sum</code> and a{" "}
-                <code className="code-chip">carry</code> output.
-              </p>
-            </div>
+              dangerouslySetInnerHTML={{ __html: problem.description }}
+            />
+            )}
 
             {/* Interface */}
             <div className="mt-6">
@@ -995,25 +955,21 @@ function EditorToolbar({
 type ResultState = "idle" | "running" | "accepted" | "wrong" | "error";
 
 function OutputPanel({
-  terminalOutput,
-  resultState,
+  elaborateOutput,
+  elaborateState,
+  submitOutput,
+  submitState,
 }: {
-  terminalOutput: string;
-  resultState: ResultState;
+  elaborateOutput: string;
+  elaborateState: ResultState;
+  submitOutput: string;
+  submitState: ResultState;
 }) {
-  const [activeTab, setActiveTab] = useState("testcases");
+  const [activeTab, setActiveTab] = useState("elaborate");
 
   const tabs = [
-    { key: "testcases", label: "Testcases" },
-    { key: "result", label: "Result" },
-  ];
-
-  // Test vectors
-  const testVectors = [
-    { inputs: { a: 0, b: 0 }, expected: { sum: 0, carry: 0 } },
-    { inputs: { a: 0, b: 1 }, expected: { sum: 1, carry: 0 } },
-    { inputs: { a: 1, b: 0 }, expected: { sum: 1, carry: 0 } },
-    { inputs: { a: 1, b: 1 }, expected: { sum: 0, carry: 1 } },
+    { key: "elaborate", label: "Elaborate", icon: <SearchCode className="size-3.5" /> },
+    { key: "result", label: "Result", icon: <Terminal className="size-3.5" /> },
   ];
 
   return (
@@ -1021,180 +977,32 @@ function OutputPanel({
       <TabBar tabs={tabs} active={activeTab} onTabChange={setActiveTab} />
 
       <div className="flex-1 overflow-y-auto">
-        {/* TESTCASES TAB */}
-        {activeTab === "testcases" && (
+        {/* ELABORATE TAB */}
+        {activeTab === "elaborate" && (
           <div className="p-4">
-            <div className="flex items-center gap-2 mb-3">
-              <span
-                className="text-xs font-medium"
-                style={{ color: "var(--lv-text-3)" }}
-              >
-                Test Vectors
-              </span>
-              <div className="flex items-center gap-1 ml-2">
-                {testVectors.map((_, i) => (
-                  <div
-                    key={i}
-                    className="rounded-full"
-                    style={{
-                      width: 8,
-                      height: 8,
-                      background:
-                        resultState === "accepted"
-                          ? "var(--lv-success)"
-                          : resultState === "wrong"
-                            ? i === 0
-                              ? "var(--lv-danger)"
-                              : "var(--lv-text-3)"
-                            : "var(--lv-border-strong)",
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="overflow-x-auto">
-              <table
-                className="truth-table w-full text-xs"
-                style={{ borderCollapse: "collapse" }}
-              >
-                <thead>
-                  <tr style={{ borderBottom: "1px solid var(--lv-border)" }}>
-                    <th
-                      className="px-3 font-medium"
-                      style={{
-                        height: 32,
-                        color: "var(--lv-text-3)",
-                        fontSize: 11,
-                      }}
-                    >
-                      #
-                    </th>
-                    <th
-                      className="px-3 font-medium"
-                      style={{
-                        height: 32,
-                        color: "var(--lv-text-2)",
-                        fontSize: 11,
-                      }}
-                    >
-                      a
-                    </th>
-                    <th
-                      className="px-3 font-medium"
-                      style={{
-                        height: 32,
-                        color: "var(--lv-text-2)",
-                        fontSize: 11,
-                      }}
-                    >
-                      b
-                    </th>
-                    <th
-                      className="px-3 font-medium"
-                      style={{
-                        height: 32,
-                        color: "var(--lv-accent)",
-                        fontSize: 11,
-                        borderLeft: "1px solid var(--lv-border-strong)",
-                      }}
-                    >
-                      sum
-                    </th>
-                    <th
-                      className="px-3 font-medium"
-                      style={{
-                        height: 32,
-                        color: "var(--lv-accent)",
-                        fontSize: 11,
-                      }}
-                    >
-                      carry
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {testVectors.map((vec, i) => (
-                    <tr
-                      key={i}
-                      style={{
-                        borderBottom:
-                          i < testVectors.length - 1
-                            ? "1px solid var(--lv-border)"
-                            : undefined,
-                      }}
-                    >
-                      <td
-                        className="px-3"
-                        style={{
-                          height: 36,
-                          color: "var(--lv-text-3)",
-                          fontSize: 11,
-                        }}
-                      >
-                        {i + 1}
-                      </td>
-                      <td
-                        className={`px-3 ${vec.inputs.a ? "truth-val-1" : "truth-val-0"}`}
-                        style={{ height: 36, fontSize: 13 }}
-                      >
-                        {vec.inputs.a}
-                      </td>
-                      <td
-                        className={`px-3 ${vec.inputs.b ? "truth-val-1" : "truth-val-0"}`}
-                        style={{ height: 36, fontSize: 13 }}
-                      >
-                        {vec.inputs.b}
-                      </td>
-                      <td
-                        className={`px-3 ${vec.expected.sum ? "truth-val-1" : "truth-val-0"}`}
-                        style={{
-                          height: 36,
-                          fontSize: 13,
-                          borderLeft: "1px solid var(--lv-border-strong)",
-                        }}
-                      >
-                        {vec.expected.sum}
-                      </td>
-                      <td
-                        className={`px-3 ${vec.expected.carry ? "truth-val-1" : "truth-val-0"}`}
-                        style={{ height: 36, fontSize: 13 }}
-                      >
-                        {vec.expected.carry}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* RESULT TAB */}
-        {activeTab === "result" && (
-          <div className="p-4">
-            {resultState === "idle" && (
+            {elaborateState === "idle" && (
               <div className="flex flex-col items-center justify-center py-8 gap-2">
-                <Play
+                <SearchCode
                   className="size-8 mb-2"
                   style={{ color: "var(--lv-text-3)", opacity: 0.5 }}
                 />
                 <p className="text-sm" style={{ color: "var(--lv-text-3)" }}>
                   Press{" "}
                   <kbd className="code-chip" style={{ fontSize: 12 }}>
-                    Run
+                    Elaborate
                   </kbd>{" "}
-                  (Ctrl+&apos;) to simulate against sample vectors.
+                  (Ctrl+&apos;) to check your design for syntax errors.
                 </p>
               </div>
             )}
-            {resultState === "running" && (
+            {elaborateState === "running" && (
               <div className="flex flex-col items-center justify-center py-8 gap-3">
                 <Loader2
                   className="size-6 animate-spin"
                   style={{ color: "var(--lv-accent)" }}
                 />
                 <p className="text-sm" style={{ color: "var(--lv-text-2)" }}>
-                  Running simulation…
+                  Elaborating design…
                 </p>
                 <div
                   className="w-48 h-1 rounded-full overflow-hidden"
@@ -1207,7 +1015,7 @@ function OutputPanel({
                 </div>
               </div>
             )}
-            {resultState === "accepted" && (
+            {elaborateState === "accepted" && (
               <div className="flex flex-col items-center justify-center py-8 gap-2 animate-success">
                 <CircleCheck
                   className="size-10"
@@ -1217,66 +1025,14 @@ function OutputPanel({
                   className="text-lg font-semibold"
                   style={{ color: "var(--lv-success)" }}
                 >
-                  Accepted
+                  No Errors Found
                 </p>
-                <p
-                  className="text-xs tabular-nums"
-                  style={{ color: "var(--lv-text-3)" }}
-                >
-                  4/4 vectors passed · 12ms
+                <p className="text-xs" style={{ color: "var(--lv-text-3)" }}>
+                  {elaborateOutput}
                 </p>
               </div>
             )}
-            {resultState === "wrong" && (
-              <div className="py-4">
-                <div className="flex items-center gap-2 mb-4">
-                  <CircleX
-                    className="size-5"
-                    style={{ color: "var(--lv-danger)" }}
-                  />
-                  <span
-                    className="text-sm font-semibold"
-                    style={{ color: "var(--lv-danger)" }}
-                  >
-                    Wrong Answer
-                  </span>
-                  <span
-                    className="text-xs tabular-nums ml-auto"
-                    style={{ color: "var(--lv-text-3)" }}
-                  >
-                    1/4 vectors failed · 8ms
-                  </span>
-                </div>
-                <div
-                  className="rounded-lg p-3 text-xs font-mono"
-                  style={{
-                    background: "var(--bg-editor)",
-                    border: "1px solid var(--lv-border)",
-                  }}
-                >
-                  <div className="mb-2" style={{ color: "var(--lv-text-3)" }}>
-                    Vector #4: a=1, b=1
-                  </div>
-                  <div className="flex gap-6">
-                    <div>
-                      <span style={{ color: "var(--lv-text-3)" }}>
-                        Expected:{" "}
-                      </span>
-                      <span style={{ color: "var(--lv-success)" }}>
-                        sum=0 carry=1
-                      </span>
-                    </div>
-                    <div>
-                      <span style={{ color: "var(--lv-text-3)" }}>Got: </span>
-                      <span style={{ color: "var(--lv-danger)" }}>
-                        sum=<strong>1</strong> carry=<strong>0</strong>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-            {resultState === "error" && (
+            {elaborateState === "error" && (
               <div className="py-4">
                 <div className="flex items-center gap-2 mb-3">
                   <AlertTriangle
@@ -1298,7 +1054,124 @@ function OutputPanel({
                     color: "var(--lv-warn)",
                   }}
                 >
-                  {terminalOutput}
+                  {elaborateOutput}
+                </pre>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* RESULT TAB */}
+        {activeTab === "result" && (
+          <div className="p-4">
+            {submitState === "idle" && (
+              <div className="flex flex-col items-center justify-center py-8 gap-2">
+                <Send
+                  className="size-8 mb-2"
+                  style={{ color: "var(--lv-text-3)", opacity: 0.5 }}
+                />
+                <p className="text-sm" style={{ color: "var(--lv-text-3)" }}>
+                  Press{" "}
+                  <kbd className="code-chip" style={{ fontSize: 12 }}>
+                    Submit
+                  </kbd>{" "}
+                  to test your code against all test cases.
+                </p>
+              </div>
+            )}
+            {submitState === "running" && (
+              <div className="flex flex-col items-center justify-center py-8 gap-3">
+                <Loader2
+                  className="size-6 animate-spin"
+                  style={{ color: "var(--lv-accent)" }}
+                />
+                <p className="text-sm" style={{ color: "var(--lv-text-2)" }}>
+                  Running tests…
+                </p>
+                <div
+                  className="w-48 h-1 rounded-full overflow-hidden"
+                  style={{ background: "var(--bg-raised)" }}
+                >
+                  <div
+                    className="h-full w-12 rounded-full progress-bar-indeterminate"
+                    style={{ background: "var(--lv-accent)" }}
+                  />
+                </div>
+              </div>
+            )}
+            {submitState === "accepted" && (
+              <div className="flex flex-col items-center justify-center py-8 gap-2 animate-success">
+                <CircleCheck
+                  className="size-10"
+                  style={{ color: "var(--lv-success)" }}
+                />
+                <p
+                  className="text-lg font-semibold"
+                  style={{ color: "var(--lv-success)" }}
+                >
+                  Accepted
+                </p>
+                <pre
+                  className="mt-2 rounded-lg p-3 text-xs font-mono leading-relaxed overflow-x-auto w-full"
+                  style={{
+                    background: "var(--bg-editor)",
+                    border: "1px solid var(--lv-border)",
+                    color: "var(--lv-text-2)",
+                  }}
+                >
+                  {submitOutput}
+                </pre>
+              </div>
+            )}
+            {submitState === "wrong" && (
+              <div className="py-4">
+                <div className="flex items-center gap-2 mb-4">
+                  <CircleX
+                    className="size-5"
+                    style={{ color: "var(--lv-danger)" }}
+                  />
+                  <span
+                    className="text-sm font-semibold"
+                    style={{ color: "var(--lv-danger)" }}
+                  >
+                    Wrong Answer
+                  </span>
+                </div>
+                <pre
+                  className="rounded-lg p-3 text-xs font-mono leading-relaxed overflow-x-auto"
+                  style={{
+                    background: "var(--bg-editor)",
+                    border: "1px solid var(--lv-border)",
+                    color: "var(--lv-text-2)",
+                  }}
+                >
+                  {submitOutput}
+                </pre>
+              </div>
+            )}
+            {submitState === "error" && (
+              <div className="py-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <AlertTriangle
+                    className="size-5"
+                    style={{ color: "var(--lv-warn)" }}
+                  />
+                  <span
+                    className="text-sm font-semibold"
+                    style={{ color: "var(--lv-warn)" }}
+                  >
+                    Compile Error
+                  </span>
+                </div>
+                <pre
+                  className="rounded-lg p-3 text-xs font-mono leading-relaxed overflow-x-auto"
+                  style={{
+                    background: "var(--bg-editor)",
+                    border: "1px solid var(--lv-border)",
+                    color: "var(--lv-warn)",
+                  }}
+                >
+                  {submitOutput}
                 </pre>
               </div>
             )}
@@ -1314,65 +1187,109 @@ function OutputPanel({
    ═══════════════════════════════════════════════════════ */
 function HomeContent() {
   const { theme } = useTheme();
-  const [code, setCode] = useState<string | undefined>(STARTER_CODE);
-  const [terminalOutput, setTerminalOutput] = useState<string>("");
+  const [code, setCode] = useState<string | undefined>(DEFAULT_STARTER);
+  const [starterCode, setStarterCode] = useState<string>(DEFAULT_STARTER);
+  const [problem, setProblem] = useState<{ id: number; title: string; description: string; difficulty: string } | null>(null);
+  const [elaborateOutput, setElaborateOutput] = useState<string>("");
+  const [elaborateState, setElaborateState] = useState<ResultState>("idle");
+  const [submitOutput, setSubmitOutput] = useState<string>("");
+  const [submitState, setSubmitState] = useState<ResultState>("idle");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isRunning, setIsRunning] = useState(false);
-  const [resultState, setResultState] = useState<ResultState>("idle");
   const [fontSize, setFontSize] = useState(14);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const handleRun = useCallback(() => {
-    setIsRunning(true);
-    setResultState("running");
-    // Simulate a run
-    setTimeout(() => {
-      setIsRunning(false);
-      setResultState("accepted");
-      setTerminalOutput("All 4 test vectors passed.");
-    }, 1200);
+  // Fetch problem data on mount
+  useEffect(() => {
+    const fetchProblem = async () => {
+      try {
+        const res = await fetch(`${API_URL}/problem?id=1`);
+        if (!res.ok) throw new Error("Failed to fetch problem");
+        const data = await res.json();
+        setProblem(data);
+        if (data.starter_template) {
+          setCode(data.starter_template);
+          setStarterCode(data.starter_template);
+        }
+      } catch (err) {
+        console.error("Failed to load problem:", err);
+      }
+    };
+    fetchProblem();
   }, []);
 
-  const handleSubmit = useCallback(async () => {
-    setIsSubmitting(true);
-    setTerminalOutput("Submitting...");
-    setResultState("running");
+  // Elaborate — POST /run (syntax check only)
+  const handleRun = useCallback(async () => {
+    setIsRunning(true);
+    setElaborateState("running");
     try {
       const token = localStorage.getItem("leetvari_token") || "";
-      const response = await fetch("http://localhost:8080/submit", {
+      const response = await fetch(`${API_URL}/run`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ id: 1, code }),
+        body: JSON.stringify({ code }),
       });
 
       const data = await response.json();
-      const output =
-        data.logs ||
-        data.output ||
-        data.message ||
-        JSON.stringify(data, null, 2);
-      setTerminalOutput(output);
 
-      // Determine result state from response
-      if (data.status === "accepted" || output.toLowerCase().includes("pass")) {
-        setResultState("accepted");
-      } else if (output.startsWith("Error:") || data.status === "error") {
-        setResultState("error");
+      if (data.status === "OK") {
+        setElaborateState("accepted");
+        setElaborateOutput(data.output || "Design elaborated successfully.");
+      } else if (data.status === "Compile Error") {
+        setElaborateState("error");
+        setElaborateOutput(data.error || "Compilation failed.");
       } else {
-        setResultState("wrong");
+        setElaborateState("error");
+        setElaborateOutput(data.error || data.output || JSON.stringify(data, null, 2));
       }
     } catch (err) {
-      setTerminalOutput(
-        `Error: ${err instanceof Error ? err.message : String(err)}`,
-      );
-      setResultState("error");
+      setElaborateState("error");
+      setElaborateOutput(`Error: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setIsRunning(false);
+    }
+  }, [code]);
+
+  // Submit — POST /submit (full evaluation with testbench)
+  const handleSubmit = useCallback(async () => {
+    setIsSubmitting(true);
+    setSubmitState("running");
+    try {
+      const token = localStorage.getItem("leetvari_token") || "";
+      const response = await fetch(`${API_URL}/submit`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ id: problem?.id || 1, code }),
+      });
+
+      const data = await response.json();
+      const output = data.output || data.error || JSON.stringify(data, null, 2);
+      setSubmitOutput(output);
+
+      if (data.status === "Accepted") {
+        setSubmitState("accepted");
+      } else if (data.status === "Compile Error" || data.status === "INTERNAL_ERROR") {
+        setSubmitState("error");
+        setSubmitOutput(data.error || output);
+      } else if (data.status === "WRONG_ANSWER") {
+        setSubmitState("wrong");
+      } else {
+        setSubmitState("error");
+        setSubmitOutput(data.error || output);
+      }
+    } catch (err) {
+      setSubmitOutput(`Error: ${err instanceof Error ? err.message : String(err)}`);
+      setSubmitState("error");
     } finally {
       setIsSubmitting(false);
     }
-  }, [code]);
+  }, [code, problem]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -1387,8 +1304,8 @@ function HomeContent() {
   }, [handleRun]);
 
   const handleReset = useCallback(() => {
-    setCode(STARTER_CODE);
-  }, []);
+    setCode(starterCode);
+  }, [starterCode]);
 
   return (
     <div
@@ -1415,7 +1332,7 @@ function HomeContent() {
                 border: "1px solid var(--lv-border)",
               }}
             >
-              <ProblemPanel />
+              <ProblemPanel problem={problem} />
             </div>
           </ResizablePanel>
 
@@ -1512,8 +1429,10 @@ function HomeContent() {
                   }}
                 >
                   <OutputPanel
-                    terminalOutput={terminalOutput}
-                    resultState={resultState}
+                    elaborateOutput={elaborateOutput}
+                    elaborateState={elaborateState}
+                    submitOutput={submitOutput}
+                    submitState={submitState}
                   />
                 </div>
               </ResizablePanel>

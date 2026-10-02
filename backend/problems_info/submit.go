@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -13,6 +14,52 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 )
+
+type ProblemResponse struct {
+	Id               int    `json:"id"`
+	Title            string `json:"title"`
+	Description      string `json:"description"`
+	Difficulty       string `json:"difficulty"`
+	StarterTemplate  string `json:"starter_template"`
+}
+
+// GetProblem handles GET /problem?id=1 — returns problem details for the frontend
+func GetProblem(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	idStr := r.URL.Query().Get("id")
+	if idStr == "" {
+		http.Error(w, "Missing id parameter", http.StatusBadRequest)
+		return
+	}
+
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid id parameter", http.StatusBadRequest)
+		return
+	}
+
+	var problem ProblemResponse
+	query := "SELECT id, title, description, difficulty, starter_template FROM Problems WHERE id=$1"
+	err = db.DB.QueryRow(query, id).Scan(
+		&problem.Id,
+		&problem.Title,
+		&problem.Description,
+		&problem.Difficulty,
+		&problem.StarterTemplate,
+	)
+	if err != nil {
+		http.Error(w, "Problem not found", http.StatusNotFound)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(problem)
+}
 
 type SubmitRequest struct {
 	Code   string            `json:"code"`
