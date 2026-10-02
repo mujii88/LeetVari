@@ -1233,6 +1233,11 @@ function HomeContent() {
         body: JSON.stringify({ code }),
       });
 
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(text || `HTTP error ${response.status}`);
+      }
+
       const data = await response.json();
 
       if (data.status === "OK") {
@@ -1267,6 +1272,11 @@ function HomeContent() {
         },
         body: JSON.stringify({ id: problem?.id || 1, code }),
       });
+
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(text || `HTTP error ${response.status}`);
+      }
 
       const data = await response.json();
       const output = data.output || data.error || JSON.stringify(data, null, 2);
