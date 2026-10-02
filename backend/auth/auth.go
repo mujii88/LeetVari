@@ -3,9 +3,11 @@ package auth
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 
 	"backend_clone/db"
@@ -106,4 +108,68 @@ func generateJWT(userID int, email string) (string, error) {
 	})
 
 	return token.SignedString(jwtSecretKey)
+}
+
+type ProfileResponse struct {
+	Name             string `json:"name"`
+	Email            string `json:"email"`
+	ProblemsSolved   int    `json:"problems_solved"`
+	TotalSubmissions int    `json:"total_submissions"`
+}
+
+func ProfileHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	authHeader := r.Header.Get("Authorization")
+	if authHeader == "" || !strings.HasPrefix(authHeader, "Bearer ") {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+	tokenString := strings.TrimPrefix(authHeader, "Bearer ")
+
+	jwtSecretKey := []byte(os.Getenv("JWT_SECRET"))
+	if len(jwtSecretKey) == 0 {
+		jwtSecretKey = []byte("default_fallback_secret_key_change_in_production")
+	}
+
+	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+		if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+			return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+		}
+		return jwtSecretKey, nil
+	})
+
+	if err != nil || !token.Valid {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	claims, ok := token.Claims.(jwt.MapClaims)
+	if !ok {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	email, _ := claims["email"].(string)
+	userIDFloat, _ := claims["user_id"].(float64)
+	userID := int(userIDFloat)
+
+	var name string
+	err = db.DB.QueryRow("SELECT name FROM Users WHERE id = $1", userID).Scan(&name)
+	if err != nil {
+		name = email // fallback
+	}
+
+	response := ProfileResponse{
+		Name:             name,
+		Email:            email,
+		ProblemsSolved:   0,
+		TotalSubmissions: 0,
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(response)
 }
