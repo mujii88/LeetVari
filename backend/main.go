@@ -45,6 +45,7 @@ func main() {
 	fmt.Println("3 Background workers started...")
 
 	http.HandleFunc("/submit", corsMiddleware(problemsinfo.SubmitCode))
+	http.HandleFunc("/run", corsMiddleware(problemsinfo.RunCode))
 	http.HandleFunc("/login", corsMiddleware(auth.LoginHandler))
 	fmt.Println("LeetVari backend running on port 80...")
 	if err := http.ListenAndServe(":80", nil); err != nil {

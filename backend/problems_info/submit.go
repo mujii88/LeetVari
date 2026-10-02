@@ -15,13 +15,19 @@ import (
 )
 
 type SubmitRequest struct {
-	Code   string             `json:"code"`
-	Id     int                `json:"id"`
-	UserId int                `json:"-"`
+	Code   string            `json:"code"`
+	Id     int               `json:"id"`
+	UserId int               `json:"-"`
+	Result chan engine.Result `json:"-"`
+}
+
+type RunRequest struct {
+	Code   string            `json:"code"`
 	Result chan engine.Result `json:"-"`
 }
 
 var JOB_Channel = make(chan SubmitRequest, 100)
+var RUN_Channel = make(chan RunRequest, 100)
 
 func SubmitCode(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
@@ -86,18 +92,73 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-func StartWorker(workerName string) {
-	for job := range JOB_Channel {
-		tb, err := get_testbench(job.Id)
-		if err != nil {
-			job.Result <- engine.Result{Status: "Error", Error: "Problem not found", Output: ""}
-			continue
+// RunCode handles the /run endpoint — elaborates the design to check for syntax errors only
+func RunCode(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	authHeader := r.Header.Get("Authorization")
+	if authHeader == "" || !strings.HasPrefix(authHeader, "Bearer ") {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+	tokenString := authHeader[7:]
+
+	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+		secret := os.Getenv("JWT_SECRET")
+		if secret == "" {
+			secret = "default_fallback_secret_key_change_in_production"
 		}
-		result := engine.Evaluate(job.Code, tb, workerName)
+		return []byte(secret), nil
+	})
 
-		updateUserStats(job.UserId, result.Status)
+	if err != nil || !token.Valid {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
 
-		job.Result <- result
+	var req RunRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "Invalid request", http.StatusBadRequest)
+		return
+	}
+
+	req.Result = make(chan engine.Result, 1)
+
+	select {
+	case RUN_Channel <- req:
+		// job queued successfully
+	case <-time.After(10 * time.Second):
+		http.Error(w, "Server busy, try again later", http.StatusServiceUnavailable)
+		return
+	}
+
+	response := <-req.Result
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(response)
+}
+
+func StartWorker(workerName string) {
+	for {
+		select {
+		case job := <-JOB_Channel:
+			tb, err := get_testbench(job.Id)
+			if err != nil {
+				job.Result <- engine.Result{Status: "Error", Error: "Problem not found", Output: ""}
+				continue
+			}
+			result := engine.Evaluate(job.Code, tb, workerName)
+			updateUserStats(job.UserId, result.Status)
+			job.Result <- result
+
+		case runJob := <-RUN_Channel:
+			result := engine.Elaborate(runJob.Code, workerName)
+			runJob.Result <- result
+		}
 	}
 }
 

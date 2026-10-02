@@ -42,6 +42,51 @@ type YosysJSON struct {
 	} `json:"design"`
 }
 
+// Elaborate runs iverilog with the -t null target to perform full elaboration
+// (parsing + syntax checking + semantic analysis) without generating simulation output.
+// This is used by the /run endpoint to quickly check if the code is valid.
+func Elaborate(code string, workerName string) Result {
+	tempDir, err := os.MkdirTemp("/dev/shm", "leetvari_elab_*")
+	if err != nil {
+		return Result{Status: "Internal Error", Error: "Failed to create the temporary directory", Output: "null"}
+	}
+	defer os.RemoveAll(tempDir)
+
+	codepath := filepath.Join(tempDir, "code.v")
+
+	if err := os.WriteFile(codepath, []byte(code), 0644); err != nil {
+		return Result{
+			Status: "Error in writing the code to temp file",
+			Error:  err.Error(),
+		}
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+
+	// -t null: elaborate only, no simulation output generated
+	cmd := exec.CommandContext(ctx, "docker", "exec", workerName, "iverilog", "-t", "null", codepath)
+
+	var compileErr bytes.Buffer
+	cmd.Stderr = &compileErr
+
+	if err := cmd.Run(); err != nil {
+		if ctx.Err() == context.DeadlineExceeded {
+			return Result{Status: "Compile Error", Error: "Elaboration timed out (code too large or complex)"}
+		}
+		cleanError := strings.ReplaceAll(compileErr.String(), tempDir+"/", "")
+		return Result{
+			Status: "Compile Error",
+			Error:  cleanError,
+		}
+	}
+
+	return Result{
+		Status: "OK",
+		Output: "Design elaborated successfully — no syntax errors found.",
+	}
+}
+
 func Evaluate(code string, testbench string, workerName string) Result {
 
 	tempDir, err := os.MkdirTemp("/dev/shm", "leetvari_*")
