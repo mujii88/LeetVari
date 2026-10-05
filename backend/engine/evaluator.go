@@ -7,9 +7,14 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 )
+
+const maxOutputBytes = 64 * 1024 // 64 KB output cap
+
+var validWorkerName = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
 
 type Result struct {
 	Status  string `json:"status"`
@@ -130,6 +135,10 @@ func Elaborate(code string, workerName string) Result {
 }
 
 func Evaluate(code string, testbench string, workerName string) Result {
+	// Validate workerName to prevent command injection
+	if !validWorkerName.MatchString(workerName) {
+		return Result{Status: "Internal Error", Error: "Invalid worker name"}
+	}
 
 	tempDir, err := os.MkdirTemp("/dev/shm", "leetvari_*")
 	if err != nil {
@@ -181,8 +190,8 @@ func Evaluate(code string, testbench string, workerName string) Result {
 
 	cmd2 := exec.CommandContext(ctx, "docker", "exec", workerName, "vvp", simpath)
 
-	var simOut bytes.Buffer
-	cmd2.Stdout = &simOut
+	simOut := &bytes.Buffer{}
+	cmd2.Stdout = &limitedWriter{buf: simOut, limit: maxOutputBytes}
 
 	if err := cmd2.Run(); err != nil {
 
@@ -224,7 +233,7 @@ func Evaluate(code string, testbench string, workerName string) Result {
 		if err := json.Unmarshal(statsBytes, &parsedYosys); err != nil {
 			return Result{
 				Status: "INTERNAL_ERROR",
-				Error:  err.Error() + "\nRAW YOSYS OUTPUT:\n" + string(statsBytes),
+				Error:  "Failed to parse synthesis results",
 			}
 		}
 
@@ -253,4 +262,24 @@ func Evaluate(code string, testbench string, workerName string) Result {
 		Output: cleanOutput,
 	}
 
+}
+
+// limitedWriter caps the amount of data written to prevent memory exhaustion from
+// malicious code producing unbounded output.
+type limitedWriter struct {
+	buf   *bytes.Buffer
+	limit int
+}
+
+func (lw *limitedWriter) Write(p []byte) (int, error) {
+	remaining := lw.limit - lw.buf.Len()
+	if remaining <= 0 {
+		return len(p), nil // silently discard
+	}
+	if len(p) > remaining {
+		p = p[:remaining]
+	}
+	lw.buf.Write(p)
+	// Return original length so exec doesn't error
+	return len(p), nil
 }

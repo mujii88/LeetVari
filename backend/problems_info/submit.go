@@ -131,13 +131,19 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 				return nil, fmt.Errorf("JWT_SECRET not configured")
 			}
 			return []byte(secret), nil
-		})
+		},
+			jwt.WithIssuer("leetvari"),
+			jwt.WithExpirationRequired(),
+		)
 
-		if err == nil && token.Valid {
-			if claims, ok := token.Claims.(jwt.MapClaims); ok {
-				if userIDFloat, ok := claims["user_id"].(float64); ok {
-					secureUserID = int(userIDFloat)
-				}
+		if err != nil || !token.Valid {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+
+		if claims, ok := token.Claims.(jwt.MapClaims); ok {
+			if userIDFloat, ok := claims["user_id"].(float64); ok {
+				secureUserID = int(userIDFloat)
 			}
 		}
 	}
