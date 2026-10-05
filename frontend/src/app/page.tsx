@@ -475,11 +475,13 @@ function OutputPanel({
   elaborateState,
   submitOutput,
   submitState,
+  submitMetrics,
 }: {
   elaborateOutput: string;
   elaborateState: ResultState;
   submitOutput: string;
   submitState: ResultState;
+  submitMetrics?: any;
 }) {
   const [activeTab, setActiveTab] = useState("elaborate");
 
@@ -654,7 +656,7 @@ function OutputPanel({
               </div>
             )}
             {submitState === "accepted" && (
-              <div className="flex flex-col items-center justify-center py-8 gap-2 animate-success">
+              <div className="flex flex-col items-center justify-center py-8 gap-2 animate-success w-full max-w-3xl mx-auto">
                 <CircleCheck
                   className="size-10"
                   style={{ color: "var(--lv-success)" }}
@@ -675,6 +677,31 @@ function OutputPanel({
                 >
                   {submitOutput}
                 </pre>
+                
+                {submitMetrics && (
+                  <div className="mt-6 w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <h3 className="mb-4 text-[13px] font-semibold text-center uppercase tracking-wider" style={{ color: "var(--lv-text-2)" }}>
+                      Synthesis Metrics
+                    </h3>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {[
+                        { label: "Cells", value: submitMetrics.number_of_cells },
+                        { label: "Wires", value: submitMetrics.number_of_wires },
+                        { label: "Wire Bits", value: submitMetrics.number_of_wire_bits },
+                        { label: "Public Wires", value: submitMetrics.number_of_public_wires },
+                        { label: "Pub Wire Bits", value: submitMetrics.number_of_public_wire_bits },
+                        { label: "Memories", value: submitMetrics.number_of_memories },
+                        { label: "Memory Bits", value: submitMetrics.number_of_memory_bits },
+                        { label: "Processes", value: submitMetrics.number_of_processes },
+                      ].map((m, i) => (
+                        <div key={i} className="flex flex-col items-center justify-center rounded-lg p-3 text-center transition-all hover:scale-105" style={{ background: "var(--bg-raised)", border: "1px solid var(--lv-border)" }}>
+                          <span className="text-2xl font-bold tabular-nums tracking-tight" style={{ color: "var(--lv-accent)" }}>{m.value ?? 0}</span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider mt-1.5 opacity-70" style={{ color: "var(--lv-text-3)" }}>{m.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
             {submitState === "wrong" && (
@@ -751,6 +778,7 @@ function HomeContent() {
   const [elaborateState, setElaborateState] = useState<ResultState>("idle");
   const [submitOutput, setSubmitOutput] = useState<string>("");
   const [submitState, setSubmitState] = useState<ResultState>("idle");
+  const [submitMetrics, setSubmitMetrics] = useState<any>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isRunning, setIsRunning] = useState(false);
   const [fontSize, setFontSize] = useState(14);
@@ -844,6 +872,7 @@ function HomeContent() {
 
       if (data.status === "Accepted") {
         setSubmitState("accepted");
+        setSubmitMetrics(data.metrics || null);
       } else if (data.status === "Compile Error" || data.status === "INTERNAL_ERROR") {
         setSubmitState("error");
         setSubmitOutput(data.error || output);
@@ -1003,6 +1032,7 @@ function HomeContent() {
                     elaborateState={elaborateState}
                     submitOutput={submitOutput}
                     submitState={submitState}
+                    submitMetrics={submitMetrics}
                   />
                 </div>
               </ResizablePanel>
