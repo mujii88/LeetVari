@@ -6,5 +6,4 @@
  * backend lives.  During local development it falls back to
  * localhost:80.
  */
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost";
+export const API_URL = "/api";
