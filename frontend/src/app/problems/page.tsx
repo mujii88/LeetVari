@@ -19,21 +19,15 @@ export default function ProblemsPage() {
 }
 
 function ProblemsContent() {
-  const { theme, setTheme } = useTheme();
+  const { theme, cycleTheme } = useTheme();
   const [problems, setProblems] = useState<Problem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const cycleTheme = () => {
-    if (theme === "dark") setTheme("light");
-    else if (theme === "light") setTheme("system");
-    else setTheme("dark");
-  };
-
   const themeIcon =
-    theme === "dark" ? <Moon className="size-4" /> : <Sun className="size-4" />;
+    theme === "paper" ? <Sun className="size-4" /> : <Moon className="size-4" />;
   const themeLabel =
-    theme === "dark" ? "Dark" : theme === "light" ? "Light" : "System";
+    theme === "paper" ? "Paper" : theme === "ember" ? "Ember" : "Midnight";
 
   useEffect(() => {
     async function fetchProblems() {
