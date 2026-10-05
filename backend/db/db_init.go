@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"errors"
 	"os"
+	"time"
 
 	_ "github.com/lib/pq"
 )
@@ -29,6 +30,12 @@ func Dbinit() DB_conn {
 			Error: err,
 		}
 	}
+
+	// Connection pool limits to prevent resource exhaustion
+	DB.SetMaxOpenConns(25)
+	DB.SetMaxIdleConns(10)
+	DB.SetConnMaxLifetime(5 * time.Minute)
+	DB.SetConnMaxIdleTime(2 * time.Minute)
 
 	if err := DB.Ping(); err != nil {
 		return DB_conn{

@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
 	"os"
 	"strings"
@@ -32,6 +31,7 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req LoginRequest
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20) // 1 MB limit
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request", http.StatusBadRequest)
 		return
@@ -97,13 +97,14 @@ func getOrCreateUser(email, name string) (int, error) {
 func generateJWT(userID int, email string) (string, error) {
 	jwtSecretKey := []byte(os.Getenv("JWT_SECRET"))
 	if len(jwtSecretKey) == 0 {
-		log.Println("WARNING: JWT_SECRET not set, using fallback key — do NOT use in production")
-		jwtSecretKey = []byte("default_fallback_secret_key_change_in_production")
+		return "", fmt.Errorf("JWT_SECRET environment variable is not set")
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"user_id": userID,
 		"email":   email,
+		"iss":     "leetvari",
+		"iat":     time.Now().Unix(),
 		"exp":     time.Now().Add(time.Hour * 24).Unix(),
 	})
 

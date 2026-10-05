@@ -2,6 +2,7 @@ package problemsinfo
 
 import (
 	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -121,9 +122,13 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 	if authHeader != "" && strings.HasPrefix(authHeader, "Bearer ") {
 		tokenString := authHeader[7:]
 		token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+			// Enforce signing algorithm to prevent alg:none attacks
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+			}
 			secret := os.Getenv("JWT_SECRET")
 			if secret == "" {
-				secret = "default_fallback_secret_key_change_in_production"
+				return nil, fmt.Errorf("JWT_SECRET not configured")
 			}
 			return []byte(secret), nil
 		})
@@ -138,6 +143,7 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req SubmitRequest
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20) // 1 MB limit
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request", http.StatusBadRequest)
 		return

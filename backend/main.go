@@ -7,16 +7,29 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
+	"time"
 
 	"github.com/joho/godotenv"
 )
 
-// corsMiddleware adds CORS headers so the frontend can make requests
+// corsMiddleware adds CORS headers restricted to the configured frontend origin
 func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
+		allowedOrigin := os.Getenv("FRONTEND_ORIGIN")
+		if allowedOrigin == "" {
+			allowedOrigin = "http://localhost:3000"
+		}
+
+		origin := r.Header.Get("Origin")
+		if origin == allowedOrigin {
+			w.Header().Set("Access-Control-Allow-Origin", allowedOrigin)
+			w.Header().Set("Access-Control-Allow-Credentials", "true")
+		}
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("X-Frame-Options", "DENY")
 
 		// Handle preflight requests
 		if r.Method == http.MethodOptions {
@@ -31,6 +44,14 @@ func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
 func main() {
 	if err := godotenv.Load(); err != nil {
 		log.Fatal("Error loading .env file:", err)
+	}
+
+	// Validate critical environment variables at startup
+	if os.Getenv("JWT_SECRET") == "" {
+		log.Fatal("FATAL: JWT_SECRET environment variable must be set")
+	}
+	if len(os.Getenv("JWT_SECRET")) < 32 {
+		log.Fatal("FATAL: JWT_SECRET must be at least 32 characters long")
 	}
 
 	conn := db.Dbinit()
@@ -50,8 +71,15 @@ func main() {
 	http.HandleFunc("/run", corsMiddleware(problemsinfo.RunCode))
 	http.HandleFunc("/login", corsMiddleware(auth.LoginHandler))
 	http.HandleFunc("/profile", corsMiddleware(auth.ProfileHandler))
-	fmt.Println("LeetVari backend running on port 80...")
-	if err := http.ListenAndServe(":80", nil); err != nil {
+	fmt.Println("LeetVari backend running on port 8080...")
+
+	srv := &http.Server{
+		Addr:         ":8080",
+		ReadTimeout:  15 * time.Second,
+		WriteTimeout: 30 * time.Second,
+		IdleTimeout:  60 * time.Second,
+	}
+	if err := srv.ListenAndServe(); err != nil {
 		log.Fatal("Server crashed: ", err)
 	}
 }

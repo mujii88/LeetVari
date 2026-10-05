@@ -781,7 +781,8 @@ function HomeContent() {
     setElaborateState("running");
     try {
       const token = localStorage.getItem("leetvari_token") || "";
-      const response = await fetch(`${API_URL}/run`, {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || API_URL;
+      const response = await fetch(`${apiUrl}/run`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

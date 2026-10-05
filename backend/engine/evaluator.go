@@ -205,7 +205,9 @@ func Evaluate(code string, testbench string, workerName string) Result {
 		yosys_ctx, yosys_cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer yosys_cancel()
 
-		yosysScript := "synth -auto-top; tee -o " + statsPath + " stat -json"
+		// Sanitize statsPath — ensure it doesn't contain shell metacharacters
+		safeStatsPath := filepath.Clean(statsPath)
+		yosysScript := "synth -auto-top; tee -o " + safeStatsPath + " stat -json"
 
 		cmd3 := exec.CommandContext(yosys_ctx, "docker", "exec", workerName, "yosys", "-q", "-p", yosysScript, codepath)
 

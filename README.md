@@ -68,8 +68,17 @@ Set up your `.env`:
 
 ```
 DATABASE_URL=postgres://user:password@localhost:5432/leetvari?sslmode=disable
-JWT_SECRET=your_jwt_secret_here
+JWT_SECRET=your_jwt_secret_here_must_be_at_least_32_chars
 GOOGLE_CLIENT_ID=your_google_client_id_here
+FRONTEND_ORIGIN=http://localhost:3000
+```
+
+> **Security:** `JWT_SECRET` must be at least 32 characters. The server will refuse to start otherwise.
+
+For the frontend, create `frontend/.env.local`:
+
+```
+NEXT_PUBLIC_API_URL=http://localhost:8080
 ```
 
 Build the sandbox and spin up workers:
