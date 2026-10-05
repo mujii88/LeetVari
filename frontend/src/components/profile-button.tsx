@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { GoogleLogin } from "@react-oauth/google";
 import { useAuth, type User } from "./auth-provider";
+import { API_URL } from "@/lib/config";
 import {
   X,
   LogOut,
@@ -208,7 +209,7 @@ function ProfileDropdown({
       const token = localStorage.getItem("leetvari_token");
       if (!token) return;
       try {
-        const res = await fetch("http://20.215.190.250/profile", {
+        const res = await fetch(`${API_URL}/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {

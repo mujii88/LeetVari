@@ -11,7 +11,7 @@ import {
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { jwtDecode } from "jwt-decode";
 
-const API_URL = "http://20.215.190.250";
+import { API_URL } from "@/lib/config";
 const GOOGLE_CLIENT_ID =
   "547364219384-4juo4uq2o9tu1khtvgvlrkj0pnpfipjq.apps.googleusercontent.com";
 

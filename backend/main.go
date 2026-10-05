@@ -8,33 +8,48 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/joho/godotenv"
 )
 
-// corsMiddleware adds CORS headers restricted to the configured frontend origin
-func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		allowedOrigin := os.Getenv("FRONTEND_ORIGIN")
-		if allowedOrigin == "" {
-			allowedOrigin = "http://localhost:3000"
+// getAllowedOrigins returns the list of allowed CORS origins from the
+// FRONTEND_ORIGIN env var (comma-separated) plus a localhost fallback for dev.
+func getAllowedOrigins() []string {
+	raw := os.Getenv("FRONTEND_ORIGIN")
+	if raw == "" {
+		return []string{"http://localhost:3000"}
+	}
+	var origins []string
+	for _, o := range strings.Split(raw, ",") {
+		o = strings.TrimSpace(o)
+		if o != "" {
+			origins = append(origins, o)
 		}
+	}
+	return origins
+}
 
+// corsMiddleware adds CORS headers restricted to the configured frontend origins
+func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
+	allowed := getAllowedOrigins()
+
+	return func(w http.ResponseWriter, r *http.Request) {
 		// Security headers — always set regardless of origin
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
-		w.Header().Set("X-XSS-Protection", "0") // Disabled; CSP is the modern replacement
-		w.Header().Set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
-		w.Header().Set("Strict-Transport-Security", "max-age=63072000; includeSubDomains")
 
 		origin := r.Header.Get("Origin")
-		if origin == allowedOrigin {
-			w.Header().Set("Access-Control-Allow-Origin", allowedOrigin)
-			w.Header().Set("Access-Control-Allow-Credentials", "true")
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+		for _, ao := range allowed {
+			if origin == ao {
+				w.Header().Set("Access-Control-Allow-Origin", origin)
+				w.Header().Set("Access-Control-Allow-Credentials", "true")
+				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+				w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+				break
+			}
 		}
 
 		// Handle preflight requests
@@ -48,9 +63,8 @@ func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
 }
 
 func main() {
-	if err := godotenv.Load(); err != nil {
-		log.Fatal("Error loading .env file:", err)
-	}
+	// Load .env if present (non-fatal — production sets env vars directly)
+	_ = godotenv.Load()
 
 	// Validate critical environment variables at startup
 	if os.Getenv("JWT_SECRET") == "" {
@@ -77,10 +91,14 @@ func main() {
 	http.HandleFunc("/run", corsMiddleware(problemsinfo.RunCode))
 	http.HandleFunc("/login", corsMiddleware(auth.LoginHandler))
 	http.HandleFunc("/profile", corsMiddleware(auth.ProfileHandler))
-	fmt.Println("LeetVari backend running on port 8080...")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "80"
+	}
+	fmt.Printf("LeetVari backend running on port %s...\n", port)
 
 	srv := &http.Server{
-		Addr:         ":8080",
+		Addr:         ":" + port,
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 30 * time.Second,
 		IdleTimeout:  60 * time.Second,

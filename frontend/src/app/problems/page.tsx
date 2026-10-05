@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { API_URL } from "@/lib/config";
 import { useTheme } from "@/components/theme-provider";
 import { ProfileButton } from "@/components/profile-button";
 import { Sun, Moon, Loader2, ChevronLeft } from "lucide-react";
@@ -32,7 +33,7 @@ function ProblemsContent() {
   useEffect(() => {
     async function fetchProblems() {
       try {
-        const response = await fetch(`http://20.215.190.250/problems`);
+        const response = await fetch(`${API_URL}/problems`);
         if (!response.ok) {
           throw new Error("Failed to fetch problems");
         }

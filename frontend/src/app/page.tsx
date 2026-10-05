@@ -40,7 +40,7 @@ import {
   SearchCode,
 } from "lucide-react";
 
-const API_URL = "http://20.215.190.250";
+import { API_URL } from "@/lib/config";
 
 /* ─── Default fallback starter code ─── */
 const DEFAULT_STARTER = `// Loading problem...\n`;
@@ -781,8 +781,7 @@ function HomeContent() {
     setElaborateState("running");
     try {
       const token = localStorage.getItem("leetvari_token") || "";
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || API_URL;
-      const response = await fetch(`${apiUrl}/run`, {
+      const response = await fetch(`${API_URL}/run`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

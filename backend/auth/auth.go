@@ -133,7 +133,8 @@ func ProfileHandler(w http.ResponseWriter, r *http.Request) {
 
 	jwtSecretKey := []byte(os.Getenv("JWT_SECRET"))
 	if len(jwtSecretKey) == 0 {
-		jwtSecretKey = []byte("default_fallback_secret_key_change_in_production")
+		http.Error(w, "Server configuration error", http.StatusInternalServerError)
+		return
 	}
 
 	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
