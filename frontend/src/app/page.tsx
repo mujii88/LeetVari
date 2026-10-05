@@ -950,12 +950,20 @@ function HomeContent() {
               {/* Code Editor */}
               <ResizablePanel defaultSize={65} minSize={30}>
                 <div
-                  className="flex h-full flex-col overflow-hidden"
-                  style={{
-                    background: "var(--bg-panel)",
-                    borderRadius: 12,
-                    border: "1px solid var(--lv-border)",
-                  }}
+                  className={
+                    isFullscreen
+                      ? "fixed inset-0 z-50 flex flex-col overflow-hidden"
+                      : "flex h-full flex-col overflow-hidden"
+                  }
+                  style={
+                    isFullscreen
+                      ? { background: "var(--bg-panel)" }
+                      : {
+                          background: "var(--bg-panel)",
+                          borderRadius: 12,
+                          border: "1px solid var(--lv-border)",
+                        }
+                  }
                 >
                   {/* Editor tab bar */}
                   <TabBar
