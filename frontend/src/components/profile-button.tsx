@@ -57,7 +57,7 @@ function LoginModal({ onClose }: { onClose: () => void }) {
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 flex items-center justify-center rounded-md btn-press focus-ring transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-90 active:rotate-90"
+          className="absolute top-3 right-3 flex items-center justify-center rounded-md btn-press focus-ring transition-all duration-200 hover:bg-white/10 hover:text-white cursor-pointer group"
           style={{
             width: 28,
             height: 28,
@@ -67,7 +67,7 @@ function LoginModal({ onClose }: { onClose: () => void }) {
           }}
           aria-label="Close login modal"
         >
-          <X className="size-4" />
+          <X className="size-4 transition-transform duration-300 group-hover:rotate-90 group-active:scale-90" />
         </button>
 
         {/* Content */}
