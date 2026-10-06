@@ -160,7 +160,8 @@ func ProfileHandler(w http.ResponseWriter, r *http.Request) {
 	userID := int(userIDFloat)
 
 	var name string
-	err = db.DB.QueryRow("SELECT name FROM Users WHERE id = $1", userID).Scan(&name)
+	var problemsSolved, totalSubmissions int
+	err = db.DB.QueryRow("SELECT name, COALESCE(problems_solved, 0), COALESCE(total_submissions, 0) FROM Users WHERE id = $1", userID).Scan(&name, &problemsSolved, &totalSubmissions)
 	if err != nil {
 		name = email // fallback
 	}
@@ -168,8 +169,8 @@ func ProfileHandler(w http.ResponseWriter, r *http.Request) {
 	response := ProfileResponse{
 		Name:             name,
 		Email:            email,
-		ProblemsSolved:   0,
-		TotalSubmissions: 0,
+		ProblemsSolved:   problemsSolved,
+		TotalSubmissions: totalSubmissions,
 	}
 
 	w.Header().Set("Content-Type", "application/json")
