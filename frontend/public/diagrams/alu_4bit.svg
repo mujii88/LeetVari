@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" height="200">
+  <!-- V-shape polygon for ALU -->
+  <polygon points="120,40 220,70 220,130 120,160 120,110 140,100 120,90" fill="transparent" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="180" y="25" fill="#E2E8F0" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">4-bit ALU</text>
+  
+  <text x="185" y="105" fill="#A0AEC0" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">ALU</text>
+
+  <!-- Input A (4-bit) -->
+  <line x1="70" y1="65" x2="120" y2="65" stroke="#A0AEC0" stroke-width="4"/>
+  <text x="60" y="70" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">a[3:0]</text>
+  <text x="135" y="70" fill="#E2E8F0" font-family="monospace" font-size="14">A</text>
+
+  <!-- Input B (4-bit) -->
+  <line x1="70" y1="135" x2="120" y2="135" stroke="#A0AEC0" stroke-width="4"/>
+  <text x="60" y="140" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">b[3:0]</text>
+  <text x="135" y="140" fill="#E2E8F0" font-family="monospace" font-size="14">B</text>
+
+  <!-- Input Opcode (2-bit) -->
+  <line x1="170" y1="180" x2="170" y2="145" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="170" y="195" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="middle">opcode[1:0]</text>
+
+  <!-- Output Result (4-bit) -->
+  <line x1="220" y1="100" x2="270" y2="100" stroke="#A0AEC0" stroke-width="4"/>
+  <text x="280" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">result[3:0]</text>
+</svg>

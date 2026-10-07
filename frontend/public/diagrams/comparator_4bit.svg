@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" height="200">
+  <rect x="120" y="40" width="120" height="120" rx="4" fill="transparent" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="180" y="25" fill="#E2E8F0" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">4-bit Comparator</text>
+
+  <!-- Input A (4-bit) -->
+  <line x1="70" y1="70" x2="120" y2="70" stroke="#A0AEC0" stroke-width="4"/>
+  <text x="60" y="75" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">a[3:0]</text>
+  <text x="135" y="75" fill="#E2E8F0" font-family="monospace" font-size="14">A</text>
+
+  <!-- Input B (4-bit) -->
+  <line x1="70" y1="130" x2="120" y2="130" stroke="#A0AEC0" stroke-width="4"/>
+  <text x="60" y="135" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">b[3:0]</text>
+  <text x="135" y="135" fill="#E2E8F0" font-family="monospace" font-size="14">B</text>
+
+  <!-- Output GT -->
+  <line x1="240" y1="60" x2="290" y2="60" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="300" y="65" fill="#E2E8F0" font-family="monospace" font-size="14">gt</text>
+  <text x="230" y="65" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">A&gt;B</text>
+
+  <!-- Output EQ -->
+  <line x1="240" y1="100" x2="290" y2="100" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="300" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">eq</text>
+  <text x="230" y="105" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">A=B</text>
+
+  <!-- Output LT -->
+  <line x1="240" y1="140" x2="290" y2="140" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="300" y="145" fill="#E2E8F0" font-family="monospace" font-size="14">lt</text>
+  <text x="230" y="145" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">A&lt;B</text>
+</svg>
