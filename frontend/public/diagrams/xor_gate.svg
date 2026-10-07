@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" fill="none">
+  <!-- Input lines -->
+  <line x1="20" y1="40" x2="60" y2="40" stroke="#A0AEC0" stroke-width="2" stroke-linecap="round"/>
+  <line x1="20" y1="80" x2="60" y2="80" stroke="#A0AEC0" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- XOR Gate Body -->
+  <path d="M 50 20 Q 70 60 50 100" stroke="#E2E8F0" stroke-width="2" fill="none"/>
+  <path d="M 60 20 Q 80 60 60 100 Q 110 100 140 60 Q 110 20 60 20 Z" stroke="#E2E8F0" stroke-width="2" fill="none"/>
+
+  <!-- Output line -->
+  <line x1="140" y1="60" x2="180" y2="60" stroke="#A0AEC0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Labels -->
+  <text x="25" y="35" font-family="JetBrains Mono, monospace" font-size="14" fill="#A0AEC0">A</text>
+  <text x="25" y="75" font-family="JetBrains Mono, monospace" font-size="14" fill="#A0AEC0">B</text>
+  <text x="165" y="55" font-family="JetBrains Mono, monospace" font-size="14" fill="#A0AEC0">Y</text>
+</svg>
