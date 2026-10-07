@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo, memo } from "react";
 import Editor, { type Monaco } from "@monaco-editor/react";
 import type { editor } from "monaco-editor";
 
@@ -180,7 +180,7 @@ interface CodeEditorProps {
   fontSize?: number;
 }
 
-export default function CodeEditor({
+export default memo(function CodeEditor({
   value,
   onChange,
   theme = "midnight",
@@ -192,6 +192,47 @@ export default function CodeEditor({
     registerThemes(monaco);
   }, []);
 
+  const options = useMemo(() => ({
+    fontSize,
+    fontFamily: "'JetBrains Mono', var(--font-geist-mono), 'Fira Code', monospace",
+    fontLigatures: false /* CRITICAL: "<=" must NOT render as ≤ in Verilog */,
+    lineHeight: 1.65,
+    minimap: { enabled: false },
+    padding: { top: 16, bottom: 16 },
+    scrollBeyondLastLine: false,
+    renderLineHighlight: "all" as const,
+    lineNumbersMinChars: 3,
+    glyphMargin: false,
+    folding: true,
+    bracketPairColorization: {
+      enabled: true,
+      independentColorPoolPerBracketType: true,
+    },
+    guides: {
+      indentation: true,
+      highlightActiveIndentation: true,
+      bracketPairs: true,
+    },
+    overviewRulerLanes: 0,
+    hideCursorInOverviewRuler: true,
+    overviewRulerBorder: false,
+    cursorBlinking: "smooth" as const,
+    cursorSmoothCaretAnimation: "on" as const,
+    smoothScrolling: true,
+    formatOnPaste: true,
+    formatOnType: true,
+    autoClosingBrackets: "always" as const,
+    autoClosingQuotes: "always" as const,
+    tabSize: 2,
+    insertSpaces: true,
+    scrollbar: {
+      vertical: "auto" as const,
+      horizontal: "auto" as const,
+      verticalScrollbarSize: 6,
+      horizontalScrollbarSize: 6,
+    },
+  }), [fontSize]);
+
   return (
     <Editor
       height="100%"
@@ -200,47 +241,7 @@ export default function CodeEditor({
       onChange={onChange}
       theme={monacoTheme}
       beforeMount={handleBeforeMount}
-      options={{
-        fontSize,
-        fontFamily:
-          "'JetBrains Mono', var(--font-geist-mono), 'Fira Code', monospace",
-        fontLigatures: false /* CRITICAL: "<=" must NOT render as ≤ in Verilog */,
-        lineHeight: 1.65,
-        minimap: { enabled: false },
-        padding: { top: 16, bottom: 16 },
-        scrollBeyondLastLine: false,
-        renderLineHighlight: "all",
-        lineNumbersMinChars: 3,
-        glyphMargin: false,
-        folding: true,
-        bracketPairColorization: {
-          enabled: true,
-          independentColorPoolPerBracketType: true,
-        },
-        guides: {
-          indentation: true,
-          highlightActiveIndentation: true,
-          bracketPairs: true,
-        },
-        overviewRulerLanes: 0,
-        hideCursorInOverviewRuler: true,
-        overviewRulerBorder: false,
-        cursorBlinking: "smooth",
-        cursorSmoothCaretAnimation: "on",
-        smoothScrolling: true,
-        formatOnPaste: true,
-        formatOnType: true,
-        autoClosingBrackets: "always",
-        autoClosingQuotes: "always",
-        tabSize: 2,
-        insertSpaces: true,
-        scrollbar: {
-          vertical: "auto",
-          horizontal: "auto",
-          verticalScrollbarSize: 6,
-          horizontalScrollbarSize: 6,
-        },
-      }}
+      options={options}
     />
   );
-}
+});

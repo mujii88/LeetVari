@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef, Suspense } from "react";
+import { useState, useCallback, useEffect, useRef, Suspense, memo, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
   ResizablePanelGroup,
@@ -271,12 +271,55 @@ function TabBar({
 /* ═══════════════════════════════════════════════════════
    PROBLEM PANEL
    ═══════════════════════════════════════════════════════ */
-function ProblemPanel({ problem }: { problem: { id: number; title: string; description: string; difficulty: string } | null }) {
+const ProblemPanel = memo(function ProblemPanel({ problem }: { problem: { id: number; title: string; description: string; difficulty: string } | null }) {
   const [activeTab, setActiveTab] = useState("description");
 
   const tabs = [
     { key: "description", label: "Description" },
   ];
+
+  const markdownComponents: Components = useMemo(() => ({
+    table: ({ node: _node, ...props }) => (
+      <div className="overflow-x-auto my-4 rounded-lg" style={{ border: "1px solid var(--lv-border)" }}>
+        <table className="truth-table w-full text-sm" style={{ borderCollapse: "collapse" }} {...props} />
+      </div>
+    ),
+    thead: ({ node: _node, ...props }) => (
+      <thead style={{ borderBottom: "1px solid var(--lv-border-strong)" }} {...props} />
+    ),
+    th: ({ node: _node, ...props }) => (
+      <th className="px-4 font-medium" style={{ height: 44, color: "var(--lv-text-2)", fontSize: 12, borderLeft: "1px solid var(--lv-border-strong)" }} {...props} />
+    ),
+    td: ({ node: _node, ...props }) => (
+      <td className="px-4" style={{ height: 44, fontSize: 14, borderLeft: "1px solid var(--lv-border-strong)", borderBottom: "1px solid var(--lv-border)" }} {...props} />
+    ),
+    code: ({ node: _node, className, ...props }) => {
+      const match = /language-(\w+)/.exec(className || "");
+      return !match ? (
+        <code className="code-chip" {...props} />
+      ) : (
+        <pre
+          className="rounded-lg p-4 font-mono text-[13px] leading-relaxed block overflow-x-auto my-4"
+          style={{ background: "var(--bg-editor)", border: "1px solid var(--lv-border)" }}
+        >
+          <code className={className} {...props} />
+        </pre>
+      );
+    },
+    h1: ({ node: _node, ...props }) => <h1 className="text-xl font-bold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
+    h2: ({ node: _node, ...props }) => <h2 className="text-lg font-semibold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
+    h3: ({ node: _node, ...props }) => <h3 className="section-label mt-6 mb-3" {...props} />,
+    p: ({ node: _node, ...props }) => <p className="mb-4" {...props} />,
+    ul: ({ node: _node, ...props }) => <ul className="list-disc pl-5 mb-4 space-y-2" {...props} />,
+    ol: ({ node: _node, ...props }) => <ol className="list-decimal pl-5 mb-4 space-y-2" {...props} />,
+    li: ({ node: _node, ...props }) => <li {...props} />,
+    img: ({ node: _node, src, alt, ...props }) => {
+      if (typeof src === 'string' && src.endsWith('.svg')) {
+        return <InlineSvg src={src} alt={alt} />;
+      }
+      return <img src={src || ""} alt={alt || ""} className="rounded-lg my-4 max-w-full" {...props} />;
+    }
+  }), []);
 
   return (
     <div className="flex h-full flex-col">
@@ -318,48 +361,7 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
               >
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
-                  components={{
-                    table: ({ node: _node, ...props }) => (
-                      <div className="overflow-x-auto my-4 rounded-lg" style={{ border: "1px solid var(--lv-border)" }}>
-                        <table className="truth-table w-full text-sm" style={{ borderCollapse: "collapse" }} {...props} />
-                      </div>
-                    ),
-                    thead: ({ node: _node, ...props }) => (
-                      <thead style={{ borderBottom: "1px solid var(--lv-border-strong)" }} {...props} />
-                    ),
-                    th: ({ node: _node, ...props }) => (
-                      <th className="px-4 font-medium" style={{ height: 44, color: "var(--lv-text-2)", fontSize: 12, borderLeft: "1px solid var(--lv-border-strong)" }} {...props} />
-                    ),
-                    td: ({ node: _node, ...props }) => (
-                      <td className="px-4" style={{ height: 44, fontSize: 14, borderLeft: "1px solid var(--lv-border-strong)", borderBottom: "1px solid var(--lv-border)" }} {...props} />
-                    ),
-                    code: ({ node: _node, className, ...props }) => {
-                      const match = /language-(\w+)/.exec(className || "");
-                      return !match ? (
-                        <code className="code-chip" {...props} />
-                      ) : (
-                        <pre
-                          className="rounded-lg p-4 font-mono text-[13px] leading-relaxed block overflow-x-auto my-4"
-                          style={{ background: "var(--bg-editor)", border: "1px solid var(--lv-border)" }}
-                        >
-                          <code className={className} {...props} />
-                        </pre>
-                      );
-                    },
-                    h1: ({ node: _node, ...props }) => <h1 className="text-xl font-bold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
-                    h2: ({ node: _node, ...props }) => <h2 className="text-lg font-semibold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
-                    h3: ({ node: _node, ...props }) => <h3 className="section-label mt-6 mb-3" {...props} />,
-                    p: ({ node: _node, ...props }) => <p className="mb-4" {...props} />,
-                    ul: ({ node: _node, ...props }) => <ul className="list-disc pl-5 mb-4 space-y-2" {...props} />,
-                    ol: ({ node: _node, ...props }) => <ol className="list-decimal pl-5 mb-4 space-y-2" {...props} />,
-                    li: ({ node: _node, ...props }) => <li {...props} />,
-                    img: ({ node: _node, src, alt, ...props }) => {
-                      if (typeof src === 'string' && src.endsWith('.svg')) {
-                        return <InlineSvg src={src} alt={alt} />;
-                      }
-                      return <img src={src || ""} alt={alt || ""} className="rounded-lg my-4 max-w-full" {...props} />;
-                    }
-                  }}
+                  components={markdownComponents}
                 >
                   {problem.description}
                 </ReactMarkdown>
@@ -370,7 +372,7 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
       </div>
     </div>
   );
-}
+});
 
 function InlineSvg({ src, alt }: { src: string; alt?: string }) {
   const [svg, setSvg] = useState<string | null>(null);
