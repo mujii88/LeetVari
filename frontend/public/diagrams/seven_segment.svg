@@ -43,5 +43,5 @@
   
   <!-- g -->
   <line x1="375" y1="100" x2="425" y2="100" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
-  <text x="400" y="95" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="middle">g</text>
+  <text x="400" y="88" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="middle">g</text>
 </svg>
