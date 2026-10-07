@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" height="200">
-  <rect x="100" y="50" width="150" height="100" rx="4" fill="transparent" stroke="#A0AEC0" stroke-width="2"/>
-  <text x="175" y="35" fill="#E2E8F0" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">4-bit Shift Register</text>
+  <rect x="100" y="50" width="150" height="100" rx="4" fill="transparent" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="175" y="35" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">4-bit Shift Register</text>
 
   <!-- Input D -->
-  <line x1="50" y1="80" x2="100" y2="80" stroke="#A0AEC0" stroke-width="2"/>
-  <text x="40" y="85" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">d</text>
-  <text x="110" y="85" fill="#E2E8F0" font-family="monospace" font-size="14">D</text>
+  <line x1="50" y1="80" x2="100" y2="80" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">d</text>
+  <text x="110" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14">D</text>
 
   <!-- Input CLK -->
-  <line x1="50" y1="120" x2="100" y2="120" stroke="#A0AEC0" stroke-width="2"/>
-  <text x="40" y="125" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">clk</text>
-  <polyline points="100,110 110,120 100,130" fill="transparent" stroke="#A0AEC0" stroke-width="2"/>
+  <line x1="50" y1="120" x2="100" y2="120" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="125" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">clk</text>
+  <polyline points="100,110 110,120 100,130" fill="transparent" stroke="var(--lv-text-2)" stroke-width="2"/>
 
   <!-- Input RST -->
-  <line x1="175" y1="180" x2="175" y2="150" stroke="#A0AEC0" stroke-width="2"/>
-  <text x="175" y="195" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
-  <text x="175" y="140" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="middle">RST</text>
+  <line x1="175" y1="180" x2="175" y2="150" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="175" y="195" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="175" y="140" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="middle">RST</text>
 
   <!-- Output Q -->
-  <line x1="250" y1="100" x2="300" y2="100" stroke="#A0AEC0" stroke-width="4"/>
-  <text x="310" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">q[3:0]</text>
-  <text x="240" y="105" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">Q[3:0]</text>
+  <line x1="250" y1="100" x2="300" y2="100" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="310" y="105" fill="var(--lv-text)" font-family="monospace" font-size="14">q[3:0]</text>
+  <text x="240" y="105" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">Q[3:0]</text>
 </svg>
