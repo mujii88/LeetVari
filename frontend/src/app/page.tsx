@@ -879,6 +879,9 @@ function HomeContent() {
       if (data.status === "Accepted") {
         setSubmitState("accepted");
         setSubmitMetrics(data.metrics || null);
+        if (problem) {
+          setProblem({ ...problem, is_solved: true });
+        }
       } else if (data.status === "Compile Error" || data.status === "INTERNAL_ERROR") {
         setSubmitState("error");
         setSubmitOutput(data.error || output);
