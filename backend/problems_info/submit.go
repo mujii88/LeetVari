@@ -1,6 +1,7 @@
 package problemsinfo
 
 import (
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -66,6 +67,7 @@ type ProblemSummary struct {
 	Id         int    `json:"id"`
 	Title      string `json:"title"`
 	Difficulty string `json:"difficulty"`
+	Module     string `json:"module"`
 }
 
 func GetAllProblems(w http.ResponseWriter, r *http.Request) {
@@ -74,7 +76,7 @@ func GetAllProblems(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	query := "SELECT id, title, difficulty FROM Problems ORDER BY id ASC"
+	query := "SELECT id, title, difficulty, module FROM Problems ORDER BY id ASC"
 	rows, err := db.DB.Query(query)
 	if err != nil {
 		http.Error(w, "Database error", http.StatusInternalServerError)
@@ -85,8 +87,14 @@ func GetAllProblems(w http.ResponseWriter, r *http.Request) {
 	var problems []ProblemSummary
 	for rows.Next() {
 		var p ProblemSummary
-		if err := rows.Scan(&p.Id, &p.Title, &p.Difficulty); err != nil {
+		// Use sql.NullString in case 'module' is null for some rows
+		var module sql.NullString
+		if err := rows.Scan(&p.Id, &p.Title, &p.Difficulty, &module); err != nil {
 			continue
+		}
+		p.Module = module.String
+		if p.Module == "" {
+			p.Module = "Combinational Circuit"
 		}
 		problems = append(problems, p)
 	}

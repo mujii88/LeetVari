@@ -11,6 +11,7 @@ type Problem = {
   id: number;
   title: string;
   difficulty: string;
+  module?: string;
 };
 
 export default function ProblemsPage() {
@@ -122,7 +123,7 @@ function ProblemsContent() {
               <table className="w-full text-left" style={{ borderCollapse: "collapse" }}>
                 <thead>
                   <tr style={{ borderBottom: "1px solid var(--lv-border-strong)" }}>
-                    <th className="p-4 font-semibold" style={{ color: "var(--lv-text-2)" }}>ID</th>
+                    <th className="p-4 font-semibold" style={{ color: "var(--lv-text-2)" }}>Module</th>
                     <th className="p-4 font-semibold" style={{ color: "var(--lv-text-2)" }}>Title</th>
                     <th className="p-4 font-semibold" style={{ color: "var(--lv-text-2)" }}>Difficulty</th>
                   </tr>
@@ -137,7 +138,7 @@ function ProblemsContent() {
                       }}
                     >
                       <td className="p-4 align-middle" style={{ color: "var(--lv-text-2)" }}>
-                        {prob.id}
+                        {prob.module || "Combinational Circuit"}
                       </td>
                       <td className="p-4 align-middle font-medium" style={{ color: "var(--lv-text)" }}>
                         <Link href={`/?id=${prob.id}`} className="hover:underline flex-1 block">
