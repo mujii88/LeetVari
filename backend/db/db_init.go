@@ -43,6 +43,16 @@ func Dbinit() DB_conn {
 		}
 	}
 
+	createTableQuery := `
+	CREATE TABLE IF NOT EXISTS user_problem_solved (
+		user_id INTEGER,
+		problem_id INTEGER,
+		PRIMARY KEY (user_id, problem_id)
+	);`
+	if _, err := DB.Exec(createTableQuery); err != nil {
+		return DB_conn{Error: err}
+	}
+
 	return DB_conn{
 		Error: nil,
 	}

@@ -221,7 +221,7 @@ func StartWorker(workerName string) {
 				continue
 			}
 			result := engine.Evaluate(job.Code, tb, workerName)
-			updateUserStats(job.UserId, result.Status)
+			updateUserStats(job.UserId, job.Id, result.Status)
 			job.Result <- result
 
 		case runJob := <-RUN_Channel:
@@ -231,7 +231,7 @@ func StartWorker(workerName string) {
 	}
 }
 
-func updateUserStats(userID int, status string) {
+func updateUserStats(userID int, problemID int, status string) {
 	if userID == 0 {
 		return // Do not update stats for unauthenticated guest users
 	}
@@ -242,9 +242,19 @@ func updateUserStats(userID int, status string) {
 	}
 
 	if status == "Accepted" {
-		updateSolvedQuery := "UPDATE Users SET problems_solved = problems_solved + 1 WHERE id = $1"
-		if _, err := db.DB.Exec(updateSolvedQuery, userID); err != nil {
-			log.Printf("Failed to update problems_solved for user %d: %v", userID, err)
+		insertSolvedQuery := "INSERT INTO user_problem_solved (user_id, problem_id) VALUES ($1, $2) ON CONFLICT DO NOTHING"
+		result, err := db.DB.Exec(insertSolvedQuery, userID, problemID)
+		if err != nil {
+			log.Printf("Failed to record problem %d as solved for user %d: %v", problemID, userID, err)
+			return
+		}
+
+		rowsAffected, err := result.RowsAffected()
+		if err == nil && rowsAffected > 0 {
+			updateSolvedQuery := "UPDATE Users SET problems_solved = problems_solved + 1 WHERE id = $1"
+			if _, err := db.DB.Exec(updateSolvedQuery, userID); err != nil {
+				log.Printf("Failed to update problems_solved for user %d: %v", userID, err)
+			}
 		}
 	}
 }
