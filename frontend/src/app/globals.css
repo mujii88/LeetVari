@@ -359,9 +359,17 @@
    MICRO-INTERACTIONS
    ───────────────────────────────────────────────── */
 .btn-press {
+  cursor: pointer;
   transition:
     transform 140ms ease-out,
-    box-shadow 140ms ease-out;
+    box-shadow 140ms ease-out,
+    filter 140ms ease-out;
+}
+.btn-press:hover {
+  filter: brightness(1.15);
+}
+[data-theme="paper"] .btn-press:hover {
+  filter: brightness(0.92);
 }
 .btn-press:active {
   transform: scale(0.98);
