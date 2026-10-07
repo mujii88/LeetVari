@@ -13,6 +13,7 @@ import {
 import { useTheme } from "@/components/theme-provider";
 import CodeEditor from "@/components/code-editor";
 import { ProfileButton } from "@/components/profile-button";
+import { useAuth } from "@/components/auth-provider";
 import {
   Send,
   Loader2,
@@ -236,7 +237,7 @@ function TabBar({
 /* ═══════════════════════════════════════════════════════
    PROBLEM PANEL
    ═══════════════════════════════════════════════════════ */
-const ProblemPanel = memo(function ProblemPanel({ problem }: { problem: { id: number; title: string; description: string; difficulty: string } | null }) {
+const ProblemPanel = memo(function ProblemPanel({ problem }: { problem: { id: number; title: string; description: string; difficulty: string; is_solved?: boolean } | null }) {
   const [activeTab, setActiveTab] = useState("description");
 
   const tabs = [
@@ -300,11 +301,17 @@ const ProblemPanel = memo(function ProblemPanel({ problem }: { problem: { id: nu
             {problem ? (
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <h1
-                className="text-xl font-bold tracking-tight"
+                className="flex items-center gap-3 text-xl font-bold tracking-tight"
                 style={{ color: "var(--lv-text)", fontSize: 22 }}
               >
-                {problem.id}. {problem.title}
+                <span>{problem.id}.</span>
+                <span>{problem.title}</span>
               </h1>
+              {problem.is_solved && (
+                <div className="flex items-center justify-center rounded-full p-0.5" style={{ background: "rgba(61, 214, 140, 0.12)" }} title="Solved">
+                  <CircleCheck className="size-5" style={{ color: "var(--lv-success)" }} />
+                </div>
+              )}
               <span className={`badge-${problem.difficulty.toLowerCase()} inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold`}>
                 {problem.difficulty}
               </span>
@@ -764,7 +771,8 @@ function HomeContent() {
   const { theme } = useTheme();
   const [code, setCode] = useState<string | undefined>(DEFAULT_STARTER);
   const [starterCode, setStarterCode] = useState<string>(DEFAULT_STARTER);
-  const [problem, setProblem] = useState<{ id: number; title: string; description: string; difficulty: string } | null>(null);
+  const [problem, setProblem] = useState<{ id: number; title: string; description: string; difficulty: string; is_solved?: boolean } | null>(null);
+  const { token } = useAuth();
   const [elaborateOutput, setElaborateOutput] = useState<string>("");
   const [elaborateState, setElaborateState] = useState<ResultState>("idle");
   const [submitOutput, setSubmitOutput] = useState<string>("");
@@ -775,11 +783,15 @@ function HomeContent() {
   const [fontSize, setFontSize] = useState(14);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Fetch problem data on mount
+  // Fetch problem data on mount or when token changes
   useEffect(() => {
     const fetchProblem = async () => {
       try {
-        const res = await fetch(`${API_URL}/problem?id=${problemId}`);
+        const headers: HeadersInit = {};
+        if (token) {
+          headers["Authorization"] = `Bearer ${token}`;
+        }
+        const res = await fetch(`${API_URL}/problem?id=${problemId}`, { headers });
         if (!res.ok) throw new Error("Failed to fetch problem");
         const data = await res.json();
         setProblem(data);
@@ -792,7 +804,7 @@ function HomeContent() {
       }
     };
     fetchProblem();
-  }, [problemId]);
+  }, [problemId, token]);
 
   // Elaborate — POST /run (syntax check only)
   const handleRun = useCallback(async () => {

@@ -5,13 +5,15 @@ import Link from "next/link";
 import { API_URL } from "@/lib/config";
 import { useTheme } from "@/components/theme-provider";
 import { ProfileButton } from "@/components/profile-button";
-import { Sun, Moon, Flame, Loader2, ChevronLeft } from "lucide-react";
+import { useAuth } from "@/components/auth-provider";
+import { Sun, Moon, Flame, Loader2, ChevronLeft, CircleCheck } from "lucide-react";
 
 type Problem = {
   id: number;
   title: string;
   difficulty: string;
   module?: string;
+  is_solved?: boolean;
 };
 
 export default function ProblemsPage() {
@@ -22,6 +24,7 @@ export default function ProblemsPage() {
 
 function ProblemsContent() {
   const { theme, cycleTheme } = useTheme();
+  const { token } = useAuth();
   const [problems, setProblems] = useState<Problem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -48,7 +51,11 @@ function ProblemsContent() {
   useEffect(() => {
     async function fetchProblems() {
       try {
-        const response = await fetch(`${API_URL}/problems`);
+        const headers: HeadersInit = {};
+        if (token) {
+          headers["Authorization"] = `Bearer ${token}`;
+        }
+        const response = await fetch(`${API_URL}/problems`, { headers });
         if (!response.ok) {
           throw new Error("Failed to fetch problems");
         }
@@ -61,7 +68,7 @@ function ProblemsContent() {
       }
     }
     fetchProblems();
-  }, []);
+  }, [token]);
 
   return (
     <main className="flex h-screen flex-col overflow-hidden text-sm">
@@ -156,7 +163,14 @@ function ProblemsContent() {
                       </td>
                       <td className="p-4 align-middle font-medium" style={{ color: "var(--lv-text)" }}>
                         <Link href={`/?id=${prob.id}`} className="hover:underline flex-1 block">
-                          {prob.title}
+                          <span className="flex items-center gap-2">
+                            {prob.title}
+                            {prob.is_solved && (
+                              <div className="flex items-center justify-center rounded-full p-0.5" style={{ background: "rgba(61, 214, 140, 0.12)" }} title="Solved">
+                                <CircleCheck className="size-3.5" style={{ color: "var(--lv-success)" }} />
+                              </div>
+                            )}
+                          </span>
                         </Link>
                       </td>
                       <td className="p-4 align-middle">
