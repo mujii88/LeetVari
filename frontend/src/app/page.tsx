@@ -301,10 +301,10 @@ const ProblemPanel = memo(function ProblemPanel({ problem }: { problem: { id: nu
             {problem ? (
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <h1
-                className="flex items-center gap-3 text-xl font-bold tracking-tight"
+                className="flex items-center gap-4 text-xl font-bold tracking-tight"
                 style={{ color: "var(--lv-text)", fontSize: 22 }}
               >
-                <span>{problem.visualIndex || problem.id}.</span>
+                <span className="opacity-60">{problem.visualIndex || problem.id}.</span>
                 <span>{problem.title}</span>
               </h1>
               {problem.is_solved && (

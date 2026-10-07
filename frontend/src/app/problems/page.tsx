@@ -340,8 +340,9 @@ function ProblemsContent() {
                             </td>
                             <td className="p-4 align-middle font-medium" style={{ color: "var(--lv-text)" }}>
                               <Link href={`/?id=${prob.id}&index=${problems.findIndex(p => p.id === prob.id) + 1}`} className="hover:underline flex-1 block">
-                                <span className="flex items-center gap-2">
-                                  {problems.findIndex(p => p.id === prob.id) + 1}. {prob.title}
+                                <span className="flex items-center gap-3">
+                                  <span className="w-6 text-right opacity-60 font-normal">{problems.findIndex(p => p.id === prob.id) + 1}.</span>
+                                  <span>{prob.title}</span>
                                   {prob.is_solved && (
                                     <div className="flex items-center justify-center rounded-full p-0.5" style={{ background: "rgba(61, 214, 140, 0.12)" }} title="Solved">
                                       <CircleCheck className="size-3.5" style={{ color: "var(--lv-success)" }} />
