@@ -23,6 +23,7 @@ type ProblemResponse struct {
 	Description      string `json:"description"`
 	Difficulty       string `json:"difficulty"`
 	StarterTemplate  string `json:"starter_template"`
+	IsSolved         bool   `json:"is_solved"`
 }
 
 // GetProblem handles GET /problem?id=1 — returns problem details for the frontend
@@ -44,6 +45,8 @@ func GetProblem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	secureUserID := getUserIDFromAuth(r)
+
 	var problem ProblemResponse
 	query := "SELECT id, title, description, difficulty, starter_template FROM Problems WHERE id=$1"
 	err = db.DB.QueryRow(query, id).Scan(
@@ -58,6 +61,14 @@ func GetProblem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if secureUserID != 0 {
+		var solvedCount int
+		err = db.DB.QueryRow("SELECT COUNT(*) FROM user_problem_solved WHERE user_id=$1 AND problem_id=$2", secureUserID, id).Scan(&solvedCount)
+		if err == nil && solvedCount > 0 {
+			problem.IsSolved = true
+		}
+	}
+
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(problem)
@@ -68,12 +79,30 @@ type ProblemSummary struct {
 	Title      string `json:"title"`
 	Difficulty string `json:"difficulty"`
 	Module     string `json:"module"`
+	IsSolved   bool   `json:"is_solved"`
 }
 
 func GetAllProblems(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
+	}
+
+	secureUserID := getUserIDFromAuth(r)
+
+	var solvedProblems map[int]bool
+	if secureUserID != 0 {
+		solvedProblems = make(map[int]bool)
+		rows, err := db.DB.Query("SELECT problem_id FROM user_problem_solved WHERE user_id=$1", secureUserID)
+		if err == nil {
+			defer rows.Close()
+			for rows.Next() {
+				var pid int
+				if err := rows.Scan(&pid); err == nil {
+					solvedProblems[pid] = true
+				}
+			}
+		}
 	}
 
 	query := "SELECT id, title, difficulty, module FROM Problems ORDER BY id ASC"
@@ -95,6 +124,9 @@ func GetAllProblems(w http.ResponseWriter, r *http.Request) {
 		p.Module = module.String
 		if p.Module == "" {
 			p.Module = "Combinational Circuit"
+		}
+		if solvedProblems != nil && solvedProblems[p.Id] {
+			p.IsSolved = true
 		}
 		problems = append(problems, p)
 	}
@@ -119,18 +151,11 @@ type RunRequest struct {
 var JOB_Channel = make(chan SubmitRequest, 100)
 var RUN_Channel = make(chan RunRequest, 100)
 
-func SubmitCode(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-
-	var secureUserID int = 0
+func getUserIDFromAuth(r *http.Request) int {
 	authHeader := r.Header.Get("Authorization")
 	if authHeader != "" && strings.HasPrefix(authHeader, "Bearer ") {
 		tokenString := authHeader[7:]
 		token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-			// Enforce signing algorithm to prevent alg:none attacks
 			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
 				return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
 			}
@@ -144,17 +169,24 @@ func SubmitCode(w http.ResponseWriter, r *http.Request) {
 			jwt.WithExpirationRequired(),
 		)
 
-		if err != nil || !token.Valid {
-			http.Error(w, "Unauthorized", http.StatusUnauthorized)
-			return
-		}
-
-		if claims, ok := token.Claims.(jwt.MapClaims); ok {
-			if userIDFloat, ok := claims["user_id"].(float64); ok {
-				secureUserID = int(userIDFloat)
+		if err == nil && token.Valid {
+			if claims, ok := token.Claims.(jwt.MapClaims); ok {
+				if userIDFloat, ok := claims["user_id"].(float64); ok {
+					return int(userIDFloat)
+				}
 			}
 		}
 	}
+	return 0
+}
+
+func SubmitCode(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	secureUserID := getUserIDFromAuth(r)
 
 	var req SubmitRequest
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20) // 1 MB limit

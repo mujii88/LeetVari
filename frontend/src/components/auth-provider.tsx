@@ -25,6 +25,7 @@ export type User = {
 
 type AuthContextType = {
   user: User | null;
+  token: string | null;
   isLoading: boolean;
   login: (googleCredential: string) => Promise<void>;
   logout: () => void;
@@ -32,6 +33,7 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
+  token: null,
   isLoading: true,
   login: async () => {},
   logout: () => {},
@@ -65,6 +67,7 @@ function decodeToken(token: string): User | null {
 /* ── Provider ── */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   // Restore session on mount
@@ -80,6 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         decoded.picture = savedPicture || undefined;
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setUser(decoded);
+        setToken(token);
       } else {
         // Token expired — clear everything
         localStorage.removeItem("leetvari_token");
@@ -106,6 +110,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Save the LeetVari JWT
     localStorage.setItem("leetvari_token", data.token);
+    setToken(data.token);
 
     // Decode our JWT to get user_id + email
     const decoded = decodeToken(data.token);
@@ -137,11 +142,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("leetvari_user_name");
     localStorage.removeItem("leetvari_user_picture");
     setUser(null);
+    setToken(null);
   }, []);
 
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-      <AuthContext.Provider value={{ user, isLoading, login, logout }}>
+      <AuthContext.Provider value={{ user, token, isLoading, login, logout }}>
         {children}
       </AuthContext.Provider>
     </GoogleOAuthProvider>
