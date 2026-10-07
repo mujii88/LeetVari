@@ -55,7 +55,10 @@ function ProblemsContent() {
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const response = await fetch(`${API_URL}/problems`, { headers });
+        const response = await fetch(`${API_URL}/problems`, { 
+          headers,
+          cache: "no-store"
+        });
         if (!response.ok) {
           throw new Error("Failed to fetch problems");
         }

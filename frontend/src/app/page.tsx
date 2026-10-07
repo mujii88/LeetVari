@@ -791,7 +791,10 @@ function HomeContent() {
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const res = await fetch(`${API_URL}/problem?id=${problemId}`, { headers });
+        const res = await fetch(`${API_URL}/problem?id=${problemId}`, { 
+          headers,
+          cache: "no-store"
+        });
         if (!res.ok) throw new Error("Failed to fetch problem");
         const data = await res.json();
         setProblem(data);
