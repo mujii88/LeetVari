@@ -5,7 +5,7 @@ import Link from "next/link";
 import { API_URL } from "@/lib/config";
 import { useTheme } from "@/components/theme-provider";
 import { ProfileButton } from "@/components/profile-button";
-import { Sun, Moon, Loader2, ChevronLeft } from "lucide-react";
+import { Sun, Moon, Flame, Loader2, ChevronLeft } from "lucide-react";
 
 type Problem = {
   id: number;
@@ -26,10 +26,24 @@ function ProblemsContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const themeIcon =
-    theme === "paper" ? <Sun className="size-4" /> : <Moon className="size-4" />;
-  const themeLabel =
-    theme === "paper" ? "Paper" : theme === "ember" ? "Ember" : "Midnight";
+  const [navMounted, setNavMounted] = useState(false);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNavMounted(true);
+  }, []);
+
+  const themeIcon = !navMounted ? null : theme === "paper" ? (
+    <Sun className="size-4" />
+  ) : theme === "ember" ? (
+    <Flame className="size-4" />
+  ) : (
+    <Moon className="size-4" />
+  );
+
+  const themeLabel = !navMounted
+    ? "Midnight"
+    : theme === "paper" ? "Paper" : theme === "ember" ? "Ember" : "Midnight";
 
   useEffect(() => {
     async function fetchProblems() {
