@@ -14,19 +14,12 @@ import { useTheme } from "@/components/theme-provider";
 import CodeEditor from "@/components/code-editor";
 import { ProfileButton } from "@/components/profile-button";
 import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Play,
   Send,
   Loader2,
   Sun,
   Moon,
   Flame,
   Terminal,
-  ChevronRightIcon,
-  Copy,
-  Check,
   Maximize2,
   Minimize2,
   RotateCcw,
@@ -124,35 +117,7 @@ function Navbar({
           Problems
         </Link>
 
-        {/* Prev / Next arrows */}
-        <div className="flex items-center gap-1">
-          <button
-            className="btn-press flex items-center justify-center rounded-md focus-ring"
-            style={{
-              width: 28,
-              height: 28,
-              color: "var(--lv-text-3)",
-              background: "transparent",
-              border: "none",
-            }}
-            aria-label="Previous problem"
-          >
-            <ChevronLeft className="size-4" />
-          </button>
-          <button
-            className="btn-press flex items-center justify-center rounded-md focus-ring"
-            style={{
-              width: 28,
-              height: 28,
-              color: "var(--lv-text-3)",
-              background: "transparent",
-              border: "none",
-            }}
-            aria-label="Next problem"
-          >
-            <ChevronRight className="size-4" />
-          </button>
-        </div>
+
       </div>
 
       {/* Center — Run + Submit */}
