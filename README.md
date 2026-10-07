@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/mujii88/LeetVari/main/backend/assets/banner.svg" alt="LeetVari Banner" width="100%"/>
+  <img src="backend/assets/banner.svg" alt="LeetVari Banner" width="100%"/>
   <br/>
   <h1>🚀 LeetVari</h1>
   <p><strong>The ultimate judge system & practicing platform for Hardware Description Languages (HDL). Think LeetCode, but for Digital Logic & Verilog!</strong></p>
