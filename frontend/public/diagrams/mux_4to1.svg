@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 420 200" width="420" height="200">
+  <!-- MUX trapezoid -->
+  <polygon points="120,40 220,60 220,140 120,160" fill="transparent" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="170" y="25" fill="#E2E8F0" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">4-to-1 MUX</text>
+
+  <!-- Input D (4-bit) -->
+  <line x1="70" y1="100" x2="120" y2="100" stroke="#A0AEC0" stroke-width="4"/>
+  <text x="60" y="105" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">d[3:0]</text>
+  <text x="135" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">D</text>
+
+  <!-- Input Sel (2-bit) -->
+  <line x1="170" y1="180" x2="170" y2="150" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="170" y="195" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="middle">sel[1:0]</text>
+  
+  <text x="170" y="135" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="middle">SEL</text>
+
+  <!-- Output Y -->
+  <line x1="220" y1="100" x2="270" y2="100" stroke="#A0AEC0" stroke-width="2"/>
+  <text x="280" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">y</text>
+</svg>
