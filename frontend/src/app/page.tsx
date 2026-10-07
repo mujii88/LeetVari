@@ -351,7 +351,13 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
                     p: ({ node, ...props }) => <p className="mb-4" {...props} />,
                     ul: ({ node, ...props }) => <ul className="list-disc pl-5 mb-4 space-y-2" {...props} />,
                     ol: ({ node, ...props }) => <ol className="list-decimal pl-5 mb-4 space-y-2" {...props} />,
-                    li: ({ node, ...props }) => <li {...props} />
+                    li: ({ node, ...props }) => <li {...props} />,
+                    img: ({ node, src, alt, ...props }) => {
+                      if (src?.endsWith('.svg')) {
+                        return <InlineSvg src={src} alt={alt} />;
+                      }
+                      return <img src={src || ""} alt={alt || ""} className="rounded-lg my-4 max-w-full" {...props} />;
+                    }
                   }}
                 >
                   {problem.description}
@@ -362,6 +368,21 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
         )}
       </div>
     </div>
+  );
+}
+
+function InlineSvg({ src, alt }: { src: string; alt?: string }) {
+  const [svg, setSvg] = useState<string | null>(null);
+  useEffect(() => {
+    fetch(src).then(r => r.text()).then(setSvg).catch(console.error);
+  }, [src]);
+  if (!svg) return <div className="skeleton w-full h-48 rounded-lg my-6"></div>;
+  return (
+    <div 
+      className="my-6 flex justify-center svg-wrapper transition-colors" 
+      dangerouslySetInnerHTML={{ __html: svg }} 
+      title={alt}
+    />
   );
 }
 
