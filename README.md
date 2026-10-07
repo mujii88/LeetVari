@@ -1,186 +1,134 @@
-<p align="center">
-  <img src="backend/assets/banner.svg" alt="LeetVari" width="100%"/>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Go-1.22-grey?logo=go" alt="Go"/>
-  <img src="https://img.shields.io/badge/Docker-sandboxed-grey?logo=docker" alt="Docker"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-database-grey?logo=postgresql" alt="PostgreSQL"/>
-</p>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/mujii88/LeetVari/main/backend/assets/banner.svg" alt="LeetVari Banner" width="100%"/>
+  <br/>
+  <h1>🚀 LeetVari</h1>
+  <p><strong>The ultimate judge system & practicing platform for Hardware Description Languages (HDL). Think LeetCode, but for Digital Logic & Verilog!</strong></p>
+  
+  <p>
+    <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go"/>
+    <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/>
+    <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
+    <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+    <img src="https://img.shields.io/badge/Yosys-FF69B4?style=for-the-badge&logo=yosys&logoColor=white" alt="Yosys"/>
+  </p>
+</div>
 
 ---
 
-LeetVari is a judge system for Verilog. You submit HDL code, it compiles, simulates, and synthesizes it inside a Docker sandbox, then gives you back results and hardware metrics. Think of it as LeetCode but for digital design.
+## ⚡ What is LeetVari?
 
-The whole point: you shouldn't need a full FPGA toolchain on your machine just to practice writing combinational logic or FSMs. Write your Verilog in the browser, hit submit, get feedback in seconds.
+You shouldn't need to install a massive, gigabyte-heavy FPGA toolchain on your machine just to practice writing a simple multiplexer or an FSM. 
 
-## How it works
+**LeetVari** allows you to write Verilog directly in your browser, hit submit, and get immediate feedback. The platform securely compiles, simulates, and synthesizes your digital logic inside a Docker sandbox, returning your testbench verdicts alongside real hardware synthesis metrics.
 
-```
-User logs in (Google OAuth)
-       │
-       ▼
-┌─────────────┐     ┌────────────────────────────────────┐
-│  Go server  │────▶│  Docker container                  │
-│  port 8080  │     │                                    │
-│             │     │  1. iverilog  (compile, 3s limit)   │
-│  3 workers  │     │  2. vvp      (simulate, 5s limit)  │
-│  job queue  │     │  3. yosys    (synthesize + metrics) │
-└─────────────┘     └────────────────────────────────────┘
-       │                            │
-       ▼                            ▼
-┌─────────────┐              JSON response
-│ PostgreSQL  │              with verdict +
-│ (users,     │              synthesis stats
-│  problems,  │
-│  testbench) │
-└─────────────┘
-```
+### 🌟 Road to Launch
+> **Currently hosting 22 curated hardware problems!** We are aggressively expanding the problem set and will feature **100+ problems** covering Combinational Logic, Sequential Circuits, FSMs, and more on our final **Open Source Launch Day**! 
 
-Each submission goes through three stages. If compilation fails, you get the error. If simulation runs but the output doesn't match, it's a wrong answer. If everything passes, yosys runs synthesis and you get metrics like wire count, cell count, etc.
+---
 
-## Project structure
+## ✨ Features
 
-```
-backend/
-├── main.go              # starts db, workers, routes, http server
-├── Dockerfile           # sandbox image (iverilog + yosys)
-├── auth/
-│   └── auth.go          # google oauth login, jwt generation
-├── db/
-│   └── db_init.go       # postgres connection
-├── engine/
-│   └── evaluator.go     # the core: compile → sim → synth
-└── problems_info/
-    └── submit.go        # http handler, worker pool, job channel
+- 💻 **Stunning In-Browser Editor**: Powered by Monaco Editor with custom themes (`Midnight`, `Paper`, `Ember`), syntax highlighting, and hardware-specific configurations.
+- ⚡ **Lightning Fast Feedback**: Submissions are evaluated in seconds through an optimized Go concurrency worker pool.
+- 🛠️ **Hardware Metrics**: Not just Pass/Fail! LeetVari runs **Yosys** synthesis on your code to tell you exactly how many cells, wires, and memories your design synthesized into.
+- 🔒 **Secure Sandboxing**: Every user submission is strictly isolated inside locked-down Docker containers with CPU and memory limits.
+- 📈 **Animated & Premium UI**: Featuring custom SVG hardware diagrams, buttery smooth dropdowns, and an immersive dark-mode aesthetic.
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+graph TD
+    A[Frontend: Next.js + Monaco] -->|Submit Code| B(Go Backend API)
+    B --> C{Job Queue / Worker Pool}
+    C -->|Spawn| D[Docker Sandbox]
+    D --> E[1. Icarus Verilog Compile]
+    E --> F[2. VVP Simulate]
+    F --> G[3. Yosys Synthesize]
+    G --> H[Return JSON Metrics]
+    H --> B
+    B -->|Save State| I[(PostgreSQL)]
+    B -->|Verdict| A
 ```
 
-## Running it
+Each submission goes through three stages:
+1. **Compile**: `iverilog` checks for syntax and semantic errors.
+2. **Simulate**: `vvp` runs the hidden testbench against your design to verify logical correctness.
+3. **Synthesize**: `yosys` maps your design to hardware elements and extracts gate/wire counts.
 
-You need Go 1.22+, Docker, and PostgreSQL.
+---
 
+## 🚀 Getting Started
+
+You need Go 1.22+, Node.js, Docker, and PostgreSQL installed on your machine.
+
+### 1. Clone the repository
 ```bash
 git clone https://github.com/mujii88/LeetVari.git
-cd LeetVari/backend
+cd LeetVari
 ```
 
-Set up your `.env`:
-
-```
+### 2. Backend Setup
+Set up your `.env` in the `backend/` directory:
+```env
 DATABASE_URL=postgres://user:password@localhost:5432/leetvari?sslmode=disable
 JWT_SECRET=your_jwt_secret_here_must_be_at_least_32_chars
 GOOGLE_CLIENT_ID=your_google_client_id_here
 FRONTEND_ORIGIN=http://localhost:3000
 ```
-
-> **Security:** `JWT_SECRET` must be at least 32 characters. The server will refuse to start otherwise.
-
-For the frontend, create `frontend/.env.local`:
-
-```
-NEXT_PUBLIC_API_URL=http://localhost:8080
-```
-
-Build the sandbox and spin up workers:
-
+Build the sandbox and start the Go server:
 ```bash
+cd backend
 docker build -t leetvari-sandbox .
-
 docker run -d --name worker1 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
-docker run -d --name worker2 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
-docker run -d --name worker3 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
-```
-
-Run:
-
-```bash
 go mod tidy
 go run main.go
 ```
 
-## API
-
-### POST `/login`
-
-Send a Google ID token, get back a JWT.
-
+### 3. Frontend Setup
+Set up your `.env.local` in the `frontend/` directory:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8080
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id_here
+```
+Run the Next.js development server:
 ```bash
-curl -X POST http://localhost:8080/login \
-  -H "Content-Type: application/json" \
-  -d '{"token": "<google_id_token>"}'
+cd frontend
+npm install
+npm run dev
 ```
-
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiIs...",
-  "message": "Welcome John!"
-}
-```
-
-### POST `/submit`
-
-Submit Verilog code for evaluation.
-
-```bash
-curl -X POST http://localhost:8080/submit \
-  -H "Content-Type: application/json" \
-  -d '{"id": 1, "code": "module and_gate(input a, input b, output y); assign y = a & b; endmodule"}'
-```
-
-If it passes:
-
-```json
-{
-  "status": "Accepted",
-  "output": "LEETVARI_PASS: All test cases passed\n",
-  "metrics": {
-    "number_of_wires": 4,
-    "number_of_wire_bits": 4,
-    "number_of_public_wires": 4,
-    "number_of_public_wire_bits": 4,
-    "number_of_memories": 0,
-    "number_of_memory_bits": 0,
-    "number_of_processes": 0,
-    "number_of_cells": 1
-  }
-}
-```
-
-If it doesn't compile:
-
-```json
-{
-  "status": "Compile Error",
-  "error": "code.v:3: syntax error"
-}
-```
-
-### Verdicts
-
-| Status | What happened |
-|--------|---------------|
-| `Accepted` | Tests passed, synthesis metrics included |
-| `WRONG_ANSWER` | Ran fine but output didn't have the pass marker |
-| `Compile Error` | iverilog couldn't compile it |
-| `Time Limit Exceeded` | Simulation took longer than 5 seconds |
-| `Run time error` | vvp crashed |
-| `INTERNAL_ERROR` | Something broke on our end (yosys, file I/O, etc.) |
-
-## What's done, what's next
-
-- [x] Evaluation engine (iverilog → vvp → yosys pipeline)
-- [x] Worker pool with buffered channels
-- [x] Timeouts for compile and simulation
-- [x] Synthesis metrics from yosys
-- [x] PostgreSQL for problems and testbenches
-- [x] Docker sandboxing
-- [x] Google OAuth login
-- [x] JWT authentication
-- [x] CORS middleware
-- [ ] Frontend (code editor, problem viewer)
 
 ---
 
-<p align="center">
-  <sub>built by <a href="https://github.com/mujii88">@mujii88</a></sub>
-</p>
+## 🎯 Verdicts
+
+| Status | Meaning |
+|--------|---------|
+| ✅ `Accepted` | Tests passed perfectly! Synthesis metrics are included. |
+| ❌ `WRONG_ANSWER` | Code compiled and ran, but the logic output was incorrect. |
+| ⚠️ `Compile Error` | Syntax error. `iverilog` could not compile the code. |
+| ⏳ `Time Limit Exceeded` | Simulation took longer than the 5-second limit (likely an infinite loop). |
+| 💥 `Run time error` | The simulation crashed unexpectedly. |
+
+---
+
+## ✅ Roadmap
+
+- [x] Evaluation engine (`iverilog` → `vvp` → `yosys` pipeline)
+- [x] Go Worker pool with buffered channels
+- [x] Timeouts for compile and simulation
+- [x] Hardware synthesis metrics extraction
+- [x] PostgreSQL integration for problems & testbenches
+- [x] Secure Docker sandboxing
+- [x] Google OAuth & JWT Authentication
+- [x] Premium Next.js Frontend (Monaco editor, custom animated UI)
+- [x] **22 Core Problems** (Combinational & Sequential)
+- [ ] **Road to 100 Problems** (In Progress!)
+- [ ] **V1 Open Source Launch** 🚀
+
+---
+
+<div align="center">
+  <p>Built with ❤️ for Hardware Engineers by <a href="https://github.com/mujii88">@mujii88</a></p>
+</div>
