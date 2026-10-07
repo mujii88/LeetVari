@@ -237,7 +237,7 @@ function TabBar({
 /* ═══════════════════════════════════════════════════════
    PROBLEM PANEL
    ═══════════════════════════════════════════════════════ */
-const ProblemPanel = memo(function ProblemPanel({ problem }: { problem: { id: number; title: string; description: string; difficulty: string; is_solved?: boolean } | null }) {
+const ProblemPanel = memo(function ProblemPanel({ problem }: { problem: { id: number; title: string; description: string; difficulty: string; is_solved?: boolean; visualIndex?: number } | null }) {
   const [activeTab, setActiveTab] = useState("description");
 
   const tabs = [
@@ -304,7 +304,7 @@ const ProblemPanel = memo(function ProblemPanel({ problem }: { problem: { id: nu
                 className="flex items-center gap-3 text-xl font-bold tracking-tight"
                 style={{ color: "var(--lv-text)", fontSize: 22 }}
               >
-                <span>{problem.id}.</span>
+                <span>{problem.visualIndex || problem.id}.</span>
                 <span>{problem.title}</span>
               </h1>
               {problem.is_solved && (
@@ -767,11 +767,12 @@ function OutputPanel({
 function HomeContent() {
   const searchParams = useSearchParams();
   const problemId = searchParams.get("id") || "1";
+  const problemIndex = searchParams.get("index");
 
   const { theme } = useTheme();
   const [code, setCode] = useState<string | undefined>(DEFAULT_STARTER);
   const [starterCode, setStarterCode] = useState<string>(DEFAULT_STARTER);
-  const [problem, setProblem] = useState<{ id: number; title: string; description: string; difficulty: string; is_solved?: boolean } | null>(null);
+  const [problem, setProblem] = useState<{ id: number; title: string; description: string; difficulty: string; is_solved?: boolean; visualIndex?: number } | null>(null);
   const { token } = useAuth();
   const [elaborateOutput, setElaborateOutput] = useState<string>("");
   const [elaborateState, setElaborateState] = useState<ResultState>("idle");
@@ -797,6 +798,9 @@ function HomeContent() {
         });
         if (!res.ok) throw new Error("Failed to fetch problem");
         const data = await res.json();
+        if (problemIndex) {
+          data.visualIndex = parseInt(problemIndex, 10);
+        }
         setProblem(data);
         if (data.starter_template) {
           setCode(data.starter_template);
