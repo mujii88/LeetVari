@@ -15,5 +15,5 @@
   <!-- Output Q -->
   <line x1="250" y1="100" x2="300" y2="100" stroke="#A0AEC0" stroke-width="4"/>
   <text x="310" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">q[3:0]</text>
-  <text x="215" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">Q[3:0]</text>
+  <text x="240" y="105" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">Q[3:0]</text>
 </svg>
