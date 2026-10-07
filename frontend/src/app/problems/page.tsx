@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { API_URL } from "@/lib/config";
 import { useTheme } from "@/components/theme-provider";
@@ -15,6 +15,99 @@ type Problem = {
   module?: string;
   is_solved?: boolean;
 };
+
+function CustomDropdown({ 
+  value, 
+  onChange, 
+  options, 
+  placeholder 
+}: { 
+  value: string; 
+  onChange: (v: string) => void; 
+  options: { label: string; value: string }[]; 
+  placeholder: string;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const selectedLabel = options.find(o => o.value === value)?.label || placeholder;
+
+  return (
+    <div className="relative" ref={dropdownRef}>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center justify-between w-full outline-none rounded-lg text-sm px-3 py-1.5 transition-colors gap-3 focus-ring"
+        style={{
+          background: "var(--bg-editor)",
+          border: "1px solid var(--lv-border)",
+          color: "var(--lv-text)",
+          minWidth: "150px"
+        }}
+      >
+        <span>{selectedLabel}</span>
+        <ChevronDown 
+          className="size-4 transition-transform duration-200" 
+          style={{ 
+            opacity: isOpen ? 0.8 : 0.5,
+            transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" 
+          }} 
+        />
+      </button>
+
+      <div 
+        className="absolute z-50 w-full mt-2 rounded-lg overflow-hidden transition-all duration-200 shadow-xl"
+        style={{
+          background: "var(--bg-panel)",
+          border: "1px solid var(--lv-border-strong)",
+          opacity: isOpen ? 1 : 0,
+          transform: isOpen ? "translateY(0) scale(1)" : "translateY(-5px) scale(0.95)",
+          transformOrigin: "top",
+          pointerEvents: isOpen ? "auto" : "none",
+          visibility: isOpen ? "visible" : "hidden"
+        }}
+      >
+        <div className="py-1 max-h-64 overflow-y-auto">
+          {options.map((opt) => (
+            <div
+              key={opt.value}
+              onClick={() => {
+                onChange(opt.value);
+                setIsOpen(false);
+              }}
+              className="px-3 py-2 text-sm cursor-pointer transition-colors"
+              style={{
+                color: value === opt.value ? "var(--lv-accent)" : "var(--lv-text-2)",
+                background: value === opt.value ? "var(--lv-accent-soft)" : "transparent",
+                borderLeft: value === opt.value ? "2px solid var(--lv-accent)" : "2px solid transparent",
+                paddingLeft: value === opt.value ? "10px" : "12px",
+              }}
+              onMouseEnter={(e) => {
+                if (value !== opt.value) e.currentTarget.style.background = "var(--bg-editor)";
+                e.currentTarget.style.color = "var(--lv-text)";
+              }}
+              onMouseLeave={(e) => {
+                if (value !== opt.value) e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = value === opt.value ? "var(--lv-accent)" : "var(--lv-text-2)";
+              }}
+            >
+              {opt.label}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function ProblemsPage() {
   return (
@@ -163,63 +256,42 @@ function ProblemsContent() {
                   </div>
 
                   {/* Status Filter */}
-                  <div className="relative">
-                    <select
-                      className="appearance-none outline-none rounded-lg text-sm px-3 py-1.5 pr-8 cursor-pointer transition-colors"
-                      style={{
-                        background: "var(--bg-editor)",
-                        border: "1px solid var(--lv-border)",
-                        color: "var(--lv-text)",
-                      }}
-                      value={statusFilter}
-                      onChange={(e) => setStatusFilter(e.target.value)}
-                    >
-                      <option value="All">Status</option>
-                      <option value="Todo">Todo</option>
-                      <option value="Solved">Solved</option>
-                    </select>
-                    <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 size-4 pointer-events-none opacity-50" />
-                  </div>
+                  <CustomDropdown
+                    value={statusFilter}
+                    onChange={setStatusFilter}
+                    placeholder="Status"
+                    options={[
+                      { label: "All Statuses", value: "All" },
+                      { label: "Todo", value: "Todo" },
+                      { label: "Solved", value: "Solved" }
+                    ]}
+                  />
 
                   {/* Module Filter */}
-                  <div className="relative">
-                    <select
-                      className="appearance-none outline-none rounded-lg text-sm px-3 py-1.5 pr-8 cursor-pointer transition-colors"
-                      style={{
-                        background: "var(--bg-editor)",
-                        border: "1px solid var(--lv-border)",
-                        color: "var(--lv-text)",
-                      }}
-                      value={moduleFilter}
-                      onChange={(e) => setModuleFilter(e.target.value)}
-                    >
-                      <option value="All">All Modules</option>
-                      {Array.from(new Set(problems.map(p => p.module || "Combinational Circuit"))).map(mod => (
-                        <option key={mod} value={mod}>{mod}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 size-4 pointer-events-none opacity-50" />
-                  </div>
+                  <CustomDropdown
+                    value={moduleFilter}
+                    onChange={setModuleFilter}
+                    placeholder="Module"
+                    options={[
+                      { label: "All Modules", value: "All" },
+                      ...Array.from(new Set(problems.map(p => p.module || "Combinational Circuit"))).map(mod => ({
+                        label: mod, value: mod
+                      }))
+                    ]}
+                  />
 
                   {/* Difficulty Filter */}
-                  <div className="relative">
-                    <select
-                      className="appearance-none outline-none rounded-lg text-sm px-3 py-1.5 pr-8 cursor-pointer transition-colors"
-                      style={{
-                        background: "var(--bg-editor)",
-                        border: "1px solid var(--lv-border)",
-                        color: "var(--lv-text)",
-                      }}
-                      value={difficultyFilter}
-                      onChange={(e) => setDifficultyFilter(e.target.value)}
-                    >
-                      <option value="All">All Difficulties</option>
-                      {Array.from(new Set(problems.map(p => p.difficulty))).map(diff => (
-                        <option key={diff} value={diff}>{diff}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 size-4 pointer-events-none opacity-50" />
-                  </div>
+                  <CustomDropdown
+                    value={difficultyFilter}
+                    onChange={setDifficultyFilter}
+                    placeholder="Difficulty"
+                    options={[
+                      { label: "All Difficulties", value: "All" },
+                      ...Array.from(new Set(["Easy", "Medium", "Hard", ...problems.map(p => p.difficulty)])).map(diff => ({
+                        label: diff, value: diff
+                      }))
+                    ]}
+                  />
                 </div>
               </div>
 
