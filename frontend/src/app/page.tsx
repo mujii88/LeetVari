@@ -354,7 +354,7 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
                     ol: ({ node: _node, ...props }) => <ol className="list-decimal pl-5 mb-4 space-y-2" {...props} />,
                     li: ({ node: _node, ...props }) => <li {...props} />,
                     img: ({ node: _node, src, alt, ...props }) => {
-                      if (src?.endsWith('.svg')) {
+                      if (typeof src === 'string' && src.endsWith('.svg')) {
                         return <InlineSvg src={src} alt={alt} />;
                       }
                       return <img src={src || ""} alt={alt || ""} className="rounded-lg my-4 max-w-full" {...props} />;
@@ -503,7 +503,7 @@ function OutputPanel({
   elaborateState: ResultState;
   submitOutput: string;
   submitState: ResultState;
-  submitMetrics?: Record<string, unknown>;
+  submitMetrics?: Record<string, number>;
 }) {
   const [activeTab, setActiveTab] = useState("elaborate");
 
@@ -802,7 +802,7 @@ function HomeContent() {
   const [elaborateState, setElaborateState] = useState<ResultState>("idle");
   const [submitOutput, setSubmitOutput] = useState<string>("");
   const [submitState, setSubmitState] = useState<ResultState>("idle");
-  const [submitMetrics, setSubmitMetrics] = useState<Record<string, unknown> | null>(null);
+  const [submitMetrics, setSubmitMetrics] = useState<Record<string, number> | undefined>(undefined);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isRunning, setIsRunning] = useState(false);
   const [fontSize, setFontSize] = useState(14);
