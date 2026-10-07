@@ -1,14 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 500 200" width="500" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 600 200" width="600" height="200">
+  <!-- Decoder Block -->
   <rect x="110" y="50" width="140" height="100" rx="4" fill="transparent" stroke="#A0AEC0" stroke-width="2"/>
   <text x="180" y="35" fill="#E2E8F0" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">7-Seg Decoder</text>
 
   <!-- Input HEX -->
-  <line x1="50" y1="100" x2="110" y2="100" stroke="#A0AEC0" stroke-width="4"/>
-  <text x="40" y="105" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">hex_in[3:0]</text>
+  <line x1="40" y1="100" x2="110" y2="100" stroke="#A0AEC0" stroke-width="4"/>
+  <text x="30" y="105" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">hex_in[3:0]</text>
   <text x="120" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">HEX</text>
 
   <!-- Output SEG -->
-  <line x1="250" y1="100" x2="310" y2="100" stroke="#A0AEC0" stroke-width="4"/>
-  <text x="320" y="105" fill="#E2E8F0" font-family="monospace" font-size="14">seg[6:0]</text>
+  <line x1="250" y1="100" x2="340" y2="100" stroke="#A0AEC0" stroke-width="4"/>
+  <text x="295" y="90" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="middle">seg[6:0]</text>
   <text x="240" y="105" fill="#E2E8F0" font-family="monospace" font-size="14" text-anchor="end">SEG</text>
+
+  <!-- 7-Segment Display Background -->
+  <rect x="340" y="30" width="120" height="140" rx="10" fill="#1A202C" stroke="#A0AEC0" stroke-width="2"/>
+  
+  <!-- Segments -->
+  <!-- a -->
+  <line x1="375" y1="50" x2="425" y2="50" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="40" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="middle">a</text>
+  
+  <!-- b -->
+  <line x1="435" y1="60" x2="435" y2="90" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <text x="450" y="80" fill="#E2E8F0" font-family="monospace" font-size="12">b</text>
+  
+  <!-- c -->
+  <line x1="435" y1="110" x2="435" y2="140" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <text x="450" y="130" fill="#E2E8F0" font-family="monospace" font-size="12">c</text>
+  
+  <!-- d -->
+  <line x1="375" y1="150" x2="425" y2="150" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="170" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="middle">d</text>
+  
+  <!-- e -->
+  <line x1="365" y1="110" x2="365" y2="140" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <text x="350" y="130" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="end">e</text>
+  
+  <!-- f -->
+  <line x1="365" y1="60" x2="365" y2="90" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <text x="350" y="80" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="end">f</text>
+  
+  <!-- g -->
+  <line x1="375" y1="100" x2="425" y2="100" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="95" fill="#E2E8F0" font-family="monospace" font-size="12" text-anchor="middle">g</text>
 </svg>
