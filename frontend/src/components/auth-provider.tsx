@@ -78,6 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (decoded) {
         decoded.name = savedName || decoded.email;
         decoded.picture = savedPicture || undefined;
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setUser(decoded);
       } else {
         // Token expired — clear everything

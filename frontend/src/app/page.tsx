@@ -63,6 +63,7 @@ function Navbar({
   const [navMounted, setNavMounted] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setNavMounted(true);
   }, []);
 
@@ -318,21 +319,21 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={{
-                    table: ({ node, ...props }) => (
+                    table: ({ node: _node, ...props }) => (
                       <div className="overflow-x-auto my-4 rounded-lg" style={{ border: "1px solid var(--lv-border)" }}>
                         <table className="truth-table w-full text-sm" style={{ borderCollapse: "collapse" }} {...props} />
                       </div>
                     ),
-                    thead: ({ node, ...props }) => (
+                    thead: ({ node: _node, ...props }) => (
                       <thead style={{ borderBottom: "1px solid var(--lv-border-strong)" }} {...props} />
                     ),
-                    th: ({ node, ...props }) => (
+                    th: ({ node: _node, ...props }) => (
                       <th className="px-4 font-medium" style={{ height: 44, color: "var(--lv-text-2)", fontSize: 12, borderLeft: "1px solid var(--lv-border-strong)" }} {...props} />
                     ),
-                    td: ({ node, ...props }) => (
+                    td: ({ node: _node, ...props }) => (
                       <td className="px-4" style={{ height: 44, fontSize: 14, borderLeft: "1px solid var(--lv-border-strong)", borderBottom: "1px solid var(--lv-border)" }} {...props} />
                     ),
-                    code: ({ node, className, ...props }) => {
+                    code: ({ node: _node, className, ...props }) => {
                       const match = /language-(\w+)/.exec(className || "");
                       return !match ? (
                         <code className="code-chip" {...props} />
@@ -345,14 +346,14 @@ function ProblemPanel({ problem }: { problem: { id: number; title: string; descr
                         </pre>
                       );
                     },
-                    h1: ({ node, ...props }) => <h1 className="text-xl font-bold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
-                    h2: ({ node, ...props }) => <h2 className="text-lg font-semibold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
-                    h3: ({ node, ...props }) => <h3 className="section-label mt-6 mb-3" {...props} />,
-                    p: ({ node, ...props }) => <p className="mb-4" {...props} />,
-                    ul: ({ node, ...props }) => <ul className="list-disc pl-5 mb-4 space-y-2" {...props} />,
-                    ol: ({ node, ...props }) => <ol className="list-decimal pl-5 mb-4 space-y-2" {...props} />,
-                    li: ({ node, ...props }) => <li {...props} />,
-                    img: ({ node, src, alt, ...props }) => {
+                    h1: ({ node: _node, ...props }) => <h1 className="text-xl font-bold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
+                    h2: ({ node: _node, ...props }) => <h2 className="text-lg font-semibold mt-6 mb-3" style={{ color: "var(--lv-text)" }} {...props} />,
+                    h3: ({ node: _node, ...props }) => <h3 className="section-label mt-6 mb-3" {...props} />,
+                    p: ({ node: _node, ...props }) => <p className="mb-4" {...props} />,
+                    ul: ({ node: _node, ...props }) => <ul className="list-disc pl-5 mb-4 space-y-2" {...props} />,
+                    ol: ({ node: _node, ...props }) => <ol className="list-decimal pl-5 mb-4 space-y-2" {...props} />,
+                    li: ({ node: _node, ...props }) => <li {...props} />,
+                    img: ({ node: _node, src, alt, ...props }) => {
                       if (src?.endsWith('.svg')) {
                         return <InlineSvg src={src} alt={alt} />;
                       }
@@ -502,18 +503,20 @@ function OutputPanel({
   elaborateState: ResultState;
   submitOutput: string;
   submitState: ResultState;
-  submitMetrics?: any;
+  submitMetrics?: Record<string, unknown>;
 }) {
   const [activeTab, setActiveTab] = useState("elaborate");
 
   useEffect(() => {
     if (elaborateState === "running") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveTab("elaborate");
     }
   }, [elaborateState]);
 
   useEffect(() => {
     if (submitState === "running") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveTab("result");
     }
   }, [submitState]);
@@ -799,7 +802,7 @@ function HomeContent() {
   const [elaborateState, setElaborateState] = useState<ResultState>("idle");
   const [submitOutput, setSubmitOutput] = useState<string>("");
   const [submitState, setSubmitState] = useState<ResultState>("idle");
-  const [submitMetrics, setSubmitMetrics] = useState<any>(null);
+  const [submitMetrics, setSubmitMetrics] = useState<Record<string, unknown> | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isRunning, setIsRunning] = useState(false);
   const [fontSize, setFontSize] = useState(14);

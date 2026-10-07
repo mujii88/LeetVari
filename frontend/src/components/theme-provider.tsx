@@ -35,6 +35,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const stored = localStorage.getItem(THEME_KEY) as Theme | null;
     if (stored && THEMES.includes(stored)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setThemeState(stored);
       document.documentElement.setAttribute("data-theme", stored);
       document.documentElement.classList.toggle("dark", stored !== "paper");
