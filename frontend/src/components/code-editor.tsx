@@ -223,7 +223,7 @@ export default memo(function CodeEditor({
     formatOnType: true,
     autoClosingBrackets: "always" as const,
     autoClosingQuotes: "always" as const,
-    tabSize: 2,
+    tabSize: 4,
     insertSpaces: true,
     scrollbar: {
       vertical: "auto" as const,
