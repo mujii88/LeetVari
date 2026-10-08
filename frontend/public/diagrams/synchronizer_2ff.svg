@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 560 260" width="560" height="260">
+  <text x="220" y="25" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">2-Flop Synchronizer</text>
+
+  <!-- FF1 -->
+  <rect x="80" y="50" width="80" height="100" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="120" y="105" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">FF1</text>
+  <text x="90" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14">D</text>
+  <text x="145" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14">Q</text>
+  <polyline points="80,120 90,130 80,140" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- FF2 -->
+  <rect x="280" y="50" width="80" height="100" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="320" y="105" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">FF2</text>
+  <text x="290" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14">D</text>
+  <text x="345" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14">Q</text>
+  <polyline points="280,120 290,130 280,140" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Connections -->
+  <!-- async_in -> FF1 -->
+  <line x1="20" y1="80" x2="80" y2="80" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="10" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">async_in</text>
+
+  <!-- FF1 -> FF2 -->
+  <line x1="160" y1="80" x2="280" y2="80" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- FF2 -> sync_out -->
+  <line x1="360" y1="80" x2="420" y2="80" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="430" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14">sync_out</text>
+
+  <!-- Common CLK_DEST -->
+  <line x1="40" y1="130" x2="80" y2="130" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="30" y="135" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">clk_dest</text>
+  <line x1="50" y1="130" x2="50" y2="180" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="50" y1="180" x2="250" y2="180" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="250" y1="180" x2="250" y2="130" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="250" y1="130" x2="280" y2="130" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Common RST -->
+  <line x1="120" y1="185" x2="120" y2="150" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="120" y="195" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="middle">RST</text>
+  <line x1="320" y1="185" x2="320" y2="150" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="320" y="195" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="middle">RST</text>
+  <line x1="120" y1="185" x2="320" y2="185" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="220" y1="220" x2="220" y2="185" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="220" y="235" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+</svg>
