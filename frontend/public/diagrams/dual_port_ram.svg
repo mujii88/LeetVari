@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 500 360" width="500" height="360">
+  <rect x="110" y="30" width="160" height="260" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="190" y="15" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Dual-Port RAM</text>
+  
+  <text x="190" y="50" fill="var(--lv-text-2)" font-family="monospace" font-size="12" text-anchor="middle">-- PORT A --</text>
+
+  <!-- Port A Inputs -->
+  <line x1="50" y1="80" x2="110" y2="80" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="40" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">addr_a</text>
+  <text x="120" y="85" fill="var(--lv-text)" font-family="monospace" font-size="12">ADDR_A</text>
+
+  <line x1="50" y1="110" x2="110" y2="110" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="40" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">din_a</text>
+  <text x="120" y="115" fill="var(--lv-text)" font-family="monospace" font-size="12">DIN_A</text>
+
+  <line x1="50" y1="140" x2="110" y2="140" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="145" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">we_a</text>
+  <text x="120" y="145" fill="var(--lv-text)" font-family="monospace" font-size="12">WE_A</text>
+  
+  <text x="190" y="175" fill="var(--lv-text-2)" font-family="monospace" font-size="12" text-anchor="middle">-- PORT B --</text>
+
+  <!-- Port B Inputs -->
+  <line x1="50" y1="200" x2="110" y2="200" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="40" y="205" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">addr_b</text>
+  <text x="120" y="205" fill="var(--lv-text)" font-family="monospace" font-size="12">ADDR_B</text>
+
+  <line x1="50" y1="230" x2="110" y2="230" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="40" y="235" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">din_b</text>
+  <text x="120" y="235" fill="var(--lv-text)" font-family="monospace" font-size="12">DIN_B</text>
+
+  <line x1="50" y1="260" x2="110" y2="260" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="265" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">we_b</text>
+  <text x="120" y="265" fill="var(--lv-text)" font-family="monospace" font-size="12">WE_B</text>
+
+  <!-- Common CLK -->
+  <line x1="190" y1="320" x2="190" y2="290" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="190" y="335" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="180,290 190,280 200,290" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Output DOUT_A -->
+  <line x1="270" y1="110" x2="330" y2="110" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="340" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14">dout_a</text>
+  <text x="260" y="115" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">DOUT_A</text>
+
+  <!-- Output DOUT_B -->
+  <line x1="270" y1="230" x2="330" y2="230" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="340" y="235" fill="var(--lv-text)" font-family="monospace" font-size="14">dout_b</text>
+  <text x="260" y="235" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">DOUT_B</text>
+</svg>
