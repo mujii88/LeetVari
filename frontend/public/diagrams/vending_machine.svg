@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 500 240" width="500" height="240">
+  <rect x="110" y="50" width="160" height="140" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="190" y="35" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Vending Machine FSM</text>
+
+  <!-- Input Nickel -->
+  <line x1="50" y1="70" x2="110" y2="70" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="75" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">nickel</text>
+  <text x="120" y="75" fill="var(--lv-text)" font-family="monospace" font-size="14">5¢</text>
+
+  <!-- Input Dime -->
+  <line x1="50" y1="110" x2="110" y2="110" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">dime</text>
+  <text x="120" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14">10¢</text>
+
+  <!-- Input CLK -->
+  <line x1="50" y1="150" x2="110" y2="150" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="155" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">clk</text>
+  <polyline points="110,140 120,150 110,160" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Input RST -->
+  <line x1="190" y1="220" x2="190" y2="190" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="190" y="235" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="190" y="180" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="middle">RST</text>
+
+  <!-- Output Dispense -->
+  <line x1="270" y1="110" x2="330" y2="110" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="340" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14">dispense</text>
+  <text x="260" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">DISP</text>
+</svg>
