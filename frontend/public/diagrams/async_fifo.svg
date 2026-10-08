@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 700 360" width="700" height="360">
+  <text x="290" y="25" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Asynchronous FIFO</text>
+
+  <!-- Main Block -->
+  <rect x="110" y="40" width="360" height="240" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  
+  <!-- Domain Divider -->
+  <line x1="290" y1="40" x2="290" y2="280" stroke="var(--lv-text-2)" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="200" y="60" fill="var(--lv-text-2)" font-family="monospace" font-size="12" text-anchor="middle">Write Domain</text>
+  <text x="380" y="60" fill="var(--lv-text-2)" font-family="monospace" font-size="12" text-anchor="middle">Read Domain</text>
+
+  <!-- Write Inputs -->
+  <line x1="50" y1="100" x2="110" y2="100" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="40" y="105" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">din</text>
+  <text x="120" y="105" fill="var(--lv-text)" font-family="monospace" font-size="12">DIN</text>
+  
+  <!-- Write Output FULL -->
+  <line x1="50" y1="150" x2="110" y2="150" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="155" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">full</text>
+  <text x="120" y="155" fill="var(--lv-text)" font-family="monospace" font-size="12">FULL</text>
+
+  <!-- WR_CLK -->
+  <line x1="150" y1="320" x2="150" y2="280" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="150" y="335" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">wr_clk</text>
+  <polyline points="140,280 150,270 160,280" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Read Outputs -->
+  <line x1="470" y1="100" x2="530" y2="100" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="540" y="105" fill="var(--lv-text)" font-family="monospace" font-size="14">dout</text>
+  <text x="460" y="105" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">DOUT</text>
+
+  <!-- Read Output EMPTY -->
+  <line x1="470" y1="150" x2="530" y2="150" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="540" y="155" fill="var(--lv-text)" font-family="monospace" font-size="14">empty</text>
+  <text x="460" y="155" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">EMPTY</text>
+
+  <!-- RD_CLK -->
+  <line x1="430" y1="320" x2="430" y2="280" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="430" y="335" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rd_clk</text>
+  <polyline points="420,280 430,270 440,280" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Crossing Gray Pointers -->
+  <!-- WR to RD Pointer (wptr -> rdomain) -->
+  <line x1="220" y1="200" x2="360" y2="200" stroke="var(--lv-text-2)" stroke-width="2" stroke-dasharray="4 2"/>
+  <polygon points="360,200 350,195 350,205" fill="var(--lv-text-2)"/>
+  <text x="290" y="195" fill="var(--lv-text)" font-family="monospace" font-size="10" text-anchor="middle">Gray wr_ptr</text>
+
+  <!-- RD to WR Pointer (rptr -> wdomain) -->
+  <line x1="360" y1="240" x2="220" y2="240" stroke="var(--lv-text-2)" stroke-width="2" stroke-dasharray="4 2"/>
+  <polygon points="220,240 230,235 230,245" fill="var(--lv-text-2)"/>
+  <text x="290" y="235" fill="var(--lv-text)" font-family="monospace" font-size="10" text-anchor="middle">Gray rd_ptr</text>
+</svg>
