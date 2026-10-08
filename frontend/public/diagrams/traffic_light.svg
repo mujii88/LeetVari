@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 500 240" width="500" height="240">
+  <rect x="110" y="30" width="160" height="140" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="190" y="15" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Traffic Controller</text>
+
+  <!-- Input side_car -->
+  <line x1="50" y1="60" x2="110" y2="60" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="65" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">side_car</text>
+  <text x="120" y="65" fill="var(--lv-text)" font-family="monospace" font-size="12">CAR</text>
+
+  <!-- Input CLK -->
+  <line x1="50" y1="110" x2="110" y2="110" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">clk</text>
+  <polyline points="110,100 120,110 110,120" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Input RST -->
+  <line x1="190" y1="200" x2="190" y2="170" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="190" y="215" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="190" y="160" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="middle">RST</text>
+
+  <!-- Output main_light[1:0] -->
+  <line x1="270" y1="60" x2="330" y2="60" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="340" y="65" fill="var(--lv-text)" font-family="monospace" font-size="14">main_light[1:0]</text>
+  <text x="260" y="65" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">MAIN</text>
+
+  <!-- Output side_light[1:0] -->
+  <line x1="270" y1="120" x2="330" y2="120" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="340" y="125" fill="var(--lv-text)" font-family="monospace" font-size="14">side_light[1:0]</text>
+  <text x="260" y="125" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">SIDE</text>
+</svg>
