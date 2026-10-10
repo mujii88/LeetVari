@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 500 280" width="500" height="280">
+  <rect x="110" y="30" width="160" height="220" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="190" y="15" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">UART Transmitter</text>
+
+  <!-- Input TX_DATA -->
+  <line x1="50" y1="60" x2="110" y2="60" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="40" y="65" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">tx_data[7:0]</text>
+  <text x="120" y="65" fill="var(--lv-text)" font-family="monospace" font-size="12">DATA</text>
+
+  <!-- Input TX_START -->
+  <line x1="50" y1="100" x2="110" y2="100" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="105" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">tx_start</text>
+  <text x="120" y="105" fill="var(--lv-text)" font-family="monospace" font-size="12">START</text>
+
+  <!-- Input BAUD_TICK -->
+  <line x1="50" y1="140" x2="110" y2="140" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="145" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">baud_tick</text>
+  <text x="120" y="145" fill="var(--lv-text)" font-family="monospace" font-size="12">BAUD</text>
+
+  <!-- Input CLK -->
+  <line x1="50" y1="180" x2="110" y2="180" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="185" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">clk</text>
+  <polyline points="110,170 120,180 110,190" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Input RST -->
+  <line x1="50" y1="220" x2="110" y2="220" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="40" y="225" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">rst</text>
+  <text x="120" y="225" fill="var(--lv-text)" font-family="monospace" font-size="12">RST</text>
+
+  <!-- Output TX -->
+  <line x1="270" y1="100" x2="330" y2="100" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="340" y="105" fill="var(--lv-text)" font-family="monospace" font-size="14">tx</text>
+  <text x="260" y="105" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">TX</text>
+
+  <!-- Output TX_BUSY -->
+  <line x1="270" y1="140" x2="330" y2="140" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="340" y="145" fill="var(--lv-text)" font-family="monospace" font-size="14">tx_busy</text>
+  <text x="260" y="145" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">BUSY</text>
+</svg>
