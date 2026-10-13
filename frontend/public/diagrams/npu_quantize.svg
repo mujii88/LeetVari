@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 740 300" width="740" height="300">
+  <text x="355" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Linear Quantization &amp; Saturation Unit</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="470" height="225" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Stage 1: Arithmetic Right Shifter (>>>) -->
+  <rect x="180" y="75" width="135" height="48" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="247" y="95" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">&gt;&gt;&gt; shift_val</text>
+  <text x="247" y="110" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Arithmetic Scaling</text>
+
+  <!-- Connection Shifter to Clipper -->
+  <line x1="315" y1="99" x2="350" y2="99" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="350,99 342,95 342,103" fill="var(--lv-text-2)"/>
+
+  <!-- Stage 2: Saturated Clipping Logic [-128 .. +127] -->
+  <rect x="350" y="75" width="170" height="48" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="435" y="95" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Clip [-128, +127]</text>
+  <text x="435" y="110" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Saturate 8-bit Signed</text>
+
+  <!-- Route from Clipper to Output Register -->
+  <line x1="435" y1="123" x2="435" y2="150" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="435,150 431,142 439,142" fill="var(--lv-text-2)"/>
+
+  <!-- Stage 3: Output Register -->
+  <rect x="370" y="150" width="150" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="445" y="170" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">quant_reg [7:0]</text>
+  <text x="445" y="183" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Registered on posedge clk</text>
+
+  <!-- Left Input: acc_in[31:0] (Signed) -->
+  <line x1="30" y1="99" x2="180" y2="99" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="180,99 170,94 170,104" fill="var(--lv-text-2)"/>
+  <text x="20" y="104" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">acc_in[31:0]</text>
+  <text x="130" y="85" fill="var(--lv-text)" font-family="monospace" font-size="10">SIGNED</text>
+
+  <!-- Left Input: shift_val[3:0] -->
+  <line x1="30" y1="170" x2="247" y2="170" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="247" y1="170" x2="247" y2="123" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="247,123 243,131 251,131" fill="var(--lv-text-2)"/>
+  <text x="20" y="175" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">shift_val[3:0]</text>
+  <text x="130" y="160" fill="var(--lv-text)" font-family="monospace" font-size="10">SHIFT</text>
+
+  <!-- Right Output: quant_out[7:0] -->
+  <line x1="520" y1="171" x2="610" y2="171" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="610,171 600,166 600,176" fill="var(--lv-text-2)"/>
+  <text x="620" y="176" fill="var(--lv-text)" font-family="monospace" font-size="14">quant_out[7:0]</text>
+
+  <!-- Bottom Clock -->
+  <line x1="330" y1="295" x2="330" y2="263" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="330" y="310" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="320,263 330,253 340,263" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Optimization Note -->
+  <text x="355" y="240" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">INT8 Quantization: 4x bandwidth savings for tensor memory writeback</text>
+</svg>

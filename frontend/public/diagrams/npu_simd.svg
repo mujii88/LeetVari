@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 0 760 380" width="760" height="380">
+  <text x="370" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">4-Lane SIMD Vector Adder (4 x 8-bit)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="500" height="310" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Lane 3 (Bits [31:24]) -->
+  <rect x="290" y="55" width="160" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="370" y="73" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Lane 3: 8-bit Add</text>
+  <text x="370" y="87" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">a[31:24] + b[31:24]</text>
+
+  <!-- Lane 2 (Bits [23:16]) -->
+  <rect x="290" y="115" width="160" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="370" y="133" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Lane 2: 8-bit Add</text>
+  <text x="370" y="147" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">a[23:16] + b[23:16]</text>
+
+  <!-- Lane 1 (Bits [15:8]) -->
+  <rect x="290" y="175" width="160" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="370" y="193" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Lane 1: 8-bit Add</text>
+  <text x="370" y="207" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">a[15:8] + b[15:8]</text>
+
+  <!-- Lane 0 (Bits [7:0]) -->
+  <rect x="290" y="235" width="160" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="370" y="253" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Lane 0: 8-bit Add</text>
+  <text x="370" y="267" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">a[7:0] + b[7:0]</text>
+
+  <!-- Left Input: vec_a[31:0] -->
+  <line x1="30" y1="120" x2="160" y2="120" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="160,120 150,115 150,125" fill="var(--lv-text-2)"/>
+  <text x="20" y="125" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">vec_a[31:0]</text>
+
+  <!-- Left Input: vec_b[31:0] -->
+  <line x1="30" y1="210" x2="160" y2="210" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="160,210 150,205 150,215" fill="var(--lv-text-2)"/>
+  <text x="20" y="215" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">vec_b[31:0]</text>
+
+  <!-- Routing Lines to Adders -->
+  <line x1="160" y1="120" x2="220" y2="120" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="220" y1="70" x2="290" y2="70" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="290,70 282,66 282,74" fill="var(--lv-text-2)"/>
+  <line x1="220" y1="130" x2="290" y2="130" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="290,130 282,126 282,134" fill="var(--lv-text-2)"/>
+
+  <line x1="160" y1="210" x2="220" y2="210" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="220" y1="190" x2="290" y2="190" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="290,190 282,186 282,194" fill="var(--lv-text-2)"/>
+  <line x1="220" y1="250" x2="290" y2="250" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="290,250 282,246 282,254" fill="var(--lv-text-2)"/>
+
+  <line x1="220" y1="70" x2="220" y2="250" stroke="var(--lv-text-2)" stroke-width="2" stroke-dasharray="2 2"/>
+
+  <!-- Right Pack and Output Wire: vec_out[31:0] -->
+  <line x1="450" y1="76" x2="520" y2="76" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="450" y1="136" x2="520" y2="136" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="450" y1="196" x2="520" y2="196" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="450" y1="256" x2="520" y2="256" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="520" y1="76" x2="520" y2="256" stroke="var(--lv-text-2)" stroke-width="3"/>
+
+  <line x1="520" y1="166" x2="650" y2="166" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="650,166 640,161 640,171" fill="var(--lv-text-2)"/>
+  <text x="660" y="171" fill="var(--lv-text)" font-family="monospace" font-size="14">vec_out[31:0]</text>
+
+  <!-- Footnote -->
+  <text x="370" y="318" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Single Instruction Multiple Data: 4x Throughput without Inter-Lane Carry</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 0 620 280" width="620" height="280">
+  <text x="305" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">BRAM Look-Up Table (Sigmoid Activation)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="370" height="195" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Inside BRAM Array Box -->
+  <rect x="175" y="65" width="260" height="105" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="305" y="88" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">BRAM LUT (16 x 8-bit)</text>
+  <line x1="175" y1="98" x2="435" y2="98" stroke="var(--lv-text-2)" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="305" y="116" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Pre-computed Sigmoid curve: 1/(1+e^-x)</text>
+  <text x="305" y="132" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">16 Quantized Evaluation Points</text>
+  <text x="305" y="148" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Synchronous Readout on posedge clk</text>
+
+  <!-- Left Input: addr[3:0] -->
+  <line x1="30" y1="110" x2="175" y2="110" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="175,110 167,106 167,114" fill="var(--lv-text-2)"/>
+  <text x="20" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">addr[3:0]</text>
+  <text x="130" y="100" fill="var(--lv-text)" font-family="monospace" font-size="11">ADDR</text>
+
+  <!-- Right Output: data_out[7:0] -->
+  <line x1="435" y1="110" x2="540" y2="110" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="540,110 530,105 530,115" fill="var(--lv-text-2)"/>
+  <text x="550" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14">data_out[7:0]</text>
+  <text x="480" y="100" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">DOUT</text>
+
+  <!-- Bottom Clock -->
+  <line x1="305" y1="265" x2="305" y2="233" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="305" y="278" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="295,233 305,223 315,233" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Optimization Note -->
+  <text x="305" y="210" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Replaces expensive floating-point exp(x) with 1-cycle table read</text>
+</svg>

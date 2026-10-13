@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 0 680 340" width="680" height="340">
+  <text x="335" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">2x2 Max Pooling Unit</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="430" height="270" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Stage 1: Pairwise Max Comparisons -->
+  <!-- Top Pair: in00 & in01 -->
+  <rect x="230" y="70" width="105" height="48" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="282" y="90" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">MAX(00, 01)</text>
+  <text x="282" y="104" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Upper Row Max</text>
+
+  <!-- Bottom Pair: in10 & in11 -->
+  <rect x="230" y="190" width="105" height="48" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="282" y="210" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">MAX(10, 11)</text>
+  <text x="282" y="224" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Lower Row Max</text>
+
+  <!-- Stage 2: Final Max Comparison -->
+  <rect x="385" y="130" width="125" height="52" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="447" y="152" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">FINAL MAX</text>
+  <text x="447" y="167" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">max_top vs max_bot</text>
+
+  <!-- Routing from Stage 1 to Stage 2 -->
+  <line x1="335" y1="94" x2="360" y2="94" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="360" y1="94" x2="360" y2="145" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="360" y1="145" x2="385" y2="145" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="385,145 377,141 377,149" fill="var(--lv-text-2)"/>
+
+  <line x1="335" y1="214" x2="360" y2="214" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="360" y1="214" x2="360" y2="165" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="360" y1="165" x2="385" y2="165" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="385,165 377,161 377,169" fill="var(--lv-text-2)"/>
+
+  <!-- Left Inputs: 4 Spatial Points (in00..in11) -->
+  <line x1="30" y1="78" x2="230" y2="78" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="230,78 220,73 220,83" fill="var(--lv-text-2)"/>
+  <text x="20" y="83" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">in00[7:0]</text>
+
+  <line x1="30" y1="108" x2="230" y2="108" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="230,108 220,103 220,113" fill="var(--lv-text-2)"/>
+  <text x="20" y="113" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">in01[7:0]</text>
+
+  <line x1="30" y1="198" x2="230" y2="198" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="230,198 220,193 220,203" fill="var(--lv-text-2)"/>
+  <text x="20" y="203" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">in10[7:0]</text>
+
+  <line x1="30" y1="228" x2="230" y2="228" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="230,228 220,223 220,233" fill="var(--lv-text-2)"/>
+  <text x="20" y="233" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">in11[7:0]</text>
+
+  <!-- Right Output: max_out[7:0] -->
+  <line x1="510" y1="156" x2="600" y2="156" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="600,156 590,151 590,161" fill="var(--lv-text-2)"/>
+  <text x="610" y="161" fill="var(--lv-text)" font-family="monospace" font-size="14">max_out[7:0]</text>
+
+  <!-- Bottom Annotation -->
+  <text x="335" y="285" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Non-linear feature downsampling: Selects the dominant activation</text>
+</svg>

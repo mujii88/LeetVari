@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 0 760 380" width="760" height="380">
+  <text x="375" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">4-Element Vector Dot Product Engine</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="510" height="310" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Multiplier 0 (a0 * b0) -->
+  <rect x="210" y="55" width="85" height="36" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="252" y="77" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">a0 x b0</text>
+
+  <!-- Multiplier 1 (a1 * b1) -->
+  <rect x="210" y="115" width="85" height="36" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="252" y="137" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">a1 x b1</text>
+
+  <!-- Multiplier 2 (a2 * b2) -->
+  <rect x="210" y="185" width="85" height="36" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="252" y="207" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">a2 x b2</text>
+
+  <!-- Multiplier 3 (a3 * b3) -->
+  <rect x="210" y="245" width="85" height="36" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="252" y="267" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">a3 x b3</text>
+
+  <!-- Level 1 Adder 0 (p0 + p1) -->
+  <circle cx="360" cy="103" r="15" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="360" y="108" fill="var(--lv-text)" font-family="monospace" font-size="15" font-weight="bold" text-anchor="middle">+</text>
+
+  <!-- Level 1 Adder 1 (p2 + p3) -->
+  <circle cx="360" cy="233" r="15" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="360" y="238" fill="var(--lv-text)" font-family="monospace" font-size="15" font-weight="bold" text-anchor="middle">+</text>
+
+  <!-- Level 2 Adder (sum_top + sum_bot) -->
+  <circle cx="480" cy="168" r="16" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="480" y="173" fill="var(--lv-text)" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">+</text>
+
+  <!-- Routing from Mults to Level 1 Adders -->
+  <line x1="295" y1="73" x2="330" y2="73" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="330" y1="73" x2="348" y2="93" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="348,93 339,90 345,84" fill="var(--lv-text-2)"/>
+
+  <line x1="295" y1="133" x2="330" y2="133" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="330" y1="133" x2="348" y2="113" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="348,113 345,122 339,116" fill="var(--lv-text-2)"/>
+
+  <line x1="295" y1="203" x2="330" y2="203" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="330" y1="203" x2="348" y2="223" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="348,223 339,220 345,214" fill="var(--lv-text-2)"/>
+
+  <line x1="295" y1="263" x2="330" y2="263" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="330" y1="263" x2="348" y2="243" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="348,243 345,252 339,246" fill="var(--lv-text-2)"/>
+
+  <!-- Routing from Level 1 Adders to Level 2 Adder -->
+  <line x1="375" y1="103" x2="430" y2="103" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="430" y1="103" x2="467" y2="157" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="467,157 459,151 467,148" fill="var(--lv-text-2)"/>
+
+  <line x1="375" y1="233" x2="430" y2="233" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="430" y1="233" x2="467" y2="179" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="467,179 467,188 459,185" fill="var(--lv-text-2)"/>
+
+  <!-- Left Inputs: a0..a3, b0..b3 -->
+  <line x1="30" y1="73" x2="210" y2="73" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="210,73 202,69 202,77" fill="var(--lv-text-2)"/>
+  <text x="20" y="78" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">a0, b0 [7:0]</text>
+
+  <line x1="30" y1="133" x2="210" y2="133" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="210,133 202,129 202,137" fill="var(--lv-text-2)"/>
+  <text x="20" y="138" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">a1, b1 [7:0]</text>
+
+  <line x1="30" y1="203" x2="210" y2="203" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="210,203 202,199 202,207" fill="var(--lv-text-2)"/>
+  <text x="20" y="208" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">a2, b2 [7:0]</text>
+
+  <line x1="30" y1="263" x2="210" y2="263" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="210,263 202,259 202,267" fill="var(--lv-text-2)"/>
+  <text x="20" y="268" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">a3, b3 [7:0]</text>
+
+  <!-- Right Output: dot_out[15:0] -->
+  <line x1="496" y1="168" x2="610" y2="168" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="610,168 600,163 600,173" fill="var(--lv-text-2)"/>
+  <text x="620" y="173" fill="var(--lv-text)" font-family="monospace" font-size="14">dot_out[15:0]</text>
+
+  <!-- Bottom Annotation -->
+  <text x="375" y="325" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Fully parallel tree: O(1) latency MAC engine for edge accelerators</text>
+</svg>

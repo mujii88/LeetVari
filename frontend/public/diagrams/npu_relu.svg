@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 0 660 300" width="660" height="300">
+  <text x="325" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Rectified Linear Unit (ReLU) Activation</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="410" height="225" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- ReLU Coordinate Grid inside -->
+  <!-- X-Axis -->
+  <line x1="220" y1="160" x2="430" y2="160" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <polygon points="430,160 422,156 422,164" fill="var(--lv-text-2)"/>
+  <text x="435" y="164" fill="var(--lv-text-2)" font-family="monospace" font-size="10">din</text>
+
+  <!-- Y-Axis -->
+  <line x1="325" y1="215" x2="325" y2="70" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <polygon points="325,70 321,78 329,78" fill="var(--lv-text-2)"/>
+  <text x="325" y="62" fill="var(--lv-text-2)" font-family="monospace" font-size="10" text-anchor="middle">dout</text>
+
+  <!-- ReLU Characteristic Curve (Flat at y=0, then diagonal y=x) -->
+  <line x1="230" y1="160" x2="325" y2="160" stroke="var(--lv-text)" stroke-width="3.5"/>
+  <line x1="325" y1="160" x2="415" y2="70" stroke="var(--lv-text)" stroke-width="3.5"/>
+
+  <!-- Annotations on Curve -->
+  <text x="270" y="148" fill="var(--lv-text)" font-family="monospace" font-size="10">y = 0</text>
+  <text x="390" y="105" fill="var(--lv-text)" font-family="monospace" font-size="10">y = x</text>
+
+  <!-- Hardware Equation Summary -->
+  <text x="325" y="238" fill="var(--lv-text-2)" font-family="monospace" font-size="10" text-anchor="middle">dout = (din &gt; 0) ? din : 16'sd0 (Clip Negatives)</text>
+
+  <!-- Left Input: din[15:0] -->
+  <line x1="30" y1="160" x2="120" y2="160" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="120,160 110,155 110,165" fill="var(--lv-text-2)"/>
+  <text x="20" y="165" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">din[15:0]</text>
+  <text x="130" y="150" fill="var(--lv-text)" font-family="monospace" font-size="10">SIGNED</text>
+
+  <!-- Right Output: dout[15:0] -->
+  <line x1="530" y1="160" x2="600" y2="160" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="600,160 590,155 590,165" fill="var(--lv-text-2)"/>
+  <text x="610" y="165" fill="var(--lv-text)" font-family="monospace" font-size="14">dout[15:0]</text>
+</svg>
