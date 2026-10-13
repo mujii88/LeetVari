@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 0 780 360" width="780" height="360">
+  <text x="385" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">3-Tap Direct-Form FIR Filter</text>
+
+  <!-- Main IP Block -->
+  <rect x="110" y="38" width="550" height="270" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Top Horizontal Delay Line (Z^-1 registers) -->
+  <rect x="250" y="60" width="60" height="40" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="280" y="85" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">Z^-1</text>
+
+  <rect x="410" y="60" width="60" height="40" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="440" y="85" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">Z^-1</text>
+
+  <!-- Input Wire x_in into Delay 1 -->
+  <line x1="30" y1="80" x2="250" y2="80" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="250,80 242,76 242,84" fill="var(--lv-text-2)"/>
+  <text x="20" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">x_in[7:0]</text>
+  <text x="120" y="72" fill="var(--lv-text)" font-family="monospace" font-size="11">X_IN</text>
+
+  <!-- Connection Delay 1 to Delay 2 -->
+  <line x1="310" y1="80" x2="410" y2="80" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="410,80 402,76 402,84" fill="var(--lv-text-2)"/>
+
+  <!-- Wire after Delay 2 -->
+  <line x1="470" y1="80" x2="530" y2="80" stroke="var(--lv-text-2)" stroke-width="4"/>
+
+  <!-- Tap 0 branch (x[n]) -->
+  <line x1="190" y1="80" x2="190" y2="130" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="190,130 186,122 194,122" fill="var(--lv-text-2)"/>
+
+  <!-- Tap 1 branch (x[n-1]) -->
+  <line x1="360" y1="80" x2="360" y2="130" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="360,130 356,122 364,122" fill="var(--lv-text-2)"/>
+
+  <!-- Tap 2 branch (x[n-2]) -->
+  <line x1="530" y1="80" x2="530" y2="130" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="530,130 526,122 534,122" fill="var(--lv-text-2)"/>
+
+  <!-- Multiplier Blocks (Coefficients: h0=1, h1=2, h2=3) -->
+  <rect x="165" y="130" width="50" height="34" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="190" y="152" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">x 1</text>
+
+  <rect x="335" y="130" width="50" height="34" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="360" y="152" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">x 2</text>
+
+  <rect x="505" y="130" width="50" height="34" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="530" y="152" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">x 3</text>
+
+  <!-- Adder 1 (+): Tap 0 + Tap 1 -->
+  <circle cx="360" cy="215" r="15" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="360" y="220" fill="var(--lv-text)" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">+</text>
+
+  <!-- Routing Tap 0 to Adder 1 -->
+  <line x1="190" y1="164" x2="190" y2="215" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="190" y1="215" x2="345" y2="215" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="345,215 337,211 337,219" fill="var(--lv-text-2)"/>
+
+  <!-- Routing Tap 1 to Adder 1 -->
+  <line x1="360" y1="164" x2="360" y2="200" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="360,200 356,192 364,192" fill="var(--lv-text-2)"/>
+
+  <!-- Adder 2 (+): (Tap 0 + Tap 1) + Tap 2 -->
+  <circle cx="530" cy="215" r="15" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="530" y="220" fill="var(--lv-text)" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">+</text>
+
+  <!-- Routing from Adder 1 to Adder 2 -->
+  <line x1="375" y1="215" x2="515" y2="215" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="515,215 507,211 507,219" fill="var(--lv-text-2)"/>
+
+  <!-- Routing Tap 2 to Adder 2 -->
+  <line x1="530" y1="164" x2="530" y2="200" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="530,200 526,192 534,192" fill="var(--lv-text-2)"/>
+
+  <!-- Output Register y_out -->
+  <line x1="545" y1="215" x2="580" y2="215" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="580,215 572,211 572,219" fill="var(--lv-text-2)"/>
+
+  <rect x="580" y="197" width="65" height="36" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="612" y="219" fill="var(--lv-text)" font-family="monospace" font-size="10" text-anchor="middle">y_reg</text>
+
+  <!-- Output Wire -->
+  <line x1="645" y1="215" x2="710" y2="215" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="710,215 700,210 700,220" fill="var(--lv-text-2)"/>
+  <text x="720" y="220" fill="var(--lv-text)" font-family="monospace" font-size="14">y_out[15:0]</text>
+
+  <!-- Left Input: valid_in -->
+  <line x1="30" y1="170" x2="110" y2="170" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="110,170 102,166 102,174" fill="var(--lv-text-2)"/>
+  <text x="20" y="175" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">valid_in</text>
+  <text x="120" y="175" fill="var(--lv-text)" font-family="monospace" font-size="11">EN</text>
+
+  <!-- Bottom Clock and Reset -->
+  <line x1="340" y1="335" x2="340" y2="308" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="340" y="350" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="330,308 340,298 350,308" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <line x1="440" y1="335" x2="440" y2="308" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="440,308 436,316 444,316" fill="var(--lv-text-2)"/>
+  <text x="440" y="350" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="440" y="300" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST</text>
+</svg>

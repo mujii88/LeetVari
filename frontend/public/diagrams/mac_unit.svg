@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 760 360" width="760" height="360">
+  <text x="365" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Multiply-Accumulate (MAC) Unit</text>
+
+  <!-- Main IP Block -->
+  <rect x="110" y="38" width="510" height="270" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Multiplier Symbol -->
+  <polygon points="180,90 220,90 230,110 220,130 180,130 190,110" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="205" y="116" fill="var(--lv-text)" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">x</text>
+
+  <!-- Product Bus to Adder -->
+  <line x1="230" y1="110" x2="294" y2="110" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="294,110 286,105 286,115" fill="var(--lv-text-2)"/>
+  <text x="262" y="102" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">prod[15:0]</text>
+
+  <!-- Accumulator Adder Symbol -->
+  <circle cx="310" cy="110" r="16" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="310" y="115" fill="var(--lv-text)" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">+</text>
+
+  <!-- Adder Out to Accumulator Register -->
+  <line x1="326" y1="110" x2="400" y2="110" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="400,110 392,105 392,115" fill="var(--lv-text-2)"/>
+
+  <!-- Accumulator Register -->
+  <rect x="400" y="85" width="140" height="50" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="470" y="108" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">acc_reg [19:0]</text>
+  <text x="470" y="124" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Running Accumulator</text>
+
+  <!-- Feedback Loop from Register back to Adder -->
+  <line x1="560" y1="110" x2="560" y2="210" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="560" y1="210" x2="310" y2="210" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="310" y1="210" x2="310" y2="126" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="310,126 306,134 314,134" fill="var(--lv-text-2)"/>
+  <text x="435" y="202" fill="var(--lv-text-2)" font-family="monospace" font-size="10" text-anchor="middle">Feedback Path [19:0]</text>
+
+  <!-- Left Inputs: a and b -->
+  <line x1="30" y1="95" x2="180" y2="95" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="180,95 172,90 172,100" fill="var(--lv-text-2)"/>
+  <text x="20" y="100" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">a[7:0]</text>
+
+  <line x1="30" y1="125" x2="180" y2="125" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="180,125 172,120 172,130" fill="var(--lv-text-2)"/>
+  <text x="20" y="130" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">b[7:0]</text>
+
+  <!-- Left Inputs: valid and clear -->
+  <line x1="30" y1="180" x2="110" y2="180" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="110,180 102,176 102,184" fill="var(--lv-text-2)"/>
+  <text x="20" y="185" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">valid</text>
+  <text x="120" y="185" fill="var(--lv-text)" font-family="monospace" font-size="11">VALID</text>
+
+  <line x1="30" y1="230" x2="110" y2="230" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="110,230 102,226 102,234" fill="var(--lv-text-2)"/>
+  <text x="20" y="235" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">clear</text>
+  <text x="120" y="235" fill="var(--lv-text)" font-family="monospace" font-size="11">CLEAR</text>
+
+  <!-- Output ACC -->
+  <line x1="540" y1="110" x2="630" y2="110" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="630,110 620,105 620,115" fill="var(--lv-text-2)"/>
+  <text x="640" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14">acc[19:0]</text>
+
+  <!-- Bottom Clock and Reset -->
+  <line x1="440" y1="340" x2="440" y2="308" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="440" y="355" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="430,308 440,298 450,308" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <line x1="520" y1="340" x2="520" y2="308" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="520,308 516,316 524,316" fill="var(--lv-text-2)"/>
+  <text x="520" y="355" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="520" y="300" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST</text>
+</svg>

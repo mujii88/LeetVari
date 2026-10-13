@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 0 780 320" width="780" height="320">
+  <text x="360" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">3-Stage Pipelined Multiplier (16-bit x 16-bit)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="470" height="230" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Vertical Pipeline Stage Dividers -->
+  <line x1="260" y1="38" x2="260" y2="268" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <line x1="440" y1="38" x2="440" y2="268" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="6 3"/>
+
+  <!-- Stage Labels -->
+  <text x="190" y="56" fill="var(--lv-text-2)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">STAGE 1</text>
+  <text x="190" y="70" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Input Latch</text>
+
+  <text x="350" y="56" fill="var(--lv-text-2)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">STAGE 2</text>
+  <text x="350" y="70" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Multiply &amp; Pipe</text>
+
+  <text x="515" y="56" fill="var(--lv-text-2)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">STAGE 3</text>
+  <text x="515" y="70" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Output Latch</text>
+
+  <!-- STAGE 1: Input Registers -->
+  <rect x="140" y="85" width="100" height="40" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="190" y="110" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">a_reg [15:0]</text>
+
+  <rect x="140" y="155" width="100" height="40" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="190" y="180" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">b_reg [15:0]</text>
+
+  <!-- Connections from Stage 1 to Multiplier -->
+  <line x1="240" y1="105" x2="280" y2="105" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="280" y1="105" x2="280" y2="125" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="280,125 276,117 284,117" fill="var(--lv-text-2)"/>
+
+  <line x1="240" y1="175" x2="280" y2="175" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="280" y1="175" x2="280" y2="155" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="280,155 276,163 284,163" fill="var(--lv-text-2)"/>
+
+  <!-- STAGE 2: Multiplier & Product Register -->
+  <polygon points="290,120 330,120 340,140 330,160 290,160 300,140" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="315" y="145" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">x</text>
+
+  <line x1="340" y1="140" x2="355" y2="140" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="355,140 347,136 347,144" fill="var(--lv-text-2)"/>
+
+  <rect x="355" y="120" width="70" height="40" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="390" y="138" fill="var(--lv-text)" font-family="monospace" font-size="9" text-anchor="middle">prod_reg</text>
+  <text x="390" y="151" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">[31:0]</text>
+
+  <!-- Connections from Stage 2 to Stage 3 -->
+  <line x1="425" y1="140" x2="465" y2="140" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="465,140 457,136 457,144" fill="var(--lv-text-2)"/>
+
+  <!-- STAGE 3: Final Output Register -->
+  <rect x="465" y="120" width="95" height="40" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="512" y="138" fill="var(--lv-text)" font-family="monospace" font-size="10" text-anchor="middle">p_reg [31:0]</text>
+  <text x="512" y="151" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Cycle 3 Output</text>
+
+  <!-- Left Inputs: a and b -->
+  <line x1="30" y1="105" x2="140" y2="105" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="140,105 130,100 130,110" fill="var(--lv-text-2)"/>
+  <text x="20" y="110" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">a[15:0]</text>
+
+  <line x1="30" y1="175" x2="140" y2="175" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="140,175 130,170 130,180" fill="var(--lv-text-2)"/>
+  <text x="20" y="180" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">b[15:0]</text>
+
+  <!-- Right Output: p -->
+  <line x1="560" y1="140" x2="650" y2="140" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="650,140 640,135 640,145" fill="var(--lv-text-2)"/>
+  <text x="660" y="145" fill="var(--lv-text)" font-family="monospace" font-size="14">p[31:0]</text>
+
+  <!-- CLK Input (Bottom) distribution -->
+  <line x1="360" y1="305" x2="360" y2="268" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="360" y="320" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="350,268 360,258 370,268" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="360" y="250" fill="var(--lv-text-2)" font-family="monospace" font-size="10" text-anchor="middle">Synchronous Clock (All Stages)</text>
+</svg>

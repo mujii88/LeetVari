@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 0 700 320" width="700" height="320">
+  <text x="350" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">LFSR Data Scrambler (4-bit Fibonacci/Galois)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="460" height="230" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- LFSR 4-bit Register Cells -->
+  <rect x="170" y="115" width="45" height="50" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="192" y="145" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">q[3]</text>
+
+  <rect x="250" y="115" width="45" height="50" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="272" y="145" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">q[2]</text>
+
+  <rect x="330" y="115" width="45" height="50" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="352" y="145" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">q[1]</text>
+
+  <rect x="410" y="115" width="45" height="50" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="432" y="145" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">q[0]</text>
+
+  <!-- Shift connections between registers (Left shift: q0 -> q1 -> q2 -> q3) -->
+  <line x1="410" y1="140" x2="375" y2="140" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <polygon points="375,140 382,136 382,144" fill="var(--lv-text-2)"/>
+
+  <line x1="330" y1="140" x2="295" y2="140" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <polygon points="295,140 302,136 302,144" fill="var(--lv-text-2)"/>
+
+  <line x1="250" y1="140" x2="215" y2="140" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <polygon points="215,140 222,136 222,144" fill="var(--lv-text-2)"/>
+
+  <!-- Feedback XOR Gate: q[3] ^ q[2] -->
+  <circle cx="230" cy="205" r="14" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="230" y="210" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">^</text>
+
+  <!-- Taps to feedback XOR -->
+  <line x1="192" y1="165" x2="192" y2="205" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <line x1="192" y1="205" x2="216" y2="205" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <line x1="272" y1="165" x2="272" y2="205" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <line x1="272" y1="205" x2="244" y2="205" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+
+  <!-- Feedback path from XOR into q[0] -->
+  <line x1="230" y1="219" x2="230" y2="235" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <line x1="230" y1="235" x2="480" y2="235" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <line x1="480" y1="235" x2="480" y2="140" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <line x1="480" y1="140" x2="455" y2="140" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <polygon points="455,140 462,136 462,144" fill="var(--lv-text-2)"/>
+
+  <!-- Scrambler XOR Gate: din ^ q[3] -> dout -->
+  <circle cx="500" cy="75" r="14" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="500" y="80" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">^</text>
+
+  <!-- q[3] tap to Scrambler XOR -->
+  <line x1="192" y1="115" x2="192" y2="75" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <line x1="192" y1="75" x2="486" y2="75" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+
+  <!-- Input DIN into Scrambler XOR -->
+  <line x1="30" y1="65" x2="120" y2="65" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="120" y1="65" x2="500" y2="65" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <line x1="500" y1="65" x2="500" y2="61" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="20" y="70" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">din</text>
+  <text x="130" y="62" fill="var(--lv-text)" font-family="monospace" font-size="11">DIN</text>
+
+  <!-- Output DOUT from Scrambler XOR -->
+  <line x1="514" y1="75" x2="600" y2="75" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="600,75 592,71 592,79" fill="var(--lv-text-2)"/>
+  <text x="610" y="80" fill="var(--lv-text)" font-family="monospace" font-size="14">dout</text>
+
+  <!-- Input ENABLE -->
+  <line x1="30" y1="140" x2="120" y2="140" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="120,140 112,136 112,144" fill="var(--lv-text-2)"/>
+  <text x="20" y="145" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">enable</text>
+  <text x="130" y="145" fill="var(--lv-text)" font-family="monospace" font-size="11">EN</text>
+
+  <!-- Clock & Reset at bottom -->
+  <line x1="280" y1="295" x2="280" y2="268" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="280" y="310" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="270,268 280,258 290,268" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <line x1="380" y1="295" x2="380" y2="268" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="380,268 376,276 384,276" fill="var(--lv-text-2)"/>
+  <text x="380" y="310" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="380" y="260" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST (4'hF)</text>
+</svg>
