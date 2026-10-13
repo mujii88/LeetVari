@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 0 720 370" width="720" height="370">
+  <text x="325" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Main Control Unit (Instruction Decoder)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="410" height="300" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Inside Decode Truth Table / Microcode Matrix -->
+  <rect x="175" y="60" width="220" height="150" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="285" y="78" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">OPCODE TRUTH TABLE</text>
+  <text x="185" y="98" fill="var(--lv-text-2)" font-family="monospace" font-size="9">R-Type (0110011):</text>
+  <text x="195" y="112" fill="var(--lv-text-2)" font-family="monospace" font-size="8">regwrite=1</text>
+  <text x="185" y="128" fill="var(--lv-text-2)" font-family="monospace" font-size="9">Load   (0000011):</text>
+  <text x="195" y="142" fill="var(--lv-text-2)" font-family="monospace" font-size="8">alusrc, memtoreg, wr, rd</text>
+  <text x="185" y="158" fill="var(--lv-text-2)" font-family="monospace" font-size="9">Store  (0100011): alusrc, wr</text>
+  <text x="185" y="174" fill="var(--lv-text-2)" font-family="monospace" font-size="9">Branch (1100011): branch=1</text>
+  <text x="285" y="196" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Hardwired Combinational ROM</text>
+
+  <!-- Left Input: opcode[6:0] -->
+  <line x1="30" y1="180" x2="120" y2="180" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="120,180 110,175 110,185" fill="var(--lv-text-2)"/>
+  <text x="20" y="185" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">opcode[6:0]</text>
+  <text x="130" y="185" fill="var(--lv-text)" font-family="monospace" font-size="11">OPCODE</text>
+
+  <!-- Right Outputs: 6 Control Lines -->
+  <!-- regwrite -->
+  <line x1="530" y1="65" x2="600" y2="65" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="600,65 592,61 592,69" fill="var(--lv-text-2)"/>
+  <text x="610" y="70" fill="var(--lv-text)" font-family="monospace" font-size="14">regwrite</text>
+  <text x="520" y="70" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">REG_WR</text>
+
+  <!-- alusrc -->
+  <line x1="530" y1="110" x2="600" y2="110" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="600,110 592,106 592,114" fill="var(--lv-text-2)"/>
+  <text x="610" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14">alusrc</text>
+  <text x="520" y="115" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">ALU_SRC</text>
+
+  <!-- memread -->
+  <line x1="530" y1="155" x2="600" y2="155" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="600,155 592,151 592,159" fill="var(--lv-text-2)"/>
+  <text x="610" y="160" fill="var(--lv-text)" font-family="monospace" font-size="14">memread</text>
+  <text x="520" y="160" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">MEM_RD</text>
+
+  <!-- memwrite -->
+  <line x1="530" y1="200" x2="600" y2="200" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="600,200 592,196 592,204" fill="var(--lv-text-2)"/>
+  <text x="610" y="205" fill="var(--lv-text)" font-family="monospace" font-size="14">memwrite</text>
+  <text x="520" y="205" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">MEM_WR</text>
+
+  <!-- memtoreg -->
+  <line x1="530" y1="245" x2="600" y2="245" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="600,245 592,241 592,249" fill="var(--lv-text-2)"/>
+  <text x="610" y="250" fill="var(--lv-text)" font-family="monospace" font-size="14">memtoreg</text>
+  <text x="520" y="250" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">MEM2REG</text>
+
+  <!-- branch -->
+  <line x1="530" y1="290" x2="600" y2="290" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="600,290 592,286 592,294" fill="var(--lv-text-2)"/>
+  <text x="610" y="295" fill="var(--lv-text)" font-family="monospace" font-size="14">branch</text>
+  <text x="520" y="295" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">BRANCH</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 0 660 280" width="660" height="280">
+  <text x="270" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">32-bit RISC-V ALU</text>
+
+  <!-- Iconic V-Shaped ALU Polygon -->
+  <polygon points="150,45 290,85 290,195 150,235 150,160 185,140 150,120" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Inside Labels -->
+  <text x="240" y="135" fill="var(--lv-text)" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle">ALU</text>
+  <text x="240" y="153" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">RV32I Core</text>
+
+  <!-- Input A (Upper lobe) -->
+  <line x1="30" y1="80" x2="150" y2="80" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="150,80 140,75 140,85" fill="var(--lv-text-2)"/>
+  <text x="20" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">a[31:0]</text>
+  <text x="160" y="85" fill="var(--lv-text)" font-family="monospace" font-size="11">A</text>
+
+  <!-- Input B (Lower lobe) -->
+  <line x1="30" y1="200" x2="150" y2="200" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="150,200 140,195 140,205" fill="var(--lv-text-2)"/>
+  <text x="20" y="205" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">b[31:0]</text>
+  <text x="160" y="205" fill="var(--lv-text)" font-family="monospace" font-size="11">B</text>
+
+  <!-- Control Input: alu_ctrl[3:0] (Top slant) -->
+  <line x1="220" y1="35" x2="220" y2="65" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="220,65 216,57 224,57" fill="var(--lv-text-2)"/>
+  <text x="220" y="28" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="middle">alu_ctrl[3:0]</text>
+
+  <!-- Output: result[31:0] -->
+  <line x1="290" y1="125" x2="410" y2="125" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="410,125 400,120 400,130" fill="var(--lv-text-2)"/>
+  <text x="420" y="130" fill="var(--lv-text)" font-family="monospace" font-size="14">result[31:0]</text>
+  <text x="280" y="130" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">RES</text>
+
+  <!-- Output: zero (1-bit flag) -->
+  <line x1="290" y1="165" x2="410" y2="165" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="410,165 402,161 402,169" fill="var(--lv-text-2)"/>
+  <text x="420" y="170" fill="var(--lv-text)" font-family="monospace" font-size="14">zero</text>
+  <text x="280" y="170" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">ZERO</text>
+
+  <!-- Supported ALU operations list badge -->
+  <rect x="440" y="55" width="160" height="110" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="520" y="73" fill="var(--lv-text-2)" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">OPERATIONS</text>
+  <text x="450" y="90" fill="var(--lv-text-2)" font-family="monospace" font-size="8">0000: AND</text>
+  <text x="450" y="104" fill="var(--lv-text-2)" font-family="monospace" font-size="8">0001: OR</text>
+  <text x="450" y="118" fill="var(--lv-text-2)" font-family="monospace" font-size="8">0010: ADD</text>
+  <text x="450" y="132" fill="var(--lv-text-2)" font-family="monospace" font-size="8">0110: SUB</text>
+  <text x="450" y="146" fill="var(--lv-text-2)" font-family="monospace" font-size="8">0111: SLT (Signed)</text>
+  <text x="450" y="160" fill="var(--lv-text-2)" font-family="monospace" font-size="8">1100: NOR</text>
+</svg>

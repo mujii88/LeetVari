@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 0 760 340" width="760" height="340">
+  <text x="365" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Instruction Fetch Unit (Program Counter)</text>
+
+  <!-- Main IP Block -->
+  <rect x="110" y="38" width="510" height="260" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- 2:1 Next-PC Multiplexer -->
+  <polygon points="170,85 215,95 215,165 170,175" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="180" y="112" fill="var(--lv-text)" font-family="monospace" font-size="10">0</text>
+  <text x="180" y="152" fill="var(--lv-text)" font-family="monospace" font-size="10">1</text>
+  <text x="195" y="134" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">MUX</text>
+
+  <!-- Control: pc_src into MUX top -->
+  <line x1="192" y1="50" x2="192" y2="89" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="192,89 188,81 196,81" fill="var(--lv-text-2)"/>
+  <text x="192" y="44" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="middle">pc_src</text>
+
+  <!-- MUX Out to PC Register -->
+  <line x1="215" y1="130" x2="265" y2="130" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="265,130 255,125 255,135" fill="var(--lv-text-2)"/>
+  <text x="240" y="122" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">next_pc</text>
+
+  <!-- PC Register -->
+  <rect x="265" y="105" width="115" height="50" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="322" y="127" fill="var(--lv-text)" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">PC Reg [31:0]</text>
+  <text x="322" y="143" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Reset: 32'h0</text>
+
+  <!-- PC Register Out splits into: Output PC and Adder (+4) -->
+  <line x1="380" y1="130" x2="430" y2="130" stroke="var(--lv-text-2)" stroke-width="4"/>
+
+  <!-- Main Output Wire: pc[31:0] -->
+  <line x1="430" y1="130" x2="650" y2="130" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="650,130 640,125 640,135" fill="var(--lv-text-2)"/>
+  <text x="660" y="135" fill="var(--lv-text)" font-family="monospace" font-size="14">pc[31:0]</text>
+
+  <!-- Branch down into +4 Adder -->
+  <line x1="430" y1="130" x2="430" y2="195" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="430,195 425,187 435,187" fill="var(--lv-text-2)"/>
+
+  <!-- PC Adder (+ 4) -->
+  <rect x="390" y="195" width="80" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="430" y="215" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Adder (+4)</text>
+  <text x="430" y="228" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Next Word</text>
+
+  <!-- Feedback Loop: pc + 4 back to MUX input 0 -->
+  <line x1="390" y1="216" x2="140" y2="216" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="140" y1="216" x2="140" y2="108" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="140" y1="108" x2="170" y2="108" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="170,108 162,104 162,112" fill="var(--lv-text-2)"/>
+  <text x="250" y="210" fill="var(--lv-text-2)" font-family="monospace" font-size="10">pc + 4 Loopback</text>
+
+  <!-- Input: branch_target[31:0] into MUX input 1 -->
+  <line x1="30" y1="152" x2="170" y2="152" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="170,152 160,147 160,157" fill="var(--lv-text-2)"/>
+  <text x="20" y="157" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">branch_target[31:0]</text>
+
+  <!-- Clock and Reset at Bottom -->
+  <line x1="300" y1="330" x2="300" y2="298" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="300" y="345" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="290,298 300,288 310,298" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <line x1="360" y1="330" x2="360" y2="298" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="360,298 356,306 364,306" fill="var(--lv-text-2)"/>
+  <text x="360" y="345" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="360" y="290" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST</text>
+</svg>
