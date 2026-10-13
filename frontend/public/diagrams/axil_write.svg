@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 0 880 430" width="880" height="430">
+  <text x="350" y="24" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">AXI4-Lite Write Interface (Slave)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="40" width="460" height="340" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Channel Dividers Inside -->
+  <line x1="120" y1="155" x2="360" y2="155" stroke="var(--lv-text-2)" stroke-width="1" stroke-dasharray="4 2"/>
+  <line x1="120" y1="265" x2="360" y2="265" stroke="var(--lv-text-2)" stroke-width="1" stroke-dasharray="4 2"/>
+
+  <!-- Channel Section Labels inside IP -->
+  <text x="130" y="58" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold">WRITE ADDR (AW)</text>
+  <text x="130" y="172" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold">WRITE DATA (W)</text>
+  <text x="130" y="282" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold">WRITE RESP (B)</text>
+
+  <!-- Internal 4-Register Memory Map -->
+  <rect x="380" y="65" width="180" height="32" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="470" y="86" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">0x0 : reg0 [31:0]</text>
+
+  <rect x="380" y="108" width="180" height="32" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="470" y="129" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">0x4 : reg1 [31:0]</text>
+
+  <rect x="380" y="151" width="180" height="32" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="470" y="172" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">0x8 : reg2 [31:0]</text>
+
+  <rect x="380" y="194" width="180" height="32" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="470" y="215" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">0xC : reg3 [31:0]</text>
+
+  <!-- Address Decoder block inside -->
+  <rect x="250" y="90" width="105" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="302" y="108" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">Addr Decode</text>
+  <text x="302" y="123" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">awaddr[3:2]</text>
+
+  <!-- Response Logic Block inside -->
+  <rect x="250" y="290" width="165" height="45" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="332" y="310" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">Response FSM</text>
+  <text x="332" y="325" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">bvalid / bready sync</text>
+
+  <!-- ================= CHANNEL 1: AW ================= -->
+  <!-- AWADDR -->
+  <line x1="30" y1="75" x2="120" y2="75" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="120,75 110,70 110,80" fill="var(--lv-text-2)"/>
+  <text x="20" y="80" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">awaddr[31:0]</text>
+  <text x="130" y="80" fill="var(--lv-text)" font-family="monospace" font-size="11">AWADDR</text>
+
+  <!-- AWVALID -->
+  <line x1="30" y1="105" x2="120" y2="105" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="120,105 112,101 112,109" fill="var(--lv-text-2)"/>
+  <text x="20" y="110" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">awvalid</text>
+  <text x="130" y="110" fill="var(--lv-text)" font-family="monospace" font-size="11">AWVALID</text>
+
+  <!-- AWREADY (Output) -->
+  <line x1="30" y1="135" x2="120" y2="135" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="30,135 38,131 38,139" fill="var(--lv-text-2)"/>
+  <text x="20" y="140" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">awready</text>
+  <text x="130" y="140" fill="var(--lv-text)" font-family="monospace" font-size="11">AWREADY</text>
+
+  <!-- ================= CHANNEL 2: W ================= -->
+  <!-- WDATA -->
+  <line x1="30" y1="185" x2="120" y2="185" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="120,185 110,180 110,190" fill="var(--lv-text-2)"/>
+  <text x="20" y="190" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">wdata[31:0]</text>
+  <text x="130" y="190" fill="var(--lv-text)" font-family="monospace" font-size="11">WDATA</text>
+
+  <!-- WVALID -->
+  <line x1="30" y1="215" x2="120" y2="215" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="120,215 112,211 112,219" fill="var(--lv-text-2)"/>
+  <text x="20" y="220" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">wvalid</text>
+  <text x="130" y="220" fill="var(--lv-text)" font-family="monospace" font-size="11">WVALID</text>
+
+  <!-- WREADY (Output) -->
+  <line x1="30" y1="245" x2="120" y2="245" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="30,245 38,241 38,249" fill="var(--lv-text-2)"/>
+  <text x="20" y="250" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">wready</text>
+  <text x="130" y="250" fill="var(--lv-text)" font-family="monospace" font-size="11">WREADY</text>
+
+  <!-- ================= CHANNEL 3: B ================= -->
+  <!-- BVALID (Output) -->
+  <line x1="30" y1="295" x2="120" y2="295" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="30,295 38,291 38,299" fill="var(--lv-text-2)"/>
+  <text x="20" y="300" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">bvalid</text>
+  <text x="130" y="300" fill="var(--lv-text)" font-family="monospace" font-size="11">BVALID</text>
+
+  <!-- BREADY -->
+  <line x1="30" y1="330" x2="120" y2="330" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="120,330 112,326 112,334" fill="var(--lv-text-2)"/>
+  <text x="20" y="335" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">bready</text>
+  <text x="130" y="335" fill="var(--lv-text)" font-family="monospace" font-size="11">BREADY</text>
+
+  <!-- CLK Input (Bottom) -->
+  <line x1="250" y1="410" x2="250" y2="380" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="250" y="425" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="240,380 250,370 260,380" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- RST Input (Bottom) -->
+  <line x1="370" y1="410" x2="370" y2="380" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="370,380 366,388 374,388" fill="var(--lv-text-2)"/>
+  <text x="370" y="425" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="370" y="372" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST</text>
+</svg>

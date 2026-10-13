@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 0 580 250" width="580" height="250">
+  <rect x="110" y="35" width="170" height="185" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="195" y="20" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">I2C Transmitter</text>
+
+  <!-- Input TX_DATA -->
+  <line x1="30" y1="65" x2="110" y2="65" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="110,65 100,60 100,70" fill="var(--lv-text-2)"/>
+  <text x="20" y="70" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">tx_data[7:0]</text>
+  <text x="120" y="70" fill="var(--lv-text)" font-family="monospace" font-size="12">DATA</text>
+
+  <!-- Input START -->
+  <line x1="30" y1="105" x2="110" y2="105" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="110,105 102,101 102,109" fill="var(--lv-text-2)"/>
+  <text x="20" y="110" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">start</text>
+  <text x="120" y="110" fill="var(--lv-text)" font-family="monospace" font-size="12">START</text>
+
+  <!-- Input CLK -->
+  <line x1="30" y1="145" x2="110" y2="145" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="20" y="150" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">clk</text>
+  <polyline points="110,135 120,145 110,155" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="125" y="150" fill="var(--lv-text)" font-family="monospace" font-size="12">CLK</text>
+
+  <!-- Input RST -->
+  <line x1="30" y1="185" x2="110" y2="185" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="110,185 102,181 102,189" fill="var(--lv-text-2)"/>
+  <text x="20" y="190" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">rst</text>
+  <text x="120" y="190" fill="var(--lv-text)" font-family="monospace" font-size="12">RST</text>
+
+  <!-- Output SCL -->
+  <line x1="280" y1="75" x2="350" y2="75" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="350,75 342,71 342,79" fill="var(--lv-text-2)"/>
+  <text x="360" y="80" fill="var(--lv-text)" font-family="monospace" font-size="14">scl</text>
+  <text x="270" y="80" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">SCL</text>
+
+  <!-- Output SDA -->
+  <line x1="280" y1="125" x2="350" y2="125" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="350,125 342,121 342,129" fill="var(--lv-text-2)"/>
+  <text x="360" y="130" fill="var(--lv-text)" font-family="monospace" font-size="14">sda</text>
+  <text x="270" y="130" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">SDA</text>
+
+  <!-- Output BUSY -->
+  <line x1="280" y1="175" x2="350" y2="175" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="350,175 342,171 342,179" fill="var(--lv-text-2)"/>
+  <text x="360" y="180" fill="var(--lv-text)" font-family="monospace" font-size="14">busy</text>
+  <text x="270" y="180" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">BUSY</text>
+</svg>

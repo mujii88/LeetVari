@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 0 580 240" width="580" height="240">
+  <rect x="110" y="35" width="170" height="175" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="195" y="20" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">SPI Slave (Mode 0)</text>
+
+  <!-- Input CS_N (Active-Low) -->
+  <line x1="30" y1="70" x2="102" y2="70" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <circle cx="106" cy="70" r="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="20" y="75" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">cs_n</text>
+  <text x="120" y="75" fill="var(--lv-text)" font-family="monospace" font-size="12">CS_N</text>
+
+  <!-- Input SCLK -->
+  <line x1="30" y1="120" x2="110" y2="120" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="20" y="125" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">sclk</text>
+  <polyline points="110,110 120,120 110,130" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="125" y="125" fill="var(--lv-text)" font-family="monospace" font-size="12">SCLK</text>
+
+  <!-- Input MOSI -->
+  <line x1="30" y1="170" x2="110" y2="170" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="110,170 102,166 102,174" fill="var(--lv-text-2)"/>
+  <text x="20" y="175" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">mosi</text>
+  <text x="120" y="175" fill="var(--lv-text)" font-family="monospace" font-size="12">MOSI</text>
+
+  <!-- Output MISO -->
+  <line x1="280" y1="70" x2="350" y2="70" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="350,70 342,66 342,74" fill="var(--lv-text-2)"/>
+  <text x="360" y="75" fill="var(--lv-text)" font-family="monospace" font-size="14">miso</text>
+  <text x="270" y="75" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">MISO</text>
+
+  <!-- Output RX_DATA -->
+  <line x1="280" y1="120" x2="350" y2="120" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="350,120 340,115 340,125" fill="var(--lv-text-2)"/>
+  <text x="360" y="125" fill="var(--lv-text)" font-family="monospace" font-size="14">rx_data[7:0]</text>
+  <text x="270" y="125" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">RX_DATA</text>
+
+  <!-- Output RX_DONE -->
+  <line x1="280" y1="170" x2="350" y2="170" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="350,170 342,166 342,174" fill="var(--lv-text-2)"/>
+  <text x="360" y="175" fill="var(--lv-text)" font-family="monospace" font-size="14">rx_done</text>
+  <text x="270" y="175" fill="var(--lv-text)" font-family="monospace" font-size="12" text-anchor="end">RX_DONE</text>
+</svg>

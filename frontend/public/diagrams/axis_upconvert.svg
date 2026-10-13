@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 0 760 330" width="760" height="330">
+  <text x="290" y="24" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">AXI4-Stream Up-Converter (8 to 16-bit)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="40" width="340" height="220" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Internal Packing Stage Architecture -->
+  <rect x="155" y="95" width="115" height="52" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="212" y="117" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Holding Reg</text>
+  <text x="212" y="133" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Byte 1 [7:0]</text>
+
+  <line x1="270" y1="121" x2="295" y2="121" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <polygon points="295,121 287,117 287,125" fill="var(--lv-text-2)"/>
+
+  <rect x="295" y="95" width="135" height="52" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="362" y="117" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Packer {B2, B1}</text>
+  <text x="362" y="133" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Concat 16-bit Word</text>
+
+  <!-- Left: Slave Input (8-bit) -->
+  <!-- S_TVALID -->
+  <line x1="40" y1="75" x2="120" y2="75" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="120,75 112,71 112,79" fill="var(--lv-text-2)"/>
+  <text x="30" y="80" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s_tvalid</text>
+  <text x="130" y="80" fill="var(--lv-text)" font-family="monospace" font-size="11">S_TVALID</text>
+
+  <!-- S_TDATA (8-bit bus) -->
+  <line x1="40" y1="124" x2="120" y2="124" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="120,124 110,119 110,129" fill="var(--lv-text-2)"/>
+  <text x="30" y="129" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s_tdata[7:0]</text>
+  <text x="130" y="129" fill="var(--lv-text)" font-family="monospace" font-size="11">S_TDATA</text>
+
+  <!-- S_TREADY -->
+  <line x1="40" y1="175" x2="120" y2="175" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="40,175 48,171 48,179" fill="var(--lv-text-2)"/>
+  <text x="30" y="180" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s_tready</text>
+  <text x="130" y="180" fill="var(--lv-text)" font-family="monospace" font-size="11">S_TREADY</text>
+
+  <!-- Right: Master Output (16-bit) -->
+  <!-- M_TVALID -->
+  <line x1="460" y1="75" x2="540" y2="75" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="540,75 532,71 532,79" fill="var(--lv-text-2)"/>
+  <text x="550" y="80" fill="var(--lv-text)" font-family="monospace" font-size="14">m_tvalid</text>
+  <text x="450" y="80" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M_TVALID</text>
+
+  <!-- M_TDATA (16-bit bus) -->
+  <line x1="460" y1="124" x2="540" y2="124" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="540,124 530,119 530,129" fill="var(--lv-text-2)"/>
+  <text x="550" y="129" fill="var(--lv-text)" font-family="monospace" font-size="14">m_tdata[15:0]</text>
+  <text x="450" y="129" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M_TDATA</text>
+
+  <!-- M_TREADY -->
+  <line x1="460" y1="175" x2="540" y2="175" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="460,175 468,171 468,179" fill="var(--lv-text-2)"/>
+  <text x="550" y="180" fill="var(--lv-text)" font-family="monospace" font-size="14">m_tready</text>
+  <text x="450" y="180" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M_TREADY</text>
+
+  <!-- CLK Input (Bottom) -->
+  <line x1="230" y1="300" x2="230" y2="260" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="230" y="315" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="220,260 230,250 240,260" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- RST Input (Bottom) -->
+  <line x1="350" y1="300" x2="350" y2="260" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="350,260 346,268 354,268" fill="var(--lv-text-2)"/>
+  <text x="350" y="315" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="350" y="252" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST</text>
+</svg>

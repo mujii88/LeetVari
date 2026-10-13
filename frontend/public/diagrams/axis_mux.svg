@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 0 820 380" width="820" height="380">
+  <text x="290" y="24" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">AXI4-Stream MUX (Strict Priority)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="40" width="340" height="280" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Left Section Tags -->
+  <text x="130" y="58" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold">SLAVE 0 (HIGH PRIO)</text>
+  <line x1="120" y1="165" x2="260" y2="165" stroke="var(--lv-text-2)" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="130" y="188" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold">SLAVE 1 (LOW PRIO)</text>
+
+  <!-- Internal Priority Arbiter / Mux Box -->
+  <rect x="270" y="125" width="105" height="55" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="322" y="145" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">Priority MUX</text>
+  <text x="322" y="160" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">S0 &gt; S1</text>
+  <text x="322" y="172" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Strict Routing</text>
+
+  <!-- Slave 0 Interface (Upper Left) -->
+  <!-- S0_TVALID -->
+  <line x1="40" y1="75" x2="120" y2="75" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="120,75 112,71 112,79" fill="var(--lv-text-2)"/>
+  <text x="30" y="80" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s0_tvalid</text>
+  <text x="130" y="80" fill="var(--lv-text)" font-family="monospace" font-size="11">S0_TVAL</text>
+
+  <!-- S0_TDATA (8-bit bus) -->
+  <line x1="40" y1="110" x2="120" y2="110" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="120,110 110,105 110,115" fill="var(--lv-text-2)"/>
+  <text x="30" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s0_tdata[7:0]</text>
+  <text x="130" y="115" fill="var(--lv-text)" font-family="monospace" font-size="11">S0_TDATA</text>
+
+  <!-- S0_TREADY -->
+  <line x1="40" y1="145" x2="120" y2="145" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="40,145 48,141 48,149" fill="var(--lv-text-2)"/>
+  <text x="30" y="150" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s0_tready</text>
+  <text x="130" y="150" fill="var(--lv-text)" font-family="monospace" font-size="11">S0_TRDY</text>
+
+  <!-- Slave 1 Interface (Lower Left) -->
+  <!-- S1_TVALID -->
+  <line x1="40" y1="205" x2="120" y2="205" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="120,205 112,201 112,209" fill="var(--lv-text-2)"/>
+  <text x="30" y="210" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s1_tvalid</text>
+  <text x="130" y="210" fill="var(--lv-text)" font-family="monospace" font-size="11">S1_TVAL</text>
+
+  <!-- S1_TDATA (8-bit bus) -->
+  <line x1="40" y1="240" x2="120" y2="240" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="120,240 110,235 110,245" fill="var(--lv-text-2)"/>
+  <text x="30" y="245" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s1_tdata[7:0]</text>
+  <text x="130" y="245" fill="var(--lv-text)" font-family="monospace" font-size="11">S1_TDATA</text>
+
+  <!-- S1_TREADY -->
+  <line x1="40" y1="275" x2="120" y2="275" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="40,275 48,271 48,279" fill="var(--lv-text-2)"/>
+  <text x="30" y="280" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s1_tready</text>
+  <text x="130" y="280" fill="var(--lv-text)" font-family="monospace" font-size="11">S1_TRDY</text>
+
+  <!-- Master Output Interface (Right) -->
+  <!-- M_TVALID -->
+  <line x1="460" y1="105" x2="540" y2="105" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="540,105 532,101 532,109" fill="var(--lv-text-2)"/>
+  <text x="550" y="110" fill="var(--lv-text)" font-family="monospace" font-size="14">m_tvalid</text>
+  <text x="450" y="110" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M_TVALID</text>
+
+  <!-- M_TDATA (8-bit bus) -->
+  <line x1="460" y1="150" x2="540" y2="150" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="540,150 530,145 530,155" fill="var(--lv-text-2)"/>
+  <text x="550" y="155" fill="var(--lv-text)" font-family="monospace" font-size="14">m_tdata[7:0]</text>
+  <text x="450" y="155" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M_TDATA</text>
+
+  <!-- M_TREADY -->
+  <line x1="460" y1="195" x2="540" y2="195" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="460,195 468,191 468,199" fill="var(--lv-text-2)"/>
+  <text x="550" y="200" fill="var(--lv-text)" font-family="monospace" font-size="14">m_tready</text>
+  <text x="450" y="200" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M_TREADY</text>
+
+  <!-- CLK Input (Bottom) -->
+  <line x1="220" y1="355" x2="220" y2="320" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="220" y="370" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="210,320 220,310 230,320" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- RST Input (Bottom) -->
+  <line x1="340" y1="355" x2="340" y2="320" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="340,320 336,328 344,328" fill="var(--lv-text-2)"/>
+  <text x="340" y="370" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="340" y="312" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST</text>
+</svg>

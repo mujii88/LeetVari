@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 0 820 380" width="820" height="380">
+  <text x="290" y="24" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">AXI4-Stream Broadcaster (1-to-2)</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="40" width="340" height="280" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Section Annotations inside IP -->
+  <text x="430" y="58" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="end">MASTER 1</text>
+  <line x1="320" y1="165" x2="460" y2="165" stroke="var(--lv-text-2)" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="430" y="188" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="end">MASTER 2</text>
+
+  <!-- Fork & Sync Logic hint -->
+  <rect x="195" y="140" width="105" height="40" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="247" y="157" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">Fork &amp; Sync</text>
+  <text x="247" y="171" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">m1_rdy &amp; m2_rdy</text>
+
+  <!-- Left: Slave Input Interface -->
+  <!-- S_TVALID -->
+  <line x1="40" y1="80" x2="120" y2="80" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="120,80 112,76 112,84" fill="var(--lv-text-2)"/>
+  <text x="30" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s_tvalid</text>
+  <text x="130" y="85" fill="var(--lv-text)" font-family="monospace" font-size="11">S_TVALID</text>
+
+  <!-- S_TDATA (8-bit bus) -->
+  <line x1="40" y1="125" x2="120" y2="125" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="120,125 110,120 110,130" fill="var(--lv-text-2)"/>
+  <text x="30" y="130" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s_tdata[7:0]</text>
+  <text x="130" y="130" fill="var(--lv-text)" font-family="monospace" font-size="11">S_TDATA</text>
+
+  <!-- S_TREADY (Output) -->
+  <line x1="40" y1="170" x2="120" y2="170" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="40,170 48,166 48,174" fill="var(--lv-text-2)"/>
+  <text x="30" y="175" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">s_tready</text>
+  <text x="130" y="175" fill="var(--lv-text)" font-family="monospace" font-size="11">S_TREADY</text>
+
+  <!-- Right Upper: Master 1 Interface -->
+  <!-- M1_TVALID -->
+  <line x1="460" y1="75" x2="540" y2="75" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="540,75 532,71 532,79" fill="var(--lv-text-2)"/>
+  <text x="550" y="80" fill="var(--lv-text)" font-family="monospace" font-size="14">m1_tvalid</text>
+  <text x="450" y="80" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M1_TVAL</text>
+
+  <!-- M1_TDATA -->
+  <line x1="460" y1="110" x2="540" y2="110" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="540,110 530,105 530,115" fill="var(--lv-text-2)"/>
+  <text x="550" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14">m1_tdata[7:0]</text>
+  <text x="450" y="115" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M1_TDATA</text>
+
+  <!-- M1_TREADY -->
+  <line x1="460" y1="145" x2="540" y2="145" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="460,145 468,141 468,149" fill="var(--lv-text-2)"/>
+  <text x="550" y="150" fill="var(--lv-text)" font-family="monospace" font-size="14">m1_tready</text>
+  <text x="450" y="150" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M1_TRDY</text>
+
+  <!-- Right Lower: Master 2 Interface -->
+  <!-- M2_TVALID -->
+  <line x1="460" y1="205" x2="540" y2="205" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="540,205 532,201 532,209" fill="var(--lv-text-2)"/>
+  <text x="550" y="210" fill="var(--lv-text)" font-family="monospace" font-size="14">m2_tvalid</text>
+  <text x="450" y="210" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M2_TVAL</text>
+
+  <!-- M2_TDATA -->
+  <line x1="460" y1="240" x2="540" y2="240" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="540,240 530,235 530,245" fill="var(--lv-text-2)"/>
+  <text x="550" y="245" fill="var(--lv-text)" font-family="monospace" font-size="14">m2_tdata[7:0]</text>
+  <text x="450" y="245" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M2_TDATA</text>
+
+  <!-- M2_TREADY -->
+  <line x1="460" y1="275" x2="540" y2="275" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="460,275 468,271 468,279" fill="var(--lv-text-2)"/>
+  <text x="550" y="280" fill="var(--lv-text)" font-family="monospace" font-size="14">m2_tready</text>
+  <text x="450" y="280" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="end">M2_TRDY</text>
+
+  <!-- CLK Input (Bottom) -->
+  <line x1="220" y1="355" x2="220" y2="320" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="220" y="370" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="210,320 220,310 230,320" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- RST Input (Bottom) -->
+  <line x1="340" y1="355" x2="340" y2="320" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="340,320 336,328 344,328" fill="var(--lv-text-2)"/>
+  <text x="340" y="370" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="340" y="312" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST</text>
+</svg>
