@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 760 360" width="760" height="360">
+  <text x="360" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Translation Lookaside Buffer (TLB) Entry</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="480" height="275" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- 20-bit Virtual Page Number Comparator -->
+  <rect x="230" y="65" width="105" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="282" y="84" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">== (VPN CMP)</text>
+  <text x="282" y="98" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">20-bit Match</text>
+
+  <!-- 2-Input AND Gate for HIT -->
+  <path d="M 390,75 L 410,75 A 20,20 0 0,1 410,115 L 390,115 Z" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="402" y="99" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">&amp;</text>
+
+  <!-- Comparator to AND gate line -->
+  <line x1="335" y1="85" x2="390" y2="85" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="390,85 382,81 382,89" fill="var(--lv-text-2)"/>
+
+  <!-- TLB Storage Registers (Valid, VPN, PPN) -->
+  <rect x="180" y="130" width="230" height="130" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="295" y="148" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">TLB ENTRY REGISTERS</text>
+
+  <rect x="195" y="158" width="200" height="24" rx="2" fill="none" stroke="var(--lv-text-2)" stroke-width="1"/>
+  <text x="295" y="174" fill="var(--lv-text)" font-family="monospace" font-size="9" text-anchor="middle">Valid Bit [1-bit]</text>
+
+  <rect x="195" y="190" width="200" height="26" rx="2" fill="none" stroke="var(--lv-text-2)" stroke-width="1"/>
+  <text x="295" y="207" fill="var(--lv-text)" font-family="monospace" font-size="9" text-anchor="middle">stored_vpn [19:0]</text>
+
+  <rect x="195" y="224" width="200" height="26" rx="2" fill="none" stroke="var(--lv-text-2)" stroke-width="1"/>
+  <text x="295" y="241" fill="var(--lv-text)" font-family="monospace" font-size="9" text-anchor="middle">stored_ppn [19:0]</text>
+
+  <!-- Route Valid bit up to AND gate -->
+  <line x1="395" y1="170" x2="420" y2="170" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="420" y1="170" x2="420" y2="135" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="420" y1="135" x2="380" y2="135" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="380" y1="135" x2="380" y2="105" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="380" y1="105" x2="390" y2="105" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="390,105 382,101 382,109" fill="var(--lv-text-2)"/>
+
+  <!-- Left Input: req_vpn[19:0] -->
+  <line x1="30" y1="80" x2="230" y2="80" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="230,80 220,75 220,85" fill="var(--lv-text-2)"/>
+  <text x="20" y="85" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">req_vpn[19:0]</text>
+  <text x="130" y="70" fill="var(--lv-text)" font-family="monospace" font-size="11">VIRT_PAGE</text>
+
+  <!-- Left Input: we -->
+  <line x1="30" y1="150" x2="180" y2="150" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="180,150 172,146 172,154" fill="var(--lv-text-2)"/>
+  <text x="20" y="155" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">we</text>
+  <text x="130" y="145" fill="var(--lv-text)" font-family="monospace" font-size="11">WE</text>
+
+  <!-- Left Input: new_vpn[19:0] -->
+  <line x1="30" y1="198" x2="195" y2="198" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="195,198 185,193 185,203" fill="var(--lv-text-2)"/>
+  <text x="20" y="203" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">new_vpn[19:0]</text>
+
+  <!-- Left Input: new_ppn[19:0] -->
+  <line x1="30" y1="237" x2="195" y2="237" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="195,237 185,232 185,242" fill="var(--lv-text-2)"/>
+  <text x="20" y="242" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">new_ppn[19:0]</text>
+
+  <!-- Right Output: hit -->
+  <line x1="430" y1="95" x2="630" y2="95" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="630,95 622,91 622,99" fill="var(--lv-text-2)"/>
+  <text x="640" y="100" fill="var(--lv-text)" font-family="monospace" font-size="14">hit</text>
+
+  <!-- Right Output: ppn_out[19:0] -->
+  <line x1="395" y1="237" x2="630" y2="237" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="630,237 620,232 620,242" fill="var(--lv-text-2)"/>
+  <text x="640" y="242" fill="var(--lv-text)" font-family="monospace" font-size="14">ppn_out[19:0]</text>
+
+  <!-- Bottom Clock and Reset -->
+  <line x1="300" y1="340" x2="300" y2="313" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="300" y="354" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">clk</text>
+  <polyline points="290,313 300,303 310,313" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <line x1="380" y1="340" x2="380" y2="313" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="380,313 376,321 384,321" fill="var(--lv-text-2)"/>
+  <text x="380" y="354" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="middle">rst</text>
+  <text x="380" y="305" fill="var(--lv-text)" font-family="monospace" font-size="11" text-anchor="middle">RST</text>
+</svg>

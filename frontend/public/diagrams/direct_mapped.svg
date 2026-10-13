@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 0 760 360" width="760" height="360">
+  <text x="370" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Direct-Mapped Cache Address Breakdown &amp; Lookup</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="500" height="295" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Top: 8-bit Address Bitfield Segmentation -->
+  <!-- Tag Field [7:4] -->
+  <rect x="160" y="60" width="130" height="34" rx="2" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="225" y="78" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Tag [7:4]</text>
+  <text x="225" y="90" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">4-bit Comparator Tag</text>
+
+  <!-- Index Field [3:2] -->
+  <rect x="295" y="60" width="140" height="34" rx="2" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="365" y="78" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Index [3:2]</text>
+  <text x="365" y="90" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">2-bit Line Selector</text>
+
+  <!-- Offset Field [1:0] -->
+  <rect x="440" y="60" width="130" height="34" rx="2" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="505" y="78" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Offset [1:0]</text>
+  <text x="505" y="90" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Byte in Line (4B)</text>
+
+  <!-- Cache Directory Table (4 Lines: 0..3) -->
+  <rect x="180" y="125" width="230" height="135" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <text x="295" y="142" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">4-LINE CACHE DIRECTORY</text>
+
+  <!-- Line 0 -->
+  <text x="195" y="162" fill="var(--lv-text-2)" font-family="monospace" font-size="9">Line 0 (2'b00): [ v_0 | tag_0 ]</text>
+  <!-- Line 1 -->
+  <text x="195" y="182" fill="var(--lv-text-2)" font-family="monospace" font-size="9">Line 1 (2'b01): [ v_1 | tag_1 ]</text>
+  <!-- Line 2 -->
+  <text x="195" y="202" fill="var(--lv-text-2)" font-family="monospace" font-size="9">Line 2 (2'b10): [ v_2 | tag_2 ]</text>
+  <!-- Line 3 -->
+  <text x="195" y="222" fill="var(--lv-text-2)" font-family="monospace" font-size="9">Line 3 (2'b11): [ v_3 | tag_3 ]</text>
+
+  <text x="295" y="246" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">Indexed by req_addr[3:2]</text>
+
+  <!-- Tag Comparator & Hit Logic Box -->
+  <rect x="440" y="130" width="130" height="65" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="505" y="152" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Tag CMP &amp; &amp;</text>
+  <text x="505" y="168" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">tag_sel == Tag[7:4]</text>
+  <text x="505" y="182" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">&amp; v_sel</text>
+
+  <!-- Index Wire from Field down to Output & Directory -->
+  <line x1="365" y1="94" x2="365" y2="125" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="365,125 361,117 369,117" fill="var(--lv-text-2)"/>
+
+  <!-- Index Line to line_idx output -->
+  <line x1="365" y1="108" x2="620" y2="108" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="620" y1="108" x2="620" y2="245" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="620" y1="245" x2="650" y2="245" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="650,245 642,241 642,249" fill="var(--lv-text-2)"/>
+  <text x="660" y="250" fill="var(--lv-text)" font-family="monospace" font-size="14">line_idx[1:0]</text>
+
+  <!-- Input Wire: req_addr[7:0] -->
+  <line x1="30" y1="77" x2="160" y2="77" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="160,77 150,72 150,82" fill="var(--lv-text-2)"/>
+  <text x="20" y="82" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">req_addr[7:0]</text>
+  <text x="130" y="68" fill="var(--lv-text)" font-family="monospace" font-size="11">ADDR</text>
+
+  <!-- Tag Field to Comparator Wire -->
+  <line x1="225" y1="94" x2="225" y2="114" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="225" y1="114" x2="480" y2="114" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="480" y1="114" x2="480" y2="130" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="480,130 476,122 484,122" fill="var(--lv-text-2)"/>
+
+  <!-- Output Wire: hit -->
+  <line x1="570" y1="162" x2="650" y2="162" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="650,162 642,158 642,166" fill="var(--lv-text-2)"/>
+  <text x="660" y="167" fill="var(--lv-text)" font-family="monospace" font-size="14">hit</text>
+
+  <!-- Bottom Summary Note -->
+  <text x="370" y="300" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Direct Mapping: 1 Memory Address -> Exactly 1 Cache Line</text>
+</svg>

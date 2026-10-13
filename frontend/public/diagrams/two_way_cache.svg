@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 0 760 360" width="760" height="360">
+  <text x="360" y="22" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">2-Way Set-Associative Cache Hit Logic</text>
+
+  <!-- Main IP Block -->
+  <rect x="120" y="38" width="480" height="295" rx="4" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+
+  <!-- Divider between Way 0 and Way 1 paths -->
+  <line x1="120" y1="175" x2="380" y2="175" stroke="var(--lv-text-2)" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="130" y="55" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold">WAY 0 PATH</text>
+  <text x="130" y="190" fill="var(--lv-text-2)" font-family="monospace" font-size="10" font-weight="bold">WAY 1 PATH</text>
+
+  <!-- ================= WAY 0 LOGIC ================= -->
+  <!-- Comparator 0 -->
+  <rect x="220" y="70" width="85" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="262" y="88" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">== (CMP0)</text>
+  <text x="262" y="102" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">req == tag0</text>
+
+  <!-- AND Gate 0 (Match & valid_way0) -->
+  <path d="M 340,90 L 360,90 A 20,20 0 0,1 360,130 L 340,130 Z" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="352" y="114" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">&amp;</text>
+
+  <line x1="305" y1="91" x2="340" y2="91" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="340,91 332,87 332,95" fill="var(--lv-text-2)"/>
+
+  <!-- ================= WAY 1 LOGIC ================= -->
+  <!-- Comparator 1 -->
+  <rect x="220" y="200" width="85" height="42" rx="3" fill="none" stroke="var(--lv-text-2)" stroke-width="1.5"/>
+  <text x="262" y="218" fill="var(--lv-text)" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">== (CMP1)</text>
+  <text x="262" y="232" fill="var(--lv-text-2)" font-family="monospace" font-size="8" text-anchor="middle">req == tag1</text>
+
+  <!-- AND Gate 1 (Match & valid_way1) -->
+  <path d="M 340,210 L 360,210 A 20,20 0 0,1 360,250 L 340,250 Z" fill="none" stroke="var(--lv-text-2)" stroke-width="1.8"/>
+  <text x="352" y="234" fill="var(--lv-text)" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">&amp;</text>
+
+  <line x1="305" y1="221" x2="340" y2="221" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="340,221 332,217 332,225" fill="var(--lv-text-2)"/>
+
+  <!-- ================= OVERALL HIT LOGIC (OR GATE) ================= -->
+  <circle cx="460" cy="170" r="18" fill="none" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <text x="460" y="175" fill="var(--lv-text)" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">OR</text>
+
+  <!-- Route AND 0 Out to OR Gate and hit_way0 -->
+  <line x1="380" y1="110" x2="430" y2="110" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="430" y1="110" x2="445" y2="158" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="445,158 438,152 446,149" fill="var(--lv-text-2)"/>
+
+  <line x1="430" y1="110" x2="630" y2="110" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="630,110 622,106 622,114" fill="var(--lv-text-2)"/>
+  <text x="640" y="115" fill="var(--lv-text)" font-family="monospace" font-size="14">hit_way0</text>
+
+  <!-- Route AND 1 Out to OR Gate and hit_way1 -->
+  <line x1="380" y1="230" x2="430" y2="230" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="430" y1="230" x2="445" y2="182" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="445,182 446,191 438,188" fill="var(--lv-text-2)"/>
+
+  <line x1="430" y1="230" x2="630" y2="230" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="630,230 622,226 622,234" fill="var(--lv-text-2)"/>
+  <text x="640" y="235" fill="var(--lv-text)" font-family="monospace" font-size="14">hit_way1</text>
+
+  <!-- Output Wire: hit -->
+  <line x1="478" y1="170" x2="630" y2="170" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="630,170 622,166 622,174" fill="var(--lv-text-2)"/>
+  <text x="640" y="175" fill="var(--lv-text)" font-family="monospace" font-size="14">hit</text>
+
+  <!-- Left Input: req_tag[7:0] fanning out -->
+  <line x1="30" y1="65" x2="160" y2="65" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <text x="20" y="70" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">req_tag[7:0]</text>
+  <line x1="160" y1="65" x2="160" y2="210" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <line x1="160" y1="78" x2="220" y2="78" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="220,78 212,74 212,82" fill="var(--lv-text-2)"/>
+  <line x1="160" y1="210" x2="220" y2="210" stroke="var(--lv-text-2)" stroke-width="3"/>
+  <polygon points="220,210 212,206 212,214" fill="var(--lv-text-2)"/>
+
+  <!-- Left Input: tag_way0[7:0] -->
+  <line x1="30" y1="102" x2="220" y2="102" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="220,102 212,97 212,107" fill="var(--lv-text-2)"/>
+  <text x="20" y="107" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">tag_way0[7:0]</text>
+
+  <!-- Left Input: valid_way0 -->
+  <line x1="30" y1="120" x2="340" y2="120" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="340,120 332,116 332,124" fill="var(--lv-text-2)"/>
+  <text x="20" y="125" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">valid_way0</text>
+
+  <!-- Left Input: tag_way1[7:0] -->
+  <line x1="30" y1="232" x2="220" y2="232" stroke="var(--lv-text-2)" stroke-width="4"/>
+  <polygon points="220,232 212,227 212,237" fill="var(--lv-text-2)"/>
+  <text x="20" y="237" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">tag_way1[7:0]</text>
+
+  <!-- Left Input: valid_way1 -->
+  <line x1="30" y1="260" x2="340" y2="260" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <line x1="340" y1="260" x2="340" y2="240" stroke="var(--lv-text-2)" stroke-width="2"/>
+  <polygon points="340,240 336,248 344,248" fill="var(--lv-text-2)"/>
+  <text x="20" y="265" fill="var(--lv-text)" font-family="monospace" font-size="14" text-anchor="end">valid_way1</text>
+
+  <!-- Summary Note -->
+  <text x="360" y="315" fill="var(--lv-text-2)" font-family="monospace" font-size="9" text-anchor="middle">Simultaneous Dual-Way Lookup: hit = hit_way0 | hit_way1</text>
+</svg>
