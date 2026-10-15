@@ -15,10 +15,10 @@
   </p>
 
   <p>
-    <a href="https://github.com/mujii88/LeetVari/stargazers"><img src="https://img.shields.io/github/stars/mujii88/LeetVari?style=for-the-badge&logo=github&color=f89f1b&labelColor=0d1117" alt="GitHub Stars"/></a>
-    <a href="https://github.com/mujii88/LeetVari/network/members"><img src="https://img.shields.io/github/forks/mujii88/LeetVari?style=for-the-badge&logo=git&color=61afef&labelColor=0d1117" alt="Forks"/></a>
+    <a href="https://github.com/mujii88/LeetVari/stargazers"><img src="https://img.shields.io/badge/Stars-⭐_Give_a_Star-f89f1b?style=for-the-badge&logo=github&labelColor=0d1117" alt="Star LeetVari"/></a>
+    <a href="https://github.com/mujii88/LeetVari"><img src="https://img.shields.io/badge/Release-v1.0.0-61afef?style=for-the-badge&logo=git&labelColor=0d1117" alt="Release v1.0.0"/></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2cbb5d?style=for-the-badge&labelColor=0d1117" alt="MIT License"/></a>
-    <a href="https://github.com/mujii88/LeetVari/issues"><img src="https://img.shields.io/github/issues/mujii88/LeetVari?style=for-the-badge&color=e06c75&labelColor=0d1117" alt="Issues"/></a>
+    <a href="https://github.com/mujii88/LeetVari/pulls"><img src="https://img.shields.io/badge/PRs-Welcome-e06c75?style=for-the-badge&logo=github&labelColor=0d1117" alt="PRs Welcome"/></a>
   </p>
 
   <p>
@@ -261,7 +261,7 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
   <p>Every star helps more hardware engineers discover the platform and motivates new problem additions.</p>
 
   <a href="https://github.com/mujii88/LeetVari/stargazers">
-    <img src="https://img.shields.io/github/stars/mujii88/LeetVari?style=for-the-badge&logo=github&color=f89f1b&labelColor=0d1117" alt="Star LeetVari"/>
+    <img src="https://img.shields.io/badge/⭐_Star_LeetVari-on_GitHub-f89f1b?style=for-the-badge&logo=github&labelColor=0d1117" alt="Star LeetVari"/>
   </a>
 
   <br/><br/>
