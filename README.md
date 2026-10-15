@@ -1,12 +1,12 @@
 <div align="center">
   <a href="https://github.com/mujii88/LeetVari">
-    <img src="assets/banner.svg" alt="LeetVari — The Competitive Hardware Programming Platform" width="100%"/>
+    <img src="assets/banner.svg" alt="LeetVari — The Open Source RTL Verification Platform" width="100%"/>
   </a>
 
   <br/><br/>
 
   <a href="https://github.com/mujii88/LeetVari">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=F89F1B&center=true&vCenter=true&width=700&lines=%E2%9A%A1+LeetCode+for+Hardware+Engineers;%F0%9F%9A%80+Write+Verilog+in+Browser+%C2%B7+Instant+EDA+Verdicts;%F0%9F%9B%A0%EF%B8%8F+Zero+Vivado.+Zero+Quartus.+Docker+Sandboxed;%F0%9F%94%A5+v1.0+with+100%2B+Problems+%C2%B7+Add+Yours+via+PR!" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3000&pause=1000&color=F59E0B&center=true&vCenter=true&width=720&lines=The+Open-Source+Verification+Judge+for+Hardware+Engineers;Write+Verilog+in+Browser+%C2%B7+Real+Gate+Synthesis+in+20ms;Zero+Vivado.+Zero+Quartus.+100%25+Docker+Sandboxed;v1.0+Ships+with+100%2B+Problems+%C2%B7+Community+Driven" alt="Typing SVG" />
   </a>
 
   <p>
@@ -15,26 +15,21 @@
   </p>
 
   <p>
-    <a href="https://github.com/mujii88/LeetVari/stargazers"><img src="https://img.shields.io/badge/Stars-⭐_Give_a_Star-f89f1b?style=for-the-badge&logo=github&labelColor=0d1117" alt="Star LeetVari"/></a>
-    <a href="https://github.com/mujii88/LeetVari"><img src="https://img.shields.io/badge/Release-v1.0.0-61afef?style=for-the-badge&logo=git&labelColor=0d1117" alt="Release v1.0.0"/></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2cbb5d?style=for-the-badge&labelColor=0d1117" alt="MIT License"/></a>
-    <a href="https://github.com/mujii88/LeetVari/pulls"><img src="https://img.shields.io/badge/PRs-Welcome-e06c75?style=for-the-badge&logo=github&labelColor=0d1117" alt="PRs Welcome"/></a>
+    <a href="https://github.com/mujii88/LeetVari/stargazers"><img src="https://img.shields.io/badge/GitHub-Star-18181b?style=flat-square&logo=github&logoColor=white" alt="GitHub Star"/></a>
+    <a href="https://github.com/mujii88/LeetVari"><img src="https://img.shields.io/badge/Release-v1.0.0-18181b?style=flat-square&logo=git&logoColor=f59e0b" alt="Release v1.0.0"/></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18181b?style=flat-square&logo=open-source-initiative&logoColor=22c55e" alt="MIT License"/></a>
+    <a href="https://github.com/mujii88/LeetVari/pulls"><img src="https://img.shields.io/badge/PRs-Welcome-18181b?style=flat-square&logo=github&logoColor=60a5fa" alt="PRs Welcome"/></a>
+    <img src="https://img.shields.io/badge/Verilog-IEEE_1364--2005-18181b?style=flat-square&logo=microchip&logoColor=f59e0b" alt="Verilog 2005"/>
+    <img src="https://img.shields.io/badge/Go-1.22+-18181b?style=flat-square&logo=go&logoColor=38bdf8" alt="Go 1.22"/>
+    <img src="https://img.shields.io/badge/Next.js-15-18181b?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 15"/>
+    <img src="https://img.shields.io/badge/Docker-RAM_Sandbox-18181b?style=flat-square&logo=docker&logoColor=38bdf8" alt="Docker RAM Sandbox"/>
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Verilog-2005-4c1?style=flat-square&logo=microchip&logoColor=white&color=f89f1b" alt="Verilog 2005"/>
-    <img src="https://img.shields.io/badge/Go-1.22+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.22"/>
-    <img src="https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 15"/>
-    <img src="https://img.shields.io/badge/Docker-Sandboxed-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-    <img src="https://img.shields.io/badge/Yosys-Synthesis-98c379?style=flat-square" alt="Yosys"/>
-    <img src="https://img.shields.io/badge/Icarus_Verilog-Sim-61afef?style=flat-square" alt="Icarus Verilog"/>
-  </p>
-
-  <p>
-    <a href="#-the-problem-vs-the-leetvari-way"><b>Why LeetVari</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="#-how-it-works--architecture"><b>Architecture</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="#-the-paradigm-shift-traditional-eda-vs-leetvari"><b>Why LeetVari</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="#-execution-architecture"><b>Architecture</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="#-100-problems--10-hardware-tracks"><b>100+ Problems</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="#-get-started-in-3-minutes"><b>Quick Start</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="#-quick-start"><b>Quick Start</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="#-contribute--add-your-own-problems"><b>Contribute via PR</b></a>
   </p>
 
@@ -43,53 +38,43 @@
 
 ---
 
-## ⚡ The Problem vs. The LeetVari Way
+## ⚖️ The Paradigm Shift: Traditional EDA vs. LeetVari
 
-Software developers have **LeetCode**, **Codeforces**, and **HackerRank** to practice algorithms in seconds. 
+Software developers have long enjoyed platforms like **LeetCode** and **Codeforces** to test algorithms interactively in seconds. 
 
-Hardware engineers have historically been stuck downloading **40+ GB commercial EDA packages**, fighting license daemons, and spending hours writing boilerplate testbenches just to verify an adder or FIFO.
+In contrast, digital logic designers have historically been burdened by **40+ GB commercial EDA packages**, fragile license servers, and hours of boilerplate testbench writing just to evaluate basic sequential circuits or bus converters.
 
-**LeetVari fixes this forever:**
+**LeetVari transforms digital design practice into an instant, browser-native experience:**
 
-| Feature | ❌ Traditional HDL Workflow | ⚡ The LeetVari Experience |
+| Workflow Dimension | Traditional Commercial EDA (Vivado / Quartus) | The LeetVari Environment |
 |:---|:---|:---|
-| **Environment Setup** | 2–4 hours (40 GB download, licenses, drivers) | **0 seconds** — Open your browser and code |
-| **Verification Loop** | Write 100-line testbenches by hand | **Automated** against hidden test vectors |
-| **Feedback Speed** | 5–15 minutes compilation & waveform inspection | **~20 milliseconds** instant automated verdict |
-| **Synthesis & Metrics** | Dig through 2,000-line terminal logs | **Instant cell, net, and wire count breakdown** |
-| **Accessibility** | Requires high-end workstation | **Runs on any device** (even a phone or tablet) |
+| **Environment Setup** | 40+ GB download, license daemons, OS restrictions | **Zero install** — Immediate execution in any modern browser |
+| **Verification Loop** | Write boilerplate testbenches & file I/O by hand | **Automated** against hidden test vector suites |
+| **Iteration Speed** | 5–15 minutes compilation & waveform generation | **~20 milliseconds** sub-second feedback loop |
+| **Synthesis Feedback** | Dig through thousands of lines of terminal logs | **Real-time silicon metrics**: Cell, Net & Memory counts |
+| **Hardware Footprint** | Demands a high-end multi-core workstation | **Runs anywhere**: Desktop, laptop, or mobile browser |
 
 ---
 
-## 🏗️ How It Works & Architecture
+## 🏗️ Execution Architecture
 
-Every time you hit **Submit**, your Verilog code is dispatched through a concurrent Go worker pool into an isolated, ephemeral Docker container operating entirely in RAM:
+Every submission is dispatched asynchronously via Go buffered worker channels into an ephemeral, memory-isolated Docker sandbox:
 
 <p align="center">
   <img src="assets/architecture.svg" alt="LeetVari Execution Architecture" width="100%"/>
 </p>
 
-### The 3-Engine Hardware Verification Pipeline
+### The Three-Stage Hardware Verification Pipeline
 
-```
- ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
- │   1. iverilog   │ ────▶ │     2. vvp      │ ────▶ │    3. yosys     │
- │  Elaboration    │       │   Simulation    │       │    Synthesis    │
- └─────────────────┘       └─────────────────┘       └─────────────────┘
-   • Syntax Check            • 100 Test Vectors        • Map to Tech Gates
-   • Port Mapping            • Timing Checks           • Extract Cell Counts
-   • Timeout: 3s             • Timeout: 5s             • Wires & Memory Bits
-```
-
-- **`iverilog` (AST & Elaboration)**: Performs strict Verilog-2005 syntax validation, hierarchy elaboration, and port-width checking.
-- **`vvp` (Simulation Sandbox)**: Executes the hidden problem testbench in a RAM-only `/dev/shm` sandbox with strict memory and CPU caps.
-- **`yosys` (Gate-Level Synthesis)**: Synthesizes your RTL directly into standard logic cells (`AND`, `OR`, `XOR`, `MUX`, `DFF`), reporting the exact silicon footprint of your design.
+- **`iverilog` (AST & Elaboration)**: Performs strict Verilog-2005 syntax validation, hierarchy elaboration, and port-width checking within a **3-second execution cap**.
+- **`vvp` (Simulation Sandbox)**: Executes the hidden problem testbench in a RAM-only `/dev/shm` sandbox with strict memory and CPU limits within a **5-second cap**.
+- **`yosys` (Gate-Level Synthesis)**: Synthesizes your RTL directly into standard logic cells (`AND`, `OR`, `XOR`, `MUX`, `DFF`), reporting the exact silicon footprint of your design within a **5-second cap**.
 
 ---
 
 ## 🔬 Silicon Metrics: Beyond Just "Pass / Fail"
 
-Software online judges only measure execution time and memory footprint. **LeetVari measures silicon reality:**
+Software online judges only measure execution latency and heap allocation. **LeetVari measures silicon reality:**
 
 <table>
 <tr>
@@ -97,7 +82,7 @@ Software online judges only measure execution time and memory footprint. **LeetV
 
 ### ⏱️ Timing & Verification
 - **Execution Latency**: Wall-clock time to pass all test vectors.
-- **Vector Coverage**: Exact count of passing test vectors (e.g. `100/100`).
+- **Vector Coverage**: Exact count of passing test vectors (e.g. `256/256`).
 - **Assertion Failure Tracing**: Immediate feedback if a state machine locks up or an edge is missed.
 
 </td>
@@ -171,7 +156,7 @@ Software online judges only measure execution time and memory footprint. **LeetV
 
 ---
 
-## 🚀 Get Started in 3 Minutes
+## 🚀 Quick Start
 
 ### Prerequisites
 - **Go 1.22+**
@@ -197,7 +182,7 @@ go run main.go
 cd ../frontend && npm install && npm run dev
 ```
 
-Visit [`http://localhost:3000`](http://localhost:3000) and start writing Verilog!
+Open [`http://localhost:3000`](http://localhost:3000) to begin writing and verifying RTL.
 
 <details>
 <summary><b>🔧 Configuration & Environment (.env)</b></summary>
@@ -228,12 +213,12 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
 
 ### Adding a New Problem in 3 Steps
 
-1. **Problem Description**: Describe the interface ports, behavior, clocking rules, and edge cases.
+1. **Problem Specification**: Define interface ports, behavior, clocking rules, and edge cases.
 2. **Circuit Diagram**: Add an SVG schematic to `frontend/public/diagrams/`.
 3. **Hidden Testbench**: Write a Verilog testbench that outputs `LEETVARI_PASS` upon success:
    ```verilog
    initial begin
-     // Test sequence...
+     // Test stimulus...
      if (errors == 0) begin
        $display("LEETVARI_PASS");
      end else begin
@@ -242,32 +227,32 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
      $finish;
    end
    ```
-4. **Submit a Pull Request**: Submit your problem to the `Problems` seed table and open a PR!
+4. **Submit a Pull Request**: Add your problem to the `Problems` seed table and open a PR!
 
 ---
 
-## 🗺️ Roadmap & What's Next
+## 🗺️ Roadmap
 
 - [ ] **Interactive Waveform Viewer**: In-browser VCD/GTKWave waveform viewer directly inside the submission modal.
 - [ ] **SystemVerilog Support**: Full SystemVerilog-2012 syntax checking and assertion verification.
-- [ ] **Leaderboard & Silicon Optimization Contests**: Compete for the lowest gate count and highest fMax on standard benchmark problems.
-- [ ] **FPGA Bitstream Target**: One-click NextPNR flow to generate bitstreams for open-source FPGA targets (e.g. Ice40 / ECP5).
+- [ ] **Leaderboard & Silicon Optimization Contests**: Compete for lowest gate count and highest fMax on standard benchmarks.
+- [ ] **FPGA Bitstream Target**: NextPNR flow to generate bitstreams for open-source FPGA targets (Ice40 / ECP5).
 
 ---
 
 <div align="center">
   <br/>
-  <h3>⭐ If LeetVari helps you sharpen your digital design skills, star the repository!</h3>
-  <p>Every star helps more hardware engineers discover the platform and motivates new problem additions.</p>
+  <h3>⭐ Star LeetVari on GitHub</h3>
+  <p>If LeetVari helps you sharpen your digital design skills or prepare for silicon engineering interviews,<br/>give the project a star — it helps the open-source hardware community grow.</p>
 
   <a href="https://github.com/mujii88/LeetVari/stargazers">
-    <img src="https://img.shields.io/badge/⭐_Star_LeetVari-on_GitHub-f89f1b?style=for-the-badge&logo=github&labelColor=0d1117" alt="Star LeetVari"/>
+    <img src="https://img.shields.io/badge/⭐_Star_LeetVari-on_GitHub-18181b?style=for-the-badge&logo=github&logoColor=f59e0b&labelColor=090a0f" alt="Star LeetVari on GitHub"/>
   </a>
 
   <br/><br/>
 
   <p>
     Distributed under the <strong><a href="LICENSE">MIT License</a></strong>.<br/>
-    Built with ❤️ for digital design engineers, FPGA hackers, and silicon architects worldwide by <a href="https://github.com/mujii88">@mujii88</a>.
+    Crafted with precision for hardware engineers, FPGA designers, and computer architects by <a href="https://github.com/mujii88">@mujii88</a>.
   </p>
 </div>

@@ -1,212 +1,173 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 230" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="100%" height="100%">
   <defs>
-    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a0d16"/>
-      <stop offset="50%" stop-color="#0e1322"/>
-      <stop offset="100%" stop-color="#12182c"/>
+    <!-- Dark Obsidian Canvas -->
+    <linearGradient id="archCanvas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090a0f"/>
+      <stop offset="100%" stop-color="#0e1017"/>
     </linearGradient>
 
-    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#181e2e"/>
-      <stop offset="100%" stop-color="#111624"/>
+    <!-- Surface Cards -->
+    <linearGradient id="archCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#13151d"/>
+      <stop offset="100%" stop-color="#0f1118"/>
     </linearGradient>
-
-    <linearGradient id="sandboxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1a233a"/>
-      <stop offset="100%" stop-color="#131929"/>
-    </linearGradient>
-
-    <linearGradient id="verdictGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#102b1c"/>
-      <stop offset="100%" stop-color="#0a1d13"/>
-    </linearGradient>
-
-    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <filter id="glowOrange" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
 
   <style>
-    .mono { font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; }
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
 
-    @keyframes beam1 {
-      0% { stroke-dashoffset: 40; }
+    @keyframes conduitFlow {
+      0% { stroke-dashoffset: 32; }
       100% { stroke-dashoffset: 0; }
     }
 
-    @keyframes beam2 {
-      0% { stroke-dashoffset: 40; }
-      100% { stroke-dashoffset: 0; }
-    }
-
-    @keyframes ledPulse {
-      0%, 100% { opacity: 0.5; }
+    @keyframes pulseLed {
+      0%, 100% { opacity: 0.6; }
       50% { opacity: 1; }
     }
 
-    @keyframes cardBorderPulse {
-      0%, 100% { stroke-opacity: 0.4; }
-      50% { stroke-opacity: 0.9; }
-    }
-
-    .conduit-1 {
-      stroke-dasharray: 6 10;
-      animation: beam1 1.2s linear infinite;
-    }
-
-    .conduit-2 {
-      stroke-dasharray: 6 10;
-      animation: beam2 1s linear infinite;
+    .conduit-flow {
+      stroke-dasharray: 6 8;
+      animation: conduitFlow 1.4s linear infinite;
     }
 
     .pulse-dot {
       transform-box: fill-box;
       transform-origin: center;
-      animation: ledPulse 1.8s ease-in-out infinite;
-    }
-
-    .glow-border {
-      animation: cardBorderPulse 2.5s ease-in-out infinite;
+      animation: pulseLed 2.2s ease-in-out infinite;
     }
   </style>
 
-  <!-- Background Canvas -->
-  <rect width="920" height="230" rx="12" fill="url(#archBg)" stroke="#1e2538" stroke-width="1.2"/>
+  <!-- Canvas Frame -->
+  <rect width="920" height="220" rx="10" fill="url(#archCanvas)" stroke="#1e2230" stroke-width="1"/>
 
-  <!-- Subtle grid lines -->
-  <g opacity="0.08" stroke="#61afef" stroke-width="1">
-    <line x1="0" y1="45" x2="920" y2="45" stroke-dasharray="3 6"/>
-    <line x1="0" y1="115" x2="920" y2="115" stroke-dasharray="3 6"/>
-    <line x1="0" y1="185" x2="920" y2="185" stroke-dasharray="3 6"/>
-    <line x1="225" y1="0" x2="225" y2="230" stroke-dasharray="3 6"/>
-    <line x1="460" y1="0" x2="460" y2="230" stroke-dasharray="3 6"/>
-    <line x1="695" y1="0" x2="695" y2="230" stroke-dasharray="3 6"/>
+  <!-- Precision Grid Dots -->
+  <g fill="#272e42" opacity="0.3">
+    <circle cx="60" cy="18" r="1"/><circle cx="180" cy="18" r="1"/><circle cx="300" cy="18" r="1"/>
+    <circle cx="420" cy="18" r="1"/><circle cx="540" cy="18" r="1"/><circle cx="660" cy="18" r="1"/>
+    <circle cx="780" cy="18" r="1"/><circle cx="860" cy="18" r="1"/>
   </g>
 
-  <!-- ==================== STAGE 1: BROWSER CLIENT ==================== -->
-  <g transform="translate(20, 30)">
-    <rect width="180" height="170" rx="9" fill="url(#cardGrad)" stroke="#263147" stroke-width="1.2"/>
-    <rect width="180" height="28" rx="9" fill="#141926"/>
-    <rect y="18" width="180" height="10" fill="#141926"/>
-    <circle cx="16" cy="14" r="4" fill="#ff5f56"/>
-    <circle cx="28" cy="14" r="4" fill="#ffbd2e"/>
-    <circle cx="40" cy="14" r="4" fill="#27c93f"/>
-    <text x="100" y="17" class="sans" font-size="10.5" font-weight="600" fill="#8b949e" text-anchor="middle">Browser Client</text>
+  <!-- ==================== BLOCK 1: CLIENT ==================== -->
+  <g transform="translate(20, 24)">
+    <rect width="180" height="172" rx="6" fill="url(#archCard)" stroke="#222634" stroke-width="1"/>
+    <!-- Card Header -->
+    <rect width="180" height="26" rx="6" fill="#141722"/>
+    <rect y="18" width="180" height="8" fill="#141722"/>
+    <line x1="0" y1="26" x2="180" y2="26" stroke="#1f2330" stroke-width="1"/>
+    
+    <circle cx="14" cy="13" r="3" fill="#60a5fa"/>
+    <text x="24" y="16" class="sans" font-size="10" font-weight="600" fill="#e4e4e7">Client Interface</text>
 
-    <text x="16" y="55" class="mono" font-size="11" font-weight="700" fill="#61afef">Next.js 15 UI</text>
-    <text x="16" y="74" class="mono" font-size="9.5" fill="#8b949e">• Monaco Verilog</text>
-    <text x="16" y="91" class="mono" font-size="9.5" fill="#8b949e">• Dark / Paper / Ember</text>
-    <text x="16" y="108" class="mono" font-size="9.5" fill="#8b949e">• Circuit Schematics</text>
-    <text x="16" y="125" class="mono" font-size="9.5" fill="#8b949e">• Google OAuth 2.0</text>
+    <!-- Content -->
+    <text x="14" y="48" class="mono" font-size="10.5" font-weight="600" fill="#93c5fd">Next.js 15 App</text>
+    <text x="14" y="68" class="mono" font-size="9" fill="#71717a">• Monaco Verilog-2005</text>
+    <text x="14" y="85" class="mono" font-size="9" fill="#71717a">• GTKWave Strobe</text>
+    <text x="14" y="102" class="mono" font-size="9" fill="#71717a">• 100+ Schematics</text>
+    <text x="14" y="119" class="mono" font-size="9" fill="#71717a">• Session State</text>
 
-    <rect x="16" y="138" width="148" height="20" rx="4" fill="#1b283d" stroke="#61afef" stroke-width="0.8"/>
-    <text x="90" y="152" class="mono" font-size="9" font-weight="600" fill="#61afef" text-anchor="middle">POST /api/submit ➔</text>
+    <!-- Action Tag -->
+    <rect x="14" y="136" width="152" height="22" rx="4" fill="#171b26" stroke="#2b3348" stroke-width="0.8"/>
+    <text x="90" y="151" class="mono" font-size="8.5" fill="#60a5fa" font-weight="500" text-anchor="middle">POST /api/submit ➔</text>
   </g>
 
-  <!-- Animated Connector 1: Browser -> Go Backend -->
-  <path d="M 200 115 L 235 115" stroke="#253046" stroke-width="3"/>
-  <path d="M 200 115 L 235 115" stroke="#61afef" stroke-width="2.5" class="conduit-1" filter="url(#glowCyan)"/>
+  <!-- Conduit 1: Client -> Go API -->
+  <line x1="200" y1="110" x2="238" y2="110" stroke="#222634" stroke-width="2"/>
+  <line x1="200" y1="110" x2="238" y2="110" stroke="#60a5fa" stroke-width="1.6" class="conduit-flow"/>
 
-  <!-- ==================== STAGE 2: GO API & QUEUE ==================== -->
-  <g transform="translate(235, 30)">
-    <rect width="185" height="170" rx="9" fill="url(#cardGrad)" stroke="#263147" stroke-width="1.2"/>
-    <rect width="185" height="28" rx="9" fill="#141926"/>
-    <rect y="18" width="185" height="10" fill="#141926"/>
-    <circle cx="16" cy="14" r="3.5" fill="#61afef" class="pulse-dot"/>
-    <text x="100" y="17" class="sans" font-size="10.5" font-weight="600" fill="#8b949e" text-anchor="middle">Go Backend API</text>
+  <!-- ==================== BLOCK 2: GO API GATEWAY ==================== -->
+  <g transform="translate(238, 24)">
+    <rect width="184" height="172" rx="6" fill="url(#archCard)" stroke="#222634" stroke-width="1"/>
+    <rect width="184" height="26" rx="6" fill="#141722"/>
+    <rect y="18" width="184" height="8" fill="#141722"/>
+    <line x1="0" y1="26" x2="184" y2="26" stroke="#1f2330" stroke-width="1"/>
 
-    <text x="16" y="55" class="mono" font-size="11" font-weight="700" fill="#f89f1b">Worker Pool Engine</text>
-    <text x="16" y="74" class="mono" font-size="9.5" fill="#8b949e">• Buffered Channels</text>
-    <text x="16" y="91" class="mono" font-size="9.5" fill="#8b949e">• PostgreSQL Schema</text>
-    <text x="16" y="108" class="mono" font-size="9.5" fill="#8b949e">• JWT Auth &amp; Rate Limit</text>
-    <text x="16" y="125" class="mono" font-size="9.5" fill="#8b949e">• Concurrency Safe</text>
+    <circle cx="14" cy="13" r="3" fill="#f59e0b" class="pulse-dot"/>
+    <text x="24" y="16" class="sans" font-size="10" font-weight="600" fill="#e4e4e7">Go API &amp; Queue</text>
 
-    <rect x="16" y="138" width="153" height="20" rx="4" fill="#2d2212" stroke="#f89f1b" stroke-width="0.8"/>
-    <text x="92" y="152" class="mono" font-size="9" font-weight="600" fill="#f89f1b" text-anchor="middle">Dispatch to Sandbox ➔</text>
+    <text x="14" y="48" class="mono" font-size="10.5" font-weight="600" fill="#f59e0b">Worker Pool Engine</text>
+    <text x="14" y="68" class="mono" font-size="9" fill="#71717a">• Buffered Channels</text>
+    <text x="14" y="85" class="mono" font-size="9" fill="#71717a">• PostgreSQL Relational</text>
+    <text x="14" y="102" class="mono" font-size="9" fill="#71717a">• Strict Job Timeout</text>
+    <text x="14" y="119" class="mono" font-size="9" fill="#71717a">• Rate Limit Guard</text>
+
+    <rect x="14" y="136" width="156" height="22" rx="4" fill="#1f1a14" stroke="#452f14" stroke-width="0.8"/>
+    <text x="92" y="151" class="mono" font-size="8.5" fill="#f59e0b" font-weight="500" text-anchor="middle">docker exec [pipe] ➔</text>
   </g>
 
-  <!-- Animated Connector 2: Go Backend -> Sandbox -->
-  <path d="M 420 115 L 455 115" stroke="#253046" stroke-width="3"/>
-  <path d="M 420 115 L 455 115" stroke="#f89f1b" stroke-width="2.5" class="conduit-2" filter="url(#glowOrange)"/>
+  <!-- Conduit 2: Go API -> Sandbox -->
+  <line x1="422" y1="110" x2="460" y2="110" stroke="#222634" stroke-width="2"/>
+  <line x1="422" y1="110" x2="460" y2="110" stroke="#f59e0b" stroke-width="1.6" class="conduit-flow"/>
 
-  <!-- ==================== STAGE 3: DOCKER EDA SANDBOX ==================== -->
-  <g transform="translate(455, 22)">
-    <rect width="240" height="186" rx="9" fill="url(#sandboxGrad)" stroke="#354668" stroke-width="1.4" class="glow-border"/>
-    <rect width="240" height="28" rx="9" fill="#171f33"/>
-    <rect y="18" width="240" height="10" fill="#171f33"/>
-    <circle cx="16" cy="14" r="3.5" fill="#388bfd" class="pulse-dot"/>
-    <text x="128" y="17" class="sans" font-size="10.5" font-weight="700" fill="#79c0ff" text-anchor="middle">Docker Sandbox (RAM /dev/shm)</text>
+  <!-- ==================== BLOCK 3: DOCKER EDA SANDBOX ==================== -->
+  <g transform="translate(460, 16)">
+    <rect width="254" height="188" rx="6" fill="#10121a" stroke="#2d3346" stroke-width="1"/>
+    <rect width="254" height="26" rx="6" fill="#151824"/>
+    <rect y="18" width="254" height="8" fill="#151824"/>
+    <line x1="0" y1="26" x2="254" y2="26" stroke="#222634" stroke-width="1"/>
 
-    <!-- EDA Sub-steps -->
-    <g transform="translate(12, 38)">
-      <rect width="216" height="34" rx="5" fill="#101624" stroke="#23314d" stroke-width="0.8"/>
-      <circle cx="12" cy="17" r="3" fill="#2cbb5d"/>
-      <text x="24" y="16" class="mono" font-size="10" font-weight="700" fill="#ececf1">1. iverilog</text>
-      <text x="206" y="16" class="mono" font-size="8.5" fill="#2cbb5d" text-anchor="end">3s limit</text>
-      <text x="24" y="28" class="mono" font-size="8" fill="#8b949e">AST Elaboration &amp; Syntax</text>
+    <circle cx="14" cy="13" r="3" fill="#38bdf8"/>
+    <text x="24" y="16" class="sans" font-size="10" font-weight="600" fill="#93c5fd">Docker Sandbox (RAM /dev/shm)</text>
+
+    <!-- 3 Internal Stages -->
+    <g transform="translate(10, 36)">
+      <!-- 1. iverilog -->
+      <rect width="234" height="34" rx="4" fill="#0d0e14" stroke="#1d202c" stroke-width="0.8"/>
+      <circle cx="12" cy="17" r="2.5" fill="#22c55e"/>
+      <text x="22" y="16" class="mono" font-size="9.5" font-weight="600" fill="#f4f4f5">1. iverilog</text>
+      <text x="224" y="16" class="mono" font-size="8" fill="#22c55e" text-anchor="end">3s limit</text>
+      <text x="22" y="27" class="mono" font-size="8" fill="#71717a">AST elaboration &amp; syntax audit</text>
     </g>
 
-    <g transform="translate(12, 76)">
-      <rect width="216" height="34" rx="5" fill="#101624" stroke="#23314d" stroke-width="0.8"/>
-      <circle cx="12" cy="17" r="3" fill="#61afef"/>
-      <text x="24" y="16" class="mono" font-size="10" font-weight="700" fill="#ececf1">2. vvp</text>
-      <text x="206" y="16" class="mono" font-size="8.5" fill="#61afef" text-anchor="end">5s limit</text>
-      <text x="24" y="28" class="mono" font-size="8" fill="#8b949e">Testbench &amp; Vector Execution</text>
+    <g transform="translate(10, 75)">
+      <!-- 2. vvp -->
+      <rect width="234" height="34" rx="4" fill="#0d0e14" stroke="#1d202c" stroke-width="0.8"/>
+      <circle cx="12" cy="17" r="2.5" fill="#38bdf8"/>
+      <text x="22" y="16" class="mono" font-size="9.5" font-weight="600" fill="#f4f4f5">2. vvp</text>
+      <text x="224" y="16" class="mono" font-size="8" fill="#38bdf8" text-anchor="end">5s limit</text>
+      <text x="22" y="27" class="mono" font-size="8" fill="#71717a">Hidden test vector suite execution</text>
     </g>
 
-    <g transform="translate(12, 114)">
-      <rect width="216" height="34" rx="5" fill="#101624" stroke="#23314d" stroke-width="0.8"/>
-      <circle cx="12" cy="17" r="3" fill="#f89f1b"/>
-      <text x="24" y="16" class="mono" font-size="10" font-weight="700" fill="#ececf1">3. yosys</text>
-      <text x="206" y="16" class="mono" font-size="8.5" fill="#f89f1b" text-anchor="end">5s limit</text>
-      <text x="24" y="28" class="mono" font-size="8" fill="#8b949e">Gate Synthesis &amp; Netlist Stats</text>
+    <g transform="translate(10, 114)">
+      <!-- 3. yosys -->
+      <rect width="234" height="34" rx="4" fill="#0d0e14" stroke="#1d202c" stroke-width="0.8"/>
+      <circle cx="12" cy="17" r="2.5" fill="#f59e0b"/>
+      <text x="22" y="16" class="mono" font-size="9.5" font-weight="600" fill="#f4f4f5">3. yosys</text>
+      <text x="224" y="16" class="mono" font-size="8" fill="#f59e0b" text-anchor="end">5s limit</text>
+      <text x="22" y="27" class="mono" font-size="8" fill="#71717a">RTL to gate mapping &amp; netlist stats</text>
     </g>
 
-    <text x="120" y="168" class="mono" font-size="8" fill="#58a6ff" text-anchor="middle">🛡️ Non-root · 64KB Cap · RAM Isolated</text>
+    <text x="127" y="174" class="mono" font-size="7.5" fill="#52525b" text-anchor="middle">
+      ISOLATED · NON-ROOT · 64KB STDOUT CAP
+    </text>
   </g>
 
-  <!-- Animated Connector 3: Sandbox -> Verdict -->
-  <path d="M 695 115 L 730 115" stroke="#253046" stroke-width="3"/>
-  <path d="M 695 115 L 730 115" stroke="#2cbb5d" stroke-width="2.5" class="conduit-1" filter="url(#glowGreen)"/>
+  <!-- Conduit 3: Sandbox -> Verdict -->
+  <line x1="714" y1="110" x2="752" y2="110" stroke="#222634" stroke-width="2"/>
+  <line x1="714" y1="110" x2="752" y2="110" stroke="#22c55e" stroke-width="1.6" class="conduit-flow"/>
 
-  <!-- ==================== STAGE 4: HARDWARE VERDICT ==================== -->
-  <g transform="translate(730, 30)">
-    <rect width="165" height="170" rx="9" fill="url(#verdictGrad)" stroke="#2cbb5d" stroke-width="1.2"/>
-    <rect width="165" height="28" rx="9" fill="#0d2417"/>
-    <rect y="18" width="165" height="10" fill="#0d2417"/>
-    <circle cx="16" cy="14" r="3.5" fill="#2cbb5d" class="pulse-dot"/>
-    <text x="92" y="17" class="sans" font-size="10.5" font-weight="700" fill="#2cbb5d" text-anchor="middle">Hardware Verdict</text>
+  <!-- ==================== BLOCK 4: HARDWARE VERDICT ==================== -->
+  <g transform="translate(752, 24)">
+    <rect width="148" height="172" rx="6" fill="#0c1511" stroke="#166534" stroke-width="1"/>
+    <rect width="148" height="26" rx="6" fill="#0f2119"/>
+    <rect y="18" width="148" height="8" fill="#0f2119"/>
+    <line x1="0" y1="26" x2="148" y2="26" stroke="#166534" stroke-width="1"/>
 
-    <!-- Checkmark Badge -->
-    <circle cx="82" cy="58" r="16" fill="#1b4d2e"/>
-    <path d="M 76 58 L 80 62 L 88 54" fill="none" stroke="#2cbb5d" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="14" cy="13" r="3" fill="#22c55e"/>
+    <text x="24" y="16" class="sans" font-size="10" font-weight="600" fill="#4ade80">Silicon Verdict</text>
 
-    <text x="82" y="88" class="sans" font-size="13" font-weight="800" fill="#2cbb5d" text-anchor="middle">ACCEPTED</text>
+    <!-- Checkmark Circle -->
+    <circle cx="74" cy="54" r="14" fill="#14532d" opacity="0.8"/>
+    <path d="M 68 54 L 72 58 L 79 50" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <text x="18" y="112" class="mono" font-size="9" fill="#8b949e">Latency: <tspan fill="#ececf1" font-weight="600">21 ms</tspan></text>
-    <text x="18" y="128" class="mono" font-size="9" fill="#8b949e">Gates: <tspan fill="#f89f1b" font-weight="600">1 Cell</tspan></text>
-    <text x="18" y="144" class="mono" font-size="9" fill="#8b949e">Wires: <tspan fill="#61afef" font-weight="600">4 Net</tspan></text>
-    <text x="18" y="160" class="mono" font-size="9" fill="#8b949e">Vectors: <tspan fill="#2cbb5d" font-weight="600">100/100</tspan></text>
+    <text x="74" y="82" class="sans" font-size="12" font-weight="700" fill="#4ade80" text-anchor="middle">ACCEPTED</text>
+
+    <!-- Metrics -->
+    <line x1="12" y1="94" x2="136" y2="94" stroke="#166534" stroke-width="0.8"/>
+    <text x="14" y="112" class="mono" font-size="8.5" fill="#a1a1aa">Latency: <tspan fill="#f4f4f5">18.2 ms</tspan></text>
+    <text x="14" y="128" class="mono" font-size="8.5" fill="#a1a1aa">Cells: <tspan fill="#f59e0b">12 LUT4</tspan></text>
+    <text x="14" y="144" class="mono" font-size="8.5" fill="#a1a1aa">Regs: <tspan fill="#38bdf8">0 DFF</tspan></text>
+    <text x="14" y="160" class="mono" font-size="8.5" fill="#a1a1aa">Vectors: <tspan fill="#4ade80">100%</tspan></text>
   </g>
 </svg>
