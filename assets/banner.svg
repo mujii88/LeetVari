@@ -251,9 +251,9 @@
     <text x="105" y="21" class="mono" font-size="9.5" fill="#64748b">/ OPEN RTL JUDGE</text>
 
     <!-- Version Badge -->
-    <rect x="330" y="7" width="94" height="22" rx="4" fill="#181a24" stroke="#2d3246" stroke-width="0.8"/>
-    <circle cx="340" cy="18" r="3" fill="#f59e0b" class="status-dot"/>
-    <text x="350" y="22" class="mono" font-size="9" fill="#f59e0b" font-weight="600">v1.0 · 100+ HDL</text>
+    <rect x="304" y="7" width="120" height="22" rx="4" fill="#181a24" stroke="#2d3246" stroke-width="0.8"/>
+    <circle cx="316" cy="18" r="3" fill="#f59e0b" class="status-dot"/>
+    <text x="326" y="22" class="mono" font-size="9" fill="#f59e0b" font-weight="600">v1.0 · 100+ HDL</text>
 
     <!-- Subtitle -->
     <text x="0" y="44" class="sans" font-size="12" fill="#94a3b8">
