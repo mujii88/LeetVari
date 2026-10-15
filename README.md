@@ -71,25 +71,25 @@ sequenceDiagram
     participant D as Docker Sandbox
     participant DB as PostgreSQL
 
-    User->>UI: Write Verilog & Click "Submit"
-    UI->>API: POST /submit {code, id} + JWT
+    User->>UI: Write Verilog and Click Submit
+    UI->>API: POST /submit with JWT
     API->>DB: Fetch Hidden Testbench
     API->>Q: Enqueue SubmitRequest
-    Q->>W: Assign to leetvari-worker-N
+    Q->>W: Assign to leetvari-worker
     W->>D: 1. iverilog compile (3s timeout)
     W->>D: 2. vvp simulate testbench (5s timeout)
     alt Testbench Passes (LEETVARI_PASS)
-        W->>D: 3. yosys synth -auto-top; stat -json (5s timeout)
+        W->>D: 3. yosys synthesis and stat-json (5s timeout)
         D-->>W: Extract Hardware Metrics JSON
-        W->>DB: Update user_problem_solved & total_submissions
-        W-->>API: Status: Accepted + Metrics
+        W->>DB: Update user stats
+        W-->>API: Status Accepted + Metrics
     else Logic Failed
-        W-->>API: Status: WRONG_ANSWER + Sim Output
+        W-->>API: Status WRONG_ANSWER + Sim Output
     else Syntax Error
-        W-->>API: Status: Compile Error + Compiler Logs
+        W-->>API: Status Compile Error + Compiler Logs
     end
     API-->>UI: Return JSON Verdict
-    UI-->>User: Render Status Badge & Gate Statistics
+    UI-->>User: Render Status Badge and Gate Statistics
 ```
 
 ### The 3-Stage Sandbox Execution Pipeline
