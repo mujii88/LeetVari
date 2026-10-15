@@ -72,5 +72,11 @@ frontend/
 ---
 
 ## 🔗 Root Project Documentation
-
+ 
 For full system architecture, backend Go worker pool setup, Docker sandboxing, and database setup, refer to the [Root README.md](../README.md).
+
+---
+
+## 📜 License
+
+This project is licensed under the [MIT License](../LICENSE).

@@ -13,6 +13,7 @@
     <a href="https://www.postgresql.org"><img src="https://img.shields.io/badge/PostgreSQL-15+-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/></a>
     <a href="https://yosyshq.net/yosys/"><img src="https://img.shields.io/badge/Yosys-Synthesizer-FF69B4?style=for-the-badge&logo=yosys&logoColor=white" alt="Yosys"/></a>
     <a href="http://iverilog.icarus.com/"><img src="https://img.shields.io/badge/Icarus_Verilog-Simulator-4A90E2?style=for-the-badge" alt="Icarus Verilog"/></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" alt="MIT License"/></a>
   </p>
 
   <p>
@@ -21,7 +22,8 @@
     <a href="#-problem-curriculum-100-problems">100 Problems</a> •
     <a href="#-hardware-synthesis-metrics">Synthesis Metrics</a> •
     <a href="#-api-reference">API Reference</a> •
-    <a href="#-contributing">Contributing</a>
+    <a href="#-contributing">Contributing</a> •
+    <a href="LICENSE">License</a>
   </p>
 </div>
 
@@ -449,7 +451,7 @@ We welcome contributions from the open-source hardware community! Whether you wa
 
 ## 📜 License
 
-This project is licensed under the **MIT License** — feel free to use, modify, and distribute it for personal, educational, or commercial projects.
+This project is open-source and available under the terms of the [MIT License](LICENSE) — feel free to use, modify, and distribute it for personal, educational, or commercial projects. See the [LICENSE](LICENSE) file for the full text.
 
 <div align="center">
   <br/>
