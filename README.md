@@ -1,10 +1,13 @@
 <div align="center">
-  <img src="backend/assets/banner.svg" alt="LeetVari — Write Verilog, Get Instant Verdicts" width="100%"/>
+  <img src="assets/banner.svg" alt="LeetVari — Write Verilog, Get Instant Verdicts" width="100%"/>
 
-  <br/>
+  <br/><br/>
 
-  <h3>⚡ LeetCode for Hardware Engineers ⚡</h3>
-  <p>Write Verilog in your browser. Run testbenches instantly. Get real gate counts.<br/><strong>No Vivado. No Quartus. No setup. Just code.</strong></p>
+  <a href="https://github.com/mujii88/LeetVari">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=F89F1B&center=true&vCenter=true&width=680&lines=%E2%9A%A1+LeetCode+for+Hardware+Engineers;%F0%9F%9A%80+Write+Verilog+in+Browser+%C2%B7+Instant+EDA+Verdicts;%F0%9F%9B%A0%EF%B8%8F+Zero+Vivado.+Zero+Quartus.+Docker+Sandboxed;%F0%9F%94%A5+v1.0+with+100%2B+Problems+%C2%B7+Add+Yours+via+PR!" alt="Typing SVG" />
+  </a>
+
+  <p>Run testbenches instantly. Get real gate counts.<br/><strong>No Vivado. No Quartus. No setup. Just code.</strong></p>
 
   <p>
     <a href="https://github.com/mujii88/LeetVari/stargazers"><img src="https://img.shields.io/github/stars/mujii88/LeetVari?style=for-the-badge&logo=github&color=f89f1b&labelColor=1a1a2e" alt="Stars"/></a>
