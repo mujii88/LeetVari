@@ -6,12 +6,12 @@
   <br/><br/>
 
   <a href="https://github.com/mujii88/LeetVari">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3000&pause=1000&color=F59E0B&center=true&vCenter=true&width=720&lines=The+Open-Source+Verification+Judge+for+Hardware+Engineers;Write+Verilog+in+Browser+%C2%B7+Real+Gate+Synthesis+in+20ms;Zero+Vivado.+Zero+Quartus.+100%25+Docker+Sandboxed;v1.0+Ships+with+100%2B+Problems+%C2%B7+Community+Driven" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3000&pause=1000&color=F59E0B&center=true&vCenter=true&width=740&lines=The+Open-Source+Verification+Judge+for+Hardware+Engineers;Automated+Verilog+Simulation+%26+Gate+Synthesis+in+RAM;Zero+Vivado.+Zero+Quartus.+100%25+Docker+Sandboxed;v1.0+Ships+with+100%2B+Problems+%C2%B7+Community+Driven" alt="Typing SVG" />
   </a>
 
   <p>
-    <strong>Write Verilog in your browser · Run automated testbenches · Get real silicon gate counts in milliseconds.</strong><br/>
-    <em>Zero Vivado. Zero Quartus. Zero license daemons. Pure digital design speed.</em>
+    <strong>The browser-native online judge for digital logic, FPGA engineers, and computer architects.</strong><br/>
+    <em>Zero Vivado. Zero Quartus. Zero license daemons. Real silicon gate counts in milliseconds.</em>
   </p>
 
   <p>
@@ -26,11 +26,11 @@
   </p>
 
   <p>
-    <a href="#-the-paradigm-shift-traditional-eda-vs-leetvari"><b>Why LeetVari</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="#-execution-architecture"><b>Architecture</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="#-100-problems--10-hardware-tracks"><b>100+ Problems</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="#-quick-start"><b>Quick Start</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="#-contribute--add-your-own-problems"><b>Contribute via PR</b></a>
+    <a href="#why-leetvari"><b>Why LeetVari</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="#architecture"><b>Architecture</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="#problems"><b>100+ Problems</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="#quickstart"><b>Quick Start</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="#contribute"><b>Contribute via PR</b></a>
   </p>
 
   <br/>
@@ -38,6 +38,7 @@
 
 ---
 
+<a id="why-leetvari"></a>
 ## ⚖️ The Paradigm Shift: Traditional EDA vs. LeetVari
 
 Software developers have long enjoyed platforms like **LeetCode** and **Codeforces** to test algorithms interactively in seconds. 
@@ -56,6 +57,7 @@ In contrast, digital logic designers have historically been burdened by **40+ GB
 
 ---
 
+<a id="architecture"></a>
 ## 🏗️ Execution Architecture
 
 Every submission is dispatched asynchronously via Go buffered worker channels into an ephemeral, memory-isolated Docker sandbox:
@@ -100,6 +102,7 @@ Software online judges only measure execution latency and heap allocation. **Lee
 
 ---
 
+<a id="problems"></a>
 ## 📚 100+ Problems & 10 Hardware Tracks
 
 > 🚀 **v1.0 ships with 100 curated challenges** spanning fundamental digital logic up to neural network accelerators.  
@@ -156,6 +159,7 @@ Software online judges only measure execution latency and heap allocation. **Lee
 
 ---
 
+<a id="quickstart"></a>
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -207,6 +211,7 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
 
 ---
 
+<a id="contribute"></a>
 ## 🤝 Contribute & Add Your Own Problems
 
 **LeetVari is designed to be a living, community-expanded platform.** We welcome problems across every domain — from basic logic gates to PCIe, NVMe, RISC-V extensions, and DSP cores!

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="100%" height="100%">
   <defs>
-    <!-- Background Canvas Palette -->
+    <!-- Background Gradient -->
     <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#090a0f"/>
       <stop offset="100%" stop-color="#0e1017"/>
@@ -8,23 +8,17 @@
 
     <!-- Card Backgrounds -->
     <linearGradient id="editorSurface" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#13151c"/>
-      <stop offset="100%" stop-color="#0f1117"/>
+      <stop offset="0%" stop-color="#13151d"/>
+      <stop offset="100%" stop-color="#0f1118"/>
     </linearGradient>
 
     <linearGradient id="consoleSurface" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#11131a"/>
+      <stop offset="0%" stop-color="#12141c"/>
       <stop offset="100%" stop-color="#0d0e14"/>
     </linearGradient>
 
-    <!-- Subtle Accent Gradient -->
-    <linearGradient id="amberGold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#d97706"/>
-    </linearGradient>
-
     <clipPath id="waveClip">
-      <rect x="40" y="15" width="380" height="50" rx="3"/>
+      <rect x="0" y="0" width="370" height="66"/>
     </clipPath>
   </defs>
 
@@ -41,22 +35,17 @@
 
     @keyframes waveShift {
       0% { transform: translateX(0); }
-      100% { transform: translateX(-48px); }
+      100% { transform: translateX(-56px); }
     }
 
     @keyframes statusBreathe {
-      0%, 100% { opacity: 0.75; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.08); }
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
     }
 
     @keyframes busFlow {
-      0% { stroke-dashoffset: 48; }
+      0% { stroke-dashoffset: 40; }
       100% { stroke-dashoffset: 0; }
-    }
-
-    @keyframes signalPulse {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 0.8; }
     }
 
     /* Animation Classes */
@@ -66,7 +55,7 @@
 
     .wave-anim {
       transform-box: fill-box;
-      animation: waveShift 2s linear infinite;
+      animation: waveShift 2.2s linear infinite;
     }
 
     .status-dot {
@@ -76,72 +65,64 @@
     }
 
     .bus-conduit {
-      stroke-dasharray: 6 10;
-      animation: busFlow 1.6s linear infinite;
+      stroke-dasharray: 6 8;
+      animation: busFlow 1.4s linear infinite;
     }
 
-    .hairline-pulse {
-      animation: signalPulse 3s ease-in-out infinite;
-    }
-
-    /* Restrained Syntax Highlighting (Muted Modern Charcoal/Slate) */
+    /* Syntax Highlighting */
     .syn-kwd { fill: #c084fc; font-weight: 500; }
     .syn-type { fill: #f59e0b; }
     .syn-id { fill: #93c5fd; }
-    .syn-op { fill: #38bdf8; }
-    .syn-cmnt { fill: #52525b; font-style: italic; }
-    .syn-txt { fill: #d4d4d8; }
+    .syn-op { fill: #38bdf8; font-weight: 600; }
+    .syn-cmnt { fill: #64748b; font-style: italic; }
+    .syn-txt { fill: #e2e8f0; }
     .syn-num { fill: #fb923c; }
     .syn-pass { fill: #22c55e; }
   </style>
 
   <!-- Canvas Background -->
-  <rect width="960" height="360" rx="12" fill="url(#canvasBg)" stroke="#1e2230" stroke-width="1"/>
+  <rect width="960" height="380" rx="12" fill="url(#canvasBg)" stroke="#1e2230" stroke-width="1.2"/>
 
-  <!-- Subtle Precision Engineering Grid (Dots) -->
-  <g fill="#272e42" opacity="0.35">
-    <!-- Top row dots -->
-    <circle cx="80" cy="20" r="1"/><circle cx="160" cy="20" r="1"/><circle cx="240" cy="20" r="1"/>
-    <circle cx="320" cy="20" r="1"/><circle cx="400" cy="20" r="1"/><circle cx="480" cy="20" r="1"/>
-    <circle cx="560" cy="20" r="1"/><circle cx="640" cy="20" r="1"/><circle cx="720" cy="20" r="1"/>
-    <circle cx="800" cy="20" r="1"/><circle cx="880" cy="20" r="1"/>
-    <!-- Bottom row dots -->
-    <circle cx="80" cy="340" r="1"/><circle cx="160" cy="340" r="1"/><circle cx="240" cy="340" r="1"/>
-    <circle cx="320" cy="340" r="1"/><circle cx="400" cy="340" r="1"/><circle cx="480" cy="340" r="1"/>
-    <circle cx="560" cy="340" r="1"/><circle cx="640" cy="340" r="1"/><circle cx="720" cy="340" r="1"/>
-    <circle cx="800" cy="340" r="1"/><circle cx="880" cy="340" r="1"/>
+  <!-- Precision Engineering Grid Accent -->
+  <g fill="#272e42" opacity="0.3">
+    <circle cx="80" cy="20" r="1.2"/><circle cx="200" cy="20" r="1.2"/><circle cx="320" cy="20" r="1.2"/>
+    <circle cx="440" cy="20" r="1.2"/><circle cx="560" cy="20" r="1.2"/><circle cx="680" cy="20" r="1.2"/>
+    <circle cx="800" cy="20" r="1.2"/><circle cx="880" cy="20" r="1.2"/>
+    <circle cx="80" cy="360" r="1.2"/><circle cx="200" cy="360" r="1.2"/><circle cx="320" cy="360" r="1.2"/>
+    <circle cx="440" cy="360" r="1.2"/><circle cx="560" cy="360" r="1.2"/><circle cx="680" cy="360" r="1.2"/>
+    <circle cx="800" cy="360" r="1.2"/><circle cx="880" cy="360" r="1.2"/>
   </g>
 
   <!-- ==================== LEFT: MONACO VERILOG IDE ==================== -->
   <g transform="translate(24, 20)">
     <!-- Main Frame -->
-    <rect width="450" height="320" rx="8" fill="url(#editorSurface)" stroke="#222634" stroke-width="1"/>
+    <rect width="450" height="340" rx="8" fill="url(#editorSurface)" stroke="#222634" stroke-width="1.2"/>
 
     <!-- Title Bar / Tabs -->
-    <rect width="450" height="34" rx="8" fill="#151720"/>
-    <rect y="26" width="450" height="8" fill="#151720"/>
+    <rect width="450" height="34" rx="8" fill="#151722"/>
+    <rect y="26" width="450" height="8" fill="#151722"/>
     <line x1="0" y1="34" x2="450" y2="34" stroke="#222634" stroke-width="1"/>
 
     <!-- Traffic Lights -->
-    <circle cx="20" cy="17" r="4.5" fill="#ef4444" opacity="0.8"/>
-    <circle cx="35" cy="17" r="4.5" fill="#f59e0b" opacity="0.8"/>
-    <circle cx="50" cy="17" r="4.5" fill="#10b981" opacity="0.8"/>
+    <circle cx="20" cy="17" r="4.5" fill="#ef4444" opacity="0.85"/>
+    <circle cx="35" cy="17" r="4.5" fill="#f59e0b" opacity="0.85"/>
+    <circle cx="50" cy="17" r="4.5" fill="#10b981" opacity="0.85"/>
 
     <!-- Active Tab -->
-    <rect x="75" y="6" width="120" height="28" rx="4" fill="#1b1e29" stroke="#2b3144" stroke-width="0.8"/>
-    <text x="88" y="23" class="mono" font-size="11" fill="#e4e4e7" font-weight="500">alu_core.v</text>
-    <circle cx="180" cy="20" r="2.5" fill="#22c55e"/>
+    <rect x="74" y="6" width="124" height="28" rx="4" fill="#1c1f2b" stroke="#2c3346" stroke-width="0.8"/>
+    <text x="86" y="23" class="mono" font-size="11.5" fill="#f1f5f9" font-weight="500">alu_core.v</text>
+    <circle cx="184" cy="20" r="2.5" fill="#22c55e"/>
 
     <!-- Inactive Tab -->
-    <text x="215" y="23" class="mono" font-size="11" fill="#71717a">alu_tb.v</text>
+    <text x="218" y="23" class="mono" font-size="11.5" fill="#64748b">alu_tb.v</text>
 
-    <!-- Language Badge -->
-    <text x="435" y="22" class="mono" font-size="9" fill="#52525b" text-anchor="end">IEEE 1364-2005</text>
+    <!-- Language Specification Badge -->
+    <text x="435" y="22" class="mono" font-size="9.5" fill="#64748b" text-anchor="end">IEEE 1364-2005</text>
 
     <!-- Line Numbers Gutter -->
-    <rect x="0" y="35" width="34" height="225" fill="#11131a"/>
+    <rect x="0" y="35" width="34" height="225" fill="#101219"/>
     <line x1="34" y1="35" x2="34" y2="260" stroke="#1f2330" stroke-width="1"/>
-    <text class="mono" font-size="10" fill="#3f3f46" text-anchor="end">
+    <text class="mono" font-size="10.5" fill="#475569" text-anchor="end">
       <tspan x="26" y="56">1</tspan>
       <tspan x="26" y="74">2</tspan>
       <tspan x="26" y="92">3</tspan>
@@ -152,89 +133,103 @@
       <tspan x="26" y="182">8</tspan>
       <tspan x="26" y="200">9</tspan>
       <tspan x="26" y="218">10</tspan>
+      <tspan x="26" y="236">11</tspan>
     </text>
 
     <!-- Active Line Highlight on Line 8 -->
-    <rect x="35" y="170" width="414" height="18" fill="#1c202e" opacity="0.7"/>
+    <rect x="35" y="170" width="414" height="18" fill="#1c2130" opacity="0.8"/>
 
-    <!-- Verilog RTL Code Lines -->
-    <g class="mono" font-size="11">
+    <!-- Verilog RTL Code Lines (Flawless, Syntactically Valid) -->
+    <g class="mono" font-size="11.5">
       <text x="44" y="56">
-        <tspan class="syn-kwd">module </tspan><tspan class="syn-id">alu_core </tspan><tspan class="syn-txt">#(</tspan><tspan class="syn-kwd">parameter </tspan><tspan class="syn-txt">WIDTH = </tspan><tspan class="syn-num">8</tspan><tspan class="syn-txt">) (</tspan>
+        <tspan class="syn-kwd">module </tspan><tspan class="syn-id">alu_core </tspan><tspan class="syn-txt">#(</tspan><tspan class="syn-kwd">parameter </tspan><tspan class="syn-txt">W = </tspan><tspan class="syn-num">8</tspan><tspan class="syn-txt">) (</tspan>
       </text>
       <text x="58" y="74">
-        <tspan class="syn-kwd">input  </tspan><tspan class="syn-type">wire </tspan><tspan class="syn-txt">[WIDTH-</tspan><tspan class="syn-num">1</tspan><tspan class="syn-txt">:0] </tspan><tspan class="syn-id">a</tspan><tspan class="syn-txt">, </tspan><tspan class="syn-id">b</tspan><tspan class="syn-txt">,</tspan>
+        <tspan class="syn-kwd">input  </tspan><tspan class="syn-type">wire </tspan><tspan class="syn-txt">[W-</tspan><tspan class="syn-num">1</tspan><tspan class="syn-txt">:0] </tspan><tspan class="syn-id">a</tspan><tspan class="syn-txt">, </tspan><tspan class="syn-id">b</tspan><tspan class="syn-txt">,</tspan>
       </text>
       <text x="58" y="92">
-        <tspan class="syn-kwd">input  </tspan><tspan class="syn-type">wire </tspan><tspan class="syn-txt">[1:0] </tspan><tspan class="syn-id">opcode</tspan><tspan class="syn-txt">,</tspan>
+        <tspan class="syn-kwd">input  </tspan><tspan class="syn-type">wire </tspan><tspan class="syn-txt">[1:0]   </tspan><tspan class="syn-id">op</tspan><tspan class="syn-txt">,</tspan>
       </text>
       <text x="58" y="110">
-        <tspan class="syn-kwd">output </tspan><tspan class="syn-type">reg  </tspan><tspan class="syn-txt">[WIDTH-</tspan><tspan class="syn-num">1</tspan><tspan class="syn-txt">:0] </tspan><tspan class="syn-id">out</tspan><tspan class="syn-txt">, </tspan><tspan class="syn-type">reg </tspan><tspan class="syn-id">zero</tspan>
+        <tspan class="syn-kwd">output </tspan><tspan class="syn-type">reg  </tspan><tspan class="syn-txt">[W-</tspan><tspan class="syn-num">1</tspan><tspan class="syn-txt">:0] </tspan><tspan class="syn-id">out</tspan><tspan class="syn-txt">, </tspan><tspan class="syn-type">wire </tspan><tspan class="syn-id">zero</tspan>
       </text>
       <text x="44" y="128" class="syn-txt">);</text>
 
-      <text x="58" y="146" class="syn-cmnt">// Combinational datapath evaluation</text>
-      <text x="58" y="164">
+      <text x="58" y="146">
         <tspan class="syn-kwd">always @</tspan><tspan class="syn-txt">(*) </tspan><tspan class="syn-kwd">begin</tspan>
       </text>
-      <text x="72" y="182">
-        <tspan class="syn-kwd">case </tspan><tspan class="syn-txt">(opcode) </tspan><tspan class="syn-num">2'b00</tspan><tspan class="syn-txt">: out = a </tspan><tspan class="syn-op">+</tspan><tspan class="syn-txt"> b;</tspan>
+      <text x="72" y="164">
+        <tspan class="syn-kwd">case </tspan><tspan class="syn-txt">(op)</tspan>
       </text>
-      <text x="58" y="200" class="syn-kwd">end</text>
-      <text x="44" y="218" class="syn-kwd">endmodule</text>
+      <text x="86" y="182">
+        <tspan class="syn-num">2'b00</tspan><tspan class="syn-txt">: out = a </tspan><tspan class="syn-op">+</tspan><tspan class="syn-txt"> b;</tspan>
+      </text>
+      <text x="86" y="200">
+        <tspan class="syn-num">2'b01</tspan><tspan class="syn-txt">: out = a </tspan><tspan class="syn-op">-</tspan><tspan class="syn-txt"> b;</tspan>
+      </text>
+      <text x="72" y="218" class="syn-kwd">endcase</text>
+      <text x="58" y="236" class="syn-kwd">end</text>
+      <text x="44" y="254" class="syn-kwd">endmodule</text>
 
-      <!-- Minimalist Blinking Cursor on Line 8 -->
-      <rect x="290" y="172" width="1.8" height="13" fill="#60a5fa" class="cursor"/>
+      <!-- Minimalist Blinking Cursor on Active Case -->
+      <rect x="220" y="172" width="2" height="13" fill="#60a5fa" class="cursor"/>
     </g>
 
     <!-- Sub-Pane: Hardware Timing Logic Analyzer -->
-    <g transform="translate(10, 240)">
-      <rect width="430" height="70" rx="6" fill="#0c0d12" stroke="#1d202b" stroke-width="0.8"/>
+    <g transform="translate(10, 260)">
+      <rect width="430" height="72" rx="5" fill="#0b0d13" stroke="#1d212d" stroke-width="1"/>
 
       <!-- Header -->
-      <text x="12" y="15" class="mono" font-size="8.5" fill="#71717a" letter-spacing="0.5">GTKWAVE TIMING STROBE · 100 MHz</text>
-      <circle cx="215" cy="12" r="2.5" fill="#22c55e" class="status-dot"/>
+      <text x="12" y="14" class="mono" font-size="8.5" fill="#64748b" letter-spacing="0.5">GTKWAVE TIMING STROBE · 100 MHz</text>
+      <circle cx="215" cy="11" r="2.5" fill="#22c55e" class="status-dot"/>
 
       <!-- Signal Labels -->
-      <text x="12" y="35" class="mono" font-size="9" fill="#a1a1aa">CLK</text>
-      <text x="12" y="55" class="mono" font-size="9" fill="#a1a1aa">OUT[7:0]</text>
+      <text x="12" y="32" class="mono" font-size="9" fill="#94a3b8" font-weight="500">CLK</text>
+      <text x="12" y="54" class="mono" font-size="9" fill="#94a3b8" font-weight="500">OUT[7:0]</text>
 
-      <!-- Clipping Area for Waves -->
-      <g clip-path="url(#waveClip)">
-        <!-- Digital Clock Signal -->
-        <g class="wave-anim" fill="none" stroke="#f59e0b" stroke-width="1.3">
-          <path d="
-            M 60 36 L 75 36 L 75 27 L 95 27 L 95 36 L 115 36 L 115 27 L 135 27 L 135 36
-            L 155 36 L 155 27 L 175 27 L 175 36 L 195 36 L 195 27 L 215 27 L 215 36
-            L 235 36 L 235 27 L 255 27 L 255 36 L 275 36 L 275 27 L 295 27 L 295 36
-            L 315 36 L 315 27 L 335 27 L 335 36 L 355 36 L 355 27 L 375 27 L 375 36
-            L 395 36 L 395 27 L 415 27 L 415 36 L 435 36 L 435 27 L 455 27 L 455 36
-            L 475 36 L 475 27 L 495 27 L 495 36 L 515 36 L 515 27 L 535 27 L 535 36
-          "/>
-        </g>
+      <!-- Digital Waveforms -->
+      <g transform="translate(68, 16)">
+        <g clip-path="url(#waveClip)">
+          <!-- Digital Clock Line -->
+          <g class="wave-anim" fill="none" stroke="#f59e0b" stroke-width="1.3">
+            <path d="
+              M 0 16 L 14 16 L 14 5 L 28 5 L 28 16 L 42 16 L 42 5 L 56 5 L 56 16
+              L 70 16 L 70 5 L 84 5 L 84 16 L 98 16 L 98 5 L 112 5 L 112 16
+              L 126 16 L 126 5 L 140 5 L 140 16 L 154 16 L 154 5 L 168 5 L 168 16
+              L 182 16 L 182 5 L 196 5 L 196 16 L 210 16 L 210 5 L 224 5 L 224 16
+              L 238 16 L 238 5 L 252 5 L 252 16 L 266 16 L 266 5 L 280 5 L 280 16
+              L 294 16 L 294 5 L 308 5 L 308 16 L 322 16 L 322 5 L 336 5 L 336 16
+              L 350 16 L 350 5 L 364 5 L 364 16 L 378 16 L 378 5 L 392 5 L 392 16
+              L 406 16 L 406 5 L 420 5 L 420 16 L 434 16 L 434 5 L 448 5 L 448 16
+            "/>
+          </g>
 
-        <!-- Data Bus Transition (Hex Boxes) -->
-        <g class="wave-anim" fill="none" stroke="#38bdf8" stroke-width="1.2">
-          <!-- Bus cross transitions -->
-          <path d="
-            M 60 52 L 110 52 M 60 58 L 110 58
-            M 110 52 L 115 55 L 120 52 L 180 52
-            M 110 58 L 115 55 L 120 58 L 180 58
-            M 180 52 L 185 55 L 190 52 L 260 52
-            M 180 58 L 185 55 L 190 58 L 260 58
-            M 260 52 L 265 55 L 270 52 L 340 52
-            M 260 58 L 265 55 L 270 58 L 340 58
-            M 340 52 L 345 55 L 350 52 L 420 52
-            M 340 58 L 345 55 L 350 58 L 420 58
-            M 420 52 L 425 55 L 430 52 L 500 52
-            M 420 58 L 425 55 L 430 58 L 500 58
-          "/>
-          <!-- Hex Bus Values -->
-          <text x="85" y="58" class="mono" font-size="7.5" fill="#7dd3fc" text-anchor="middle" font-weight="500">8'h00</text>
-          <text x="150" y="58" class="mono" font-size="7.5" fill="#7dd3fc" text-anchor="middle" font-weight="500">8'hA5</text>
-          <text x="225" y="58" class="mono" font-size="7.5" fill="#7dd3fc" text-anchor="middle" font-weight="500">8'hFF</text>
-          <text x="305" y="58" class="mono" font-size="7.5" fill="#7dd3fc" text-anchor="middle" font-weight="500">8'h3C</text>
-          <text x="385" y="58" class="mono" font-size="7.5" fill="#7dd3fc" text-anchor="middle" font-weight="500">8'h80</text>
+          <!-- Data Bus with Clear Spacing & Hex Values -->
+          <g class="wave-anim" fill="none" stroke="#38bdf8" stroke-width="1.2">
+            <!-- Bus Traces -->
+            <path d="
+              M 0 32 L 60 32 M 0 44 L 60 44
+              M 60 32 L 64 38 L 68 32 L 130 32
+              M 60 44 L 64 38 L 68 44 L 130 44
+              M 130 32 L 134 38 L 138 32 L 200 32
+              M 130 44 L 134 38 L 138 44 L 200 44
+              M 200 32 L 204 38 L 208 32 L 270 32
+              M 200 44 L 204 38 L 208 44 L 270 44
+              M 270 32 L 274 38 L 278 32 L 340 32
+              M 270 44 L 274 38 L 278 44 L 340 44
+              M 340 32 L 344 38 L 348 32 L 410 32
+              M 340 44 L 344 38 L 348 44 L 410 44
+              M 410 32 L 414 38 L 418 32 L 480 32
+              M 410 44 L 414 38 L 418 44 L 480 44
+            "/>
+            <!-- Hex Values Cleanly Centered in Bus -->
+            <text x="32" y="41" class="mono" font-size="8.5" fill="#e0f2fe" text-anchor="middle" font-weight="600">8'h00</text>
+            <text x="98" y="41" class="mono" font-size="8.5" fill="#e0f2fe" text-anchor="middle" font-weight="600">8'hA5</text>
+            <text x="168" y="41" class="mono" font-size="8.5" fill="#e0f2fe" text-anchor="middle" font-weight="600">8'hFF</text>
+            <text x="238" y="41" class="mono" font-size="8.5" fill="#e0f2fe" text-anchor="middle" font-weight="600">8'h3C</text>
+            <text x="308" y="41" class="mono" font-size="8.5" fill="#e0f2fe" text-anchor="middle" font-weight="600">8'h80</text>
+            <text x="378" y="41" class="mono" font-size="8.5" fill="#e0f2fe" text-anchor="middle" font-weight="600">8'h1F</text>
+          </g>
         </g>
       </g>
     </g>
@@ -242,84 +237,82 @@
 
   <!-- ==================== CENTER: BUS CONDUIT ==================== -->
   <g>
-    <!-- Physical Bus Line -->
-    <line x1="474" y1="180" x2="512" y2="180" stroke="#222634" stroke-width="2"/>
-    <line x1="474" y1="180" x2="512" y2="180" stroke="#f59e0b" stroke-width="1.8" class="bus-conduit"/>
+    <line x1="474" y1="185" x2="512" y2="185" stroke="#222634" stroke-width="2"/>
+    <line x1="474" y1="185" x2="512" y2="185" stroke="#f59e0b" stroke-width="1.6" class="bus-conduit"/>
 
-    <!-- Hardware Bus Tag -->
-    <rect x="480" y="167" width="26" height="12" rx="2" fill="#13151d" stroke="#f59e0b" stroke-width="0.8"/>
-    <text x="493" y="176" class="mono" font-size="7" fill="#f59e0b" text-anchor="middle" font-weight="600">[32]</text>
+    <rect x="479" y="172" width="28" height="14" rx="3" fill="#13151d" stroke="#f59e0b" stroke-width="0.8"/>
+    <text x="493" y="182" class="mono" font-size="7.5" fill="#f59e0b" text-anchor="middle" font-weight="700">[32]</text>
   </g>
 
   <!-- ==================== RIGHT: VERIFICATION ENGINE ==================== -->
   <g transform="translate(512, 20)">
     <!-- Header -->
-    <text x="0" y="22" class="sans" font-size="24" font-weight="700" fill="#f4f4f5" letter-spacing="-0.5">LeetVari</text>
-    <text x="105" y="21" class="mono" font-size="9" fill="#71717a">/ OPEN RTL JUDGE</text>
+    <text x="0" y="22" class="sans" font-size="24" font-weight="700" fill="#f8fafc" letter-spacing="-0.5">LeetVari</text>
+    <text x="105" y="21" class="mono" font-size="9.5" fill="#64748b">/ OPEN RTL JUDGE</text>
 
     <!-- Version Badge -->
-    <rect x="330" y="8" width="94" height="20" rx="4" fill="#181a24" stroke="#2d3246" stroke-width="0.8"/>
+    <rect x="330" y="7" width="94" height="22" rx="4" fill="#181a24" stroke="#2d3246" stroke-width="0.8"/>
     <circle cx="340" cy="18" r="3" fill="#f59e0b" class="status-dot"/>
-    <text x="350" y="21" class="mono" font-size="9" fill="#f59e0b" font-weight="600">v1.0 · 100+ HDL</text>
+    <text x="350" y="22" class="mono" font-size="9" fill="#f59e0b" font-weight="600">v1.0 · 100+ HDL</text>
 
     <!-- Subtitle -->
-    <text x="0" y="44" class="sans" font-size="12" fill="#a1a1aa">
+    <text x="0" y="44" class="sans" font-size="12" fill="#94a3b8">
       Automated synthesis, formal linting &amp; testbench runner
     </text>
 
     <!-- Synthesis & Execution Terminal Panel -->
-    <rect y="58" width="424" height="136" rx="6" fill="url(#consoleSurface)" stroke="#222634" stroke-width="1"/>
+    <rect y="58" width="424" height="148" rx="6" fill="url(#consoleSurface)" stroke="#222634" stroke-width="1"/>
     
     <!-- Terminal Header -->
-    <rect y="58" width="424" height="22" rx="6" fill="#14161f"/>
-    <rect y="74" width="424" height="6" fill="#14161f"/>
-    <line x1="0" y1="80" x2="424" y2="80" stroke="#1f2330" stroke-width="1"/>
-    <text x="12" y="72" class="mono" font-size="8.5" fill="#71717a">DOCKER SANDBOX · DEV/SHM EXECUTION LOG</text>
+    <rect y="58" width="424" height="24" rx="6" fill="#14161f"/>
+    <rect y="76" width="424" height="6" fill="#14161f"/>
+    <line x1="0" y1="82" x2="424" y2="82" stroke="#1f2330" stroke-width="1"/>
+    <text x="12" y="74" class="mono" font-size="9" fill="#64748b">DOCKER SANDBOX · DEV/SHM EXECUTION LOG</text>
 
-    <!-- Terminal Lines -->
-    <g class="mono" font-size="9.5">
+    <!-- Terminal Lines (Calibrated Font & Spacing) -->
+    <g class="mono" font-size="10.5">
       <!-- Step 1 -->
-      <text x="12" y="98" fill="#71717a">$ <tspan fill="#d4d4d8">iverilog -g2005 -o sim.out alu_core.v alu_tb.v</tspan></text>
-      <text x="12" y="114" fill="#22c55e">  ✓ Elaboration clean. 0 syntax warnings.</text>
+      <text x="12" y="102" fill="#64748b">$ <tspan fill="#e2e8f0">iverilog -g2005 -o sim.out alu_core.v alu_tb.v</tspan></text>
+      <text x="12" y="120" fill="#22c55e">  ✓ AST elaboration clean. 0 syntax warnings.</text>
 
       <!-- Step 2 -->
-      <text x="12" y="132" fill="#71717a">$ <tspan fill="#d4d4d8">vvp sim.out</tspan></text>
-      <text x="12" y="148" fill="#38bdf8">  ✓ 256/256 vectors verified in 1.4ms (LEETVARI_PASS)</text>
+      <text x="12" y="142" fill="#64748b">$ <tspan fill="#e2e8f0">vvp sim.out</tspan></text>
+      <text x="12" y="160" fill="#38bdf8">  ✓ 256/256 vectors verified in 1.4ms (LEETVARI_PASS)</text>
 
       <!-- Step 3 -->
-      <text x="12" y="166" fill="#71717a">$ <tspan fill="#d4d4d8">yosys -p "synth -top alu_core; stat"</tspan></text>
-      <text x="12" y="182" fill="#f59e0b">  ✓ Netlist mapped: 12 Cells (12 LUT4, 0 DFF, 28 Wires)</text>
+      <text x="12" y="182" fill="#64748b">$ <tspan fill="#e2e8f0">yosys -p "synth -top alu_core; stat"</tspan></text>
+      <text x="12" y="198" fill="#f59e0b">  ✓ Netlist mapped: 14 Cells (14 LUT4, 0 DFF, 32 Wires)</text>
     </g>
 
     <!-- Hardware Verdict Card -->
-    <g transform="translate(0, 206)">
-      <rect width="424" height="88" rx="8" fill="#0d1814" stroke="#166534" stroke-width="1.2"/>
+    <g transform="translate(0, 218)">
+      <rect width="424" height="90" rx="8" fill="#0d1814" stroke="#166534" stroke-width="1.2"/>
 
       <!-- Status Indicator -->
-      <g transform="translate(20, 22)">
+      <g transform="translate(18, 22)">
         <circle cx="16" cy="16" r="14" fill="#14532d" opacity="0.6"/>
         <circle cx="16" cy="16" r="10" fill="#16a34a"/>
         <path d="M 12 16 L 15 19 L 20 13" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
         <!-- Text -->
         <text x="40" y="14" class="sans" font-size="16" font-weight="700" fill="#4ade80">VERIFIED &amp; ACCEPTED</text>
-        <text x="40" y="28" class="mono" font-size="9.5" fill="#86efac">Latency: 18.2 ms · Memory: 14.1 MB</text>
+        <text x="40" y="29" class="mono" font-size="10" fill="#86efac">Latency: 18.2 ms · Memory: 14.1 MB</text>
       </g>
 
       <!-- Hairline divider -->
-      <line x1="20" y1="56" x2="404" y2="56" stroke="#14532d" stroke-width="0.8"/>
+      <line x1="18" y1="58" x2="406" y2="58" stroke="#14532d" stroke-width="0.8"/>
 
-      <!-- Silicon Metrics Row -->
-      <g transform="translate(20, 74)" class="mono" font-size="9.5">
-        <text x="0" y="0" fill="#a1a1aa">Cells: <tspan fill="#f59e0b" font-weight="600">12 LUT4</tspan></text>
-        <text x="105" y="0" fill="#a1a1aa">Regs: <tspan fill="#38bdf8" font-weight="600">0 DFF</tspan></text>
-        <text x="195" y="0" fill="#a1a1aa">Wires: <tspan fill="#c084fc" font-weight="600">28 Nets</tspan></text>
-        <text x="295" y="0" fill="#a1a1aa">Tests: <tspan fill="#4ade80" font-weight="600">256/256</tspan></text>
+      <!-- Silicon Metrics Row with Crisp Layout -->
+      <g transform="translate(18, 76)" class="mono" font-size="10.5">
+        <text x="0" y="0" fill="#94a3b8">Cells: <tspan fill="#f59e0b" font-weight="600">14 LUT4</tspan></text>
+        <text x="105" y="0" fill="#94a3b8">Regs: <tspan fill="#38bdf8" font-weight="600">0 DFF</tspan></text>
+        <text x="195" y="0" fill="#94a3b8">Wires: <tspan fill="#c084fc" font-weight="600">32 Nets</tspan></text>
+        <text x="295" y="0" fill="#94a3b8">Coverage: <tspan fill="#4ade80" font-weight="600">100%</tspan></text>
       </g>
     </g>
 
-    <!-- Bottom Silicon Subtext -->
-    <text x="212" y="315" class="mono" font-size="8.5" fill="#52525b" text-anchor="middle" letter-spacing="1.5">
+    <!-- Bottom Silicon Subtext Centered Across Banner -->
+    <text x="212" y="332" class="mono" font-size="8.5" fill="#64748b" text-anchor="middle" letter-spacing="1.5">
       YOSYS · ICARUS VERILOG · VVP · DOCKER LINUX
     </text>
   </g>
