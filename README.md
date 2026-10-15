@@ -122,7 +122,7 @@ Software online judges only measure execution latency and heap allocation. **Lee
 | **10** | **System Accelerators & NPU** | `13` | Hard | Processing Elements (PE), 2x2 Systolic Array, SIMD, Quantizer |
 
 <details>
-<summary><b>🔍 Click here to view the complete problem curriculum (100 Problems)</b></summary>
+<summary><b>🔍 Click here to view the complete problem curriculum (First 100 Problems)</b></summary>
 <br/>
 
 #### 1. Combinational Logic (17)
