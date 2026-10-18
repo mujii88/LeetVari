@@ -13,13 +13,13 @@
 
   <p>
     <a href="https://github.com/mujii88/LeetVari/stargazers">
-      <img src="https://img.shields.io/github/stars/mujii88/LeetVari?style=for-the-badge&logo=github&logoColor=white&color=f59e0b&labelColor=090a0f" alt="GitHub Stars"/>
+      <img src="https://img.shields.io/badge/⭐_Star-LeetVari-f59e0b?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Star LeetVari"/>
     </a>
-    <a href="https://github.com/mujii88/LeetVari/network/members">
-      <img src="https://img.shields.io/github/forks/mujii88/LeetVari?style=for-the-badge&logo=github&logoColor=white&color=38bdf8&labelColor=090a0f" alt="GitHub Forks"/>
+    <a href="https://github.com/mujii88/LeetVari/fork">
+      <img src="https://img.shields.io/badge/🍴_Fork-LeetVari-38bdf8?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Fork LeetVari"/>
     </a>
     <a href="https://github.com/mujii88/LeetVari/issues">
-      <img src="https://img.shields.io/github/issues/mujii88/LeetVari?style=for-the-badge&logo=github&logoColor=white&color=c084fc&labelColor=090a0f" alt="Open Issues"/>
+      <img src="https://img.shields.io/badge/🐛_Issues-Open-c084fc?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Open Issues"/>
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=090a0f" alt="MIT License"/>
@@ -454,22 +454,22 @@ if it helps even one student fall in love with hardware design —
 <br/>
 
 <a href="https://github.com/mujii88/LeetVari/stargazers">
-  <img src="https://img.shields.io/github/stars/mujii88/LeetVari?style=for-the-badge&logo=github&logoColor=white&color=f59e0b&labelColor=090a0f&label=Star%20LeetVari" alt="Star LeetVari on GitHub"/>
+  <img src="https://img.shields.io/badge/⭐_Star-LeetVari_on_GitHub-f59e0b?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Star LeetVari on GitHub"/>
 </a>
 &nbsp;&nbsp;
 <a href="https://github.com/mujii88/LeetVari/fork">
-  <img src="https://img.shields.io/badge/Fork_It-Build_Something-38bdf8?style=for-the-badge&labelColor=090a0f" alt="Fork LeetVari"/>
+  <img src="https://img.shields.io/badge/🍴_Fork-Build_Something-38bdf8?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Fork LeetVari"/>
 </a>
 &nbsp;&nbsp;
 <a href="https://github.com/mujii88/LeetVari/pulls">
-  <img src="https://img.shields.io/badge/Contribute-Open_a_PR-c084fc?style=for-the-badge&labelColor=090a0f" alt="Contribute to LeetVari"/>
+  <img src="https://img.shields.io/badge/🤝_Contribute-Open_a_PR-c084fc?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Contribute to LeetVari"/>
 </a>
 
 <br/><br/>
 
-### Star History
+### Activity
 
-[![Star History Chart](https://api.star-history.com/svg?repos=mujii88/LeetVari&type=Date)](https://star-history.com/#mujii88/LeetVari&Date)
+[![Repobeats analytics](https://repobeats.axiom.co/api/embed/mujii88-leetvari.svg "Repobeats analytics image")](https://github.com/mujii88/LeetVari)
 
 <br/>
 
