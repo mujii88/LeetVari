@@ -6,17 +6,17 @@
   <br/><br/>
 
   <a href="https://github.com/mujii88/LeetVari">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=F59E0B&center=true&vCenter=true&width=800&lines=The+Open-Source+Verification+Judge+for+Hardware+Engineers;Automated+Verilog+Simulation+%26+Gate+Synthesis+in+RAM;Zero+Vivado.+Zero+Quartus.+100%25+Docker+Sandboxed;LeetCode+for+RTL+Designers+%E2%80%94+256%2F256+Vectors+in+1.4ms;v1.0+Ships+with+100%2B+Problems+%C2%B7+Community+Driven" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=F59E0B&center=true&vCenter=true&width=800&lines=The+Open-Source+Verification+Judge+for+Hardware+Engineers;Automated+Verilog+Simulation+%26+Gate+Synthesis+in+RAM;Zero+Vivado.+Zero+Quartus.+100%25+Docker+Sandboxed;LeetCode+for+RTL+Designers+%E2%80%94+256%2F256+Vectors+in+18ms;v1.0+Ships+with+100%2B+Problems+%C2%B7+Community+Driven" alt="Typing SVG" />
   </a>
 
   <br/>
 
   <p>
     <a href="https://github.com/mujii88/LeetVari/stargazers">
-      <img src="https://img.shields.io/badge/⭐_Star-LeetVari-f59e0b?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Star LeetVari"/>
+      <img src="https://img.shields.io/github/stars/mujii88/LeetVari?style=for-the-badge&logo=github&color=f59e0b&labelColor=090a0f" alt="GitHub Stars"/>
     </a>
     <a href="https://github.com/mujii88/LeetVari/fork">
-      <img src="https://img.shields.io/badge/🍴_Fork-LeetVari-38bdf8?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Fork LeetVari"/>
+      <img src="https://img.shields.io/github/forks/mujii88/LeetVari?style=for-the-badge&logo=github&color=38bdf8&labelColor=090a0f" alt="GitHub Forks"/>
     </a>
     <a href="https://github.com/mujii88/LeetVari/issues">
       <img src="https://img.shields.io/badge/🐛_Issues-Open-c084fc?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Open Issues"/>
@@ -24,25 +24,31 @@
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=090a0f" alt="MIT License"/>
     </a>
+    <a href="https://github.com/mujii88/LeetVari/releases">
+      <img src="https://img.shields.io/badge/Release-v1.0.0-38bdf8?style=for-the-badge&logo=semantic-release&logoColor=white&labelColor=090a0f" alt="v1.0 Release"/>
+    </a>
   </p>
 
   <p>
     <img src="https://img.shields.io/badge/Verilog-IEEE_1364--2005-f59e0b?style=flat-square&logo=microchip&logoColor=white&labelColor=090a0f" alt="Verilog 2005"/>
     <img src="https://img.shields.io/badge/Go-1.22+-38bdf8?style=flat-square&logo=go&logoColor=white&labelColor=090a0f" alt="Go 1.22"/>
-    <img src="https://img.shields.io/badge/Next.js-15-ffffff?style=flat-square&logo=next.js&logoColor=white&labelColor=090a0f" alt="Next.js 15"/>
-    <img src="https://img.shields.io/badge/Docker-RAM_Sandbox-38bdf8?style=flat-square&logo=docker&logoColor=white&labelColor=090a0f" alt="Docker RAM Sandbox"/>
-    <img src="https://img.shields.io/badge/Simulation-~20ms_feedback-22c55e?style=flat-square&logoColor=white&labelColor=090a0f" alt="20ms feedback"/>
+    <img src="https://img.shields.io/badge/Next.js-16_App_Router-ffffff?style=flat-square&logo=next.js&logoColor=black&labelColor=090a0f" alt="Next.js 16"/>
+    <img src="https://img.shields.io/badge/Synthesis-Yosys_Open_EDA-f59e0b?style=flat-square&logo=circuitverse&logoColor=white&labelColor=090a0f" alt="Yosys Synthesis"/>
+    <img src="https://img.shields.io/badge/Docker-RAM_Sandbox_%2Fdev%2Fshm-38bdf8?style=flat-square&logo=docker&logoColor=white&labelColor=090a0f" alt="Docker RAM Sandbox"/>
+    <img src="https://img.shields.io/badge/Verification-~18ms_Turnaround-22c55e?style=flat-square&logoColor=white&labelColor=090a0f" alt="18ms Turnaround"/>
     <img src="https://img.shields.io/badge/PRs-Welcome-c084fc?style=flat-square&logo=github&logoColor=white&labelColor=090a0f" alt="PRs Welcome"/>
   </p>
 
   <p>
-    <a href="#why-leetvari"><b>⚖️ Why LeetVari</b></a> &nbsp;·&nbsp;
+    <a href="#why-leetvari"><b>⚡ Why LeetVari</b></a> &nbsp;·&nbsp;
     <a href="#demo"><b>🎬 Live Demo</b></a> &nbsp;·&nbsp;
+    <a href="#highlights"><b>💎 Highlights</b></a> &nbsp;·&nbsp;
+    <a href="#simulation-preview"><b>💻 Terminal</b></a> &nbsp;·&nbsp;
     <a href="#architecture"><b>🏗️ Architecture</b></a> &nbsp;·&nbsp;
-    <a href="#problems"><b>📚 100+ Problems</b></a> &nbsp;·&nbsp;
+    <a href="#silicon-metrics"><b>🔬 Silicon Metrics</b></a> &nbsp;·&nbsp;
+    <a href="#problems"><b>📚 100+ Curriculum</b></a> &nbsp;·&nbsp;
     <a href="#quickstart"><b>🚀 Quick Start</b></a> &nbsp;·&nbsp;
-    <a href="#roadmap"><b>🗺️ Roadmap</b></a> &nbsp;·&nbsp;
-    <a href="#star"><b>⭐ Star Us</b></a>
+    <a href="#contribute"><b>🤝 Contribute</b></a>
   </p>
 
   <br/>
@@ -50,58 +56,64 @@
 
 ---
 
-> **💡 TL;DR** — LeetVari is **"LeetCode for RTL designers"**. Write Verilog in your browser, get real silicon gate counts, waveform feedback, and 256-vector coverage in under 20 milliseconds. No installs. No licenses. Just hardware engineering, perfected.
+> [!IMPORTANT]
+> **LeetVari** is the open-source **"LeetCode for Hardware Engineers"**. Write Verilog in your browser, simulate against 256 hidden test vectors in shared RAM, and inspect real silicon gate counts in under 20 milliseconds.
+>
+> **Zero Vivado. Zero Quartus. Zero license daemons. 100% browser-native.**
 
 ---
 
 <a id="why-leetvari"></a>
-## ⚖️ The Paradigm Shift: Traditional EDA → LeetVari
+## ⚡ The Paradigm Shift: Commercial EDA vs. LeetVari
 
-Software developers have **LeetCode, Codeforces, HackerRank**. They test algorithms in milliseconds.
+Software developers have **LeetCode, Codeforces, and HackerRank** — sub-second feedback loops, frictionless practice, and clear performance bounds.
 
-Hardware engineers have been stuck with **40+ GB commercial EDA packages**, license daemons that expire at 3 AM, and hours of boilerplate testbench writing — just to verify a single 4-bit adder.
+Hardware engineers, students, and interview candidates have been marooned in the **EDA Stone Age**: 40+ GB heavyweight toolchains, license servers dying at 2 AM, and hours spent writing boilerplate testbenches just to verify a 4-bit multiplexer.
 
-**LeetVari ends that. Forever.**
+**LeetVari closes the gap forever.**
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<th width="50%" align="left">❌ Traditional EDA (Vivado / Quartus / ModelSim)</th>
+<th width="50%" align="left">✅ The LeetVari Workflow</th>
+</tr>
+<tr>
+<td valign="top">
 
-### ❌ Before LeetVari
-```
-1. Download 47 GB of Vivado
-2. Fight with the license server
+```txt
+1. Download 47 GB commercial EDA installer
+2. Debug FlexLM license server and dongles
 3. Write 200-line testbench boilerplate
-4. Wait 15 minutes for synthesis
-5. Parse 4000-line terminal log
-6. Quit and go touch grass
+4. Wait 5-15 minutes for elaboration & synthesis
+5. Sift through a 4,000-line terminal log
+6. Miss the deadline or burn out
 ```
 
 </td>
-<td width="50%" valign="top">
+<td valign="top">
 
-### ✅ With LeetVari
-```
-1. Open browser
-2. Write RTL
-3. Click "Submit"
-4. 256/256 vectors ✓ in 18ms
-5. Silicon metrics: instant
-6. Star the repo 😄
+```txt
+1. Open your browser tab
+2. Write clean Verilog-2005 RTL
+3. Click "Submit" (or hit Cmd/Ctrl + Enter)
+4. 256/256 hidden vectors verified in ~18ms
+5. Real gate count, DFFs, and wire nets extracted
+6. Star the repo & ship silicon 🚀
 ```
 
 </td>
 </tr>
 </table>
 
-| Workflow Dimension | Traditional EDA (Vivado / Quartus) | **LeetVari** |
+| Evaluation Dimension | Traditional Commercial EDA | 🚀 **LeetVari Platform** |
 |:---|:---|:---|
-| **Environment Setup** | 40+ GB download, license daemons | **Zero install** — browser-native |
-| **Verification Loop** | Hand-written boilerplate testbenches | **Automated** hidden test vector suites |
-| **Iteration Speed** | 5–15 minute compile + waveform | **~20 milliseconds** sub-second loop |
-| **Synthesis Feedback** | 4000-line terminal log parsing | **Real-time** Cell / DFF / Wire counts |
-| **Hardware Footprint** | High-end multi-core workstation | **Runs anywhere** — desktop, laptop, mobile |
-| **Cost** | $$$$ commercial license | **Free. Open-source. Forever.** |
+| **Environment Setup** | 40+ GB download, license files, system dependencies | **Zero install** — 100% browser-native |
+| **Verification Loop** | Hand-crafted testbench boilerplate per problem | **Automated hidden test vector suites** (256/256 vectors) |
+| **Feedback Latency** | 5 to 15 minute compilation & waveform generation | **~18 milliseconds** in-RAM execution |
+| **Synthesis Feedback** | 4,000-line terminal log parsing | **Real-time silicon metrics**: Cells, DFFs, Nets, Wires |
+| **Compute Footprint** | Multi-core workstation with 32+ GB RAM | **Runs anywhere** — MacBook Air, Chromebook, desktop |
+| **Cost & Freedom** | $$$$ commercial subscription license | **Free & open-source forever (MIT License)** |
+| **Interview Prep** | Ad-hoc textbook reading and whiteboard hand-waving | **100 curated silicon circuits** with auto-grading |
 
 ---
 
@@ -109,49 +121,41 @@ Hardware engineers have been stuck with **40+ GB commercial EDA packages**, lice
 ## 🎬 See It In Action
 
 <div align="center">
-  <img src="assets/demo.jpg" alt="LeetVari Platform Demo — Verilog editor, waveform analyzer, and silicon metrics in one browser view" width="95%"/>
+  <img src="assets/demo.jpg" alt="LeetVari Platform Demo — Verilog editor, waveform timing, and silicon metrics in one unified browser view" width="96%"/>
   <br/>
-  <sub><b>Real LeetVari UI</b> · Monaco editor · GTKWave timing strobe · Docker sandbox · Yosys synthesis — all in your browser</sub>
+  <sub><b>Unified RTL Cockpit</b> · Monaco editor with Verilog syntax highlighting · In-RAM Docker sandbox · Yosys gate synthesis · Real-time silicon stats</sub>
 </div>
 
 <br/>
 
 <div align="center">
 
-### 🚀 The Numbers That Matter
+### 📊 The Numbers That Define LeetVari
 
 <table>
 <tr>
 <td align="center" width="25%">
 
-**`~18 ms`**
-
-Average submission
-verdict time
+### `~18 ms`
+<sub>Average submission verdict latency</sub>
 
 </td>
 <td align="center" width="25%">
 
-**`100+`**
-
-Curated RTL
-challenges
+### `100+`
+<sub>Curated hardware challenges & SVG schematics</sub>
 
 </td>
 <td align="center" width="25%">
 
-**`256/256`**
-
-Hidden test vectors
-per problem
+### `256 / 256`
+<sub>Exhaustive hidden test vectors per problem</sub>
 
 </td>
 <td align="center" width="25%">
 
-**`0`**
-
-EDA tools you
-need to install
+### `0 MB`
+<sub>Local EDA software required to install</sub>
 
 </td>
 </tr>
@@ -161,10 +165,88 @@ need to install
 
 ---
 
+<a id="highlights"></a>
+## 💎 Platform Highlights
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### ⚡ Sub-20ms In-RAM Judge
+Every compilation, simulation, and synthesis cycle executes directly inside Linux shared memory (`/dev/shm`). Zero disk I/O bottlenecks guarantees near-instant verdicts.
+
+</td>
+<td width="33%" valign="top">
+
+### 🔬 Real Silicon Metrics
+Software platforms measure execution time. LeetVari synthesizes your RTL with **Yosys** on every pass to report **LUT4 cells, DFF state registers, wire nets, and memory bits**.
+
+</td>
+<td width="33%" valign="top">
+
+### 🧪 256+ Hidden Test Vectors
+No trivial unit tests. Each problem is evaluated against comprehensive test suites spanning normal datapaths, clock boundaries, corner cases, and fuzzed stimuli.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+### 💻 Browser Monaco RTL IDE
+Full Verilog IEEE 1364-2005 language support with syntax tokenization, keyboard shortcuts, multi-panel resizable workspace, and dark obsidian theme.
+
+</td>
+<td width="33%" valign="top">
+
+### 🛡️ Hardened Docker Sandboxes
+Multi-worker channel architecture distributes jobs to ephemeral, non-root Docker sandboxes with strict cgroup memory caps and 3–5s execution timeouts.
+
+</td>
+<td width="33%" valign="top">
+
+### 📐 100 Custom SVG Schematics
+Every challenge features an engineering schematic diagram in `frontend/public/diagrams/` to accelerate comprehension of ports, buses, and state machines.
+
+</td>
+</tr>
+</table>
+
+---
+
+<a id="simulation-preview"></a>
+## 💻 Inside the Verification Pipeline
+
+When you submit Verilog to LeetVari, the execution engine launches a coordinated 3-stage validation sequence in memory:
+
+```bash
+$ leetvari test --problem 08-riscv-alu --track "RISC-V Architecture"
+
+[0.002s] ⚙️  Stage 1: AST Elaboration & Linting (iverilog -Wall & yosys check)
+         ✓ Hierarchy resolved : module alu_32bit (top)
+         ✓ Syntax             : Verilog-2005 compliant (0 errors, 0 warnings)
+
+[0.009s] 🧪  Stage 2: RAM-Backed Simulation Sandbox (/dev/shm)
+         ✓ Vector [000..063]  : Arithmetic (ADD, SUB, SLT, SLTU)  → PASS
+         ✓ Vector [064..127]  : Barrel Shifter (SLL, SRL, SRA)   → PASS
+         ✓ Vector [128..191]  : Logic Bitwise (AND, OR, XOR)      → PASS
+         ✓ Vector [192..255]  : Corner Cases & Sign Extension     → PASS
+         ✓ Testbench Verdict  : LEETVARI_PASS (256/256 vectors matched)
+
+[0.016s] 🔬  Stage 3: Gate-Level Netlist Synthesis (yosys synth -auto-top)
+         ├── 🔲 Logic Cells (LUT4)       : 142 cells
+         ├── ⏱️  Sequential DFF Registers : 0 registers (pure combinational)
+         ├── 🔌 Interconnect Wires       : 318 nets (32-bit internal buses)
+         └── 💾 Synthesized Memory Bits  : 0 bits
+
+[0.018s] ✅ VERIFIED & ACCEPTED — Grade: 100% · Latency: 18.2ms · Memory: 14.1 MB 🚀
+```
+
+---
+
 <a id="architecture"></a>
 ## 🏗️ Execution Architecture
 
-Every submission is dispatched asynchronously via **Go buffered worker channels** into an **ephemeral, memory-isolated Docker sandbox**:
+Every submission is dispatched asynchronously through **Go buffered worker channels** into an **ephemeral, memory-isolated Docker sandbox**:
 
 <p align="center">
   <img src="assets/architecture.svg" alt="LeetVari Execution Architecture" width="100%"/>
@@ -172,155 +254,200 @@ Every submission is dispatched asynchronously via **Go buffered worker channels*
 
 ### The Three-Stage Hardware Verification Pipeline
 
-```
-  Your Verilog Code
-        │
-        ▼
+```txt
+       Browser Monaco IDE (User Verilog Code)
+                         │
+                         ▼
+        Go Backend API Server (:8080)
+   (Worker Pool & Job Channel Load Balancer)
+                         │
+                         ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│  Stage 1 · iverilog  ──  AST & Elaboration                      │
+│  Stage 1 · iverilog + Yosys Check  ──  AST & Lint Validation      │
 │  • Strict Verilog-2005 syntax validation                         │
-│  • Full hierarchy elaboration & port-width checking             │
-│  • Hard cap: 3-second execution limit                           │
+│  • Full hierarchy elaboration & port-width mismatch checking     │
+│  • Hard cap: 3-second timeout                                    │
 └──────────────────────────────────────────────────────────────────┘
-        │  ✓ Compile clean
-        ▼
+                         │  ✓ Elaboration clean
+                         ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│  Stage 2 · vvp  ──  RAM-backed Simulation Sandbox               │
-│  • Executes hidden problem testbench (256+ vectors)             │
-│  • Runs in /dev/shm with strict memory & CPU quotas             │
-│  • Hard cap: 5-second execution limit                           │
+│  Stage 2 · vvp  ──  RAM-backed Simulation Sandbox (/dev/shm)     │
+│  • Executes hidden problem testbench (256+ exhaustive vectors)   │
+│  • Runs in /dev/shm shared memory with strict memory & CPU quotas│
+│  • Validates LEETVARI_PASS token                                 │
+│  • Hard cap: 5-second timeout                                    │
 └──────────────────────────────────────────────────────────────────┘
-        │  ✓ 256/256 vectors
-        ▼
+                         │  ✓ 256/256 vectors passed
+                         ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│  Stage 3 · yosys  ──  Gate-Level Synthesis                      │
-│  • Synthesizes RTL into standard logic cells (LUT4/DFF/MUX)    │
-│  • Reports exact silicon footprint of your design               │
-│  • Hard cap: 5-second execution limit                           │
+│  Stage 3 · yosys  ──  Gate-Level Synthesis & Extraction          │
+│  • Synthesizes RTL into generic logic primitives (LUT4/DFF/MUX)  │
+│  • Extracts stat -json into silicon area metrics                 │
+│  • Hard cap: 5-second timeout                                    │
 └──────────────────────────────────────────────────────────────────┘
-        │
-        ▼
-   VERIFIED & ACCEPTED ✓
-   Cells: 14 LUT4 · DFF: 0 · Wires: 32 · Coverage: 100%
+                         │
+                         ▼
+        JSON Response Delivered to Frontend
+   [ Status: Accepted · 14 LUT4 · 0 DFF · 32 Wires · 18ms ]
 ```
 
 ---
 
+<a id="silicon-metrics"></a>
 ## 🔬 Silicon Metrics: Beyond Just "Pass / Fail"
 
-Software judges measure execution latency and heap allocation. **LeetVari measures silicon reality:**
+Traditional coding judges evaluate algorithmic complexity via CPU execution time and peak RSS memory. In hardware engineering, **silicon area and timing closure are king**.
+
+LeetVari extracts true hardware telemetry on every accepted design:
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<th width="50%" align="left">⏱️ Verification & Timing</th>
+<th width="50%" align="left">📐 Silicon Area & Synthesis</th>
+</tr>
+<tr>
+<td valign="top">
 
-### ⏱️ Timing & Verification
-- **Execution Latency**: Wall-clock time to pass all test vectors
+- **Verdict Status**: `Accepted`, `Compile Error`, `Time Limit Exceeded`, or `Wrong Answer`
+- **Execution Latency**: Wall-clock duration to simulate the complete test suite
 - **Vector Coverage**: Exact count of passing vectors (`256/256`)
-- **Assertion Failure Tracing**: Pinpoints exactly which vector failed and why
-- **Waveform Snapshots**: Timing diagram for failing vectors
+- **Assertion Failure Pinpointing**: Pinpoints the exact cycle and vector where output diverged
+- **RAM Footprint**: Memory usage inside the `/dev/shm` sandbox
 
 </td>
-<td width="50%" valign="top">
+<td valign="top">
 
-### 📐 Silicon Area & Synthesis
-- **Cell Count**: Raw logic gates your Verilog synthesized into
-- **D-Flip-Flop (DFF) Count**: State and pipeline register cost
-- **Wire & Net Complexity**: Interconnect and routing density
-- **Memory Footprint**: Registers vs. synthesized Block RAM bits
+- **Cells (`Number_of_cells`)**: Total logic gates your circuit synthesized into
+- **DFFs (`Number_of_processes`)**: Flip-flops required for state registers and pipelining
+- **Wires & Bits (`Number_of_wires` / `wire_bits`)**: Interconnect complexity and routing density
+- **Public Wires**: Top-level module IO ports and exposed bus widths
+- **Memories (`memory_bits`)**: Register arrays versus synthesized RAM blocks
 
 </td>
 </tr>
 </table>
 
-> **🏆 Optimization Mode**: Can you implement the same circuit in fewer gates? Silicon efficiency leaderboard coming in v1.1.
+> [!TIP]
+> **Silicon Optimization Challenge**: Passing the testbench is only step one. Can you optimize your datapath to achieve the same function in 30% fewer LUT4 cells and zero redundant flip-flops?
 
 ---
 
 <a id="problems"></a>
 ## 📚 100+ Problems Across 10 Hardware Tracks
 
-> 🚀 **v1.0 ships with 100 curated challenges** spanning fundamental digital logic all the way to neural network accelerators.
-> **And this is just the beginning.** LeetVari is open-source and community-driven — anyone can propose new problems!
+> 🚀 **v1.0 ships with 100 curated challenges** spanning fundamental digital logic all the way to neural network accelerators and RISC-V pipelined cores. Every challenge includes a custom SVG circuit diagram!
 
 <div align="center">
 
-| # | Domain Track | Challenges | Difficulty | Core Topics |
+| # | Domain Track | Challenges | Difficulty | Core Topics & Key Circuits |
 |:---:|:---|:---:|:---:|:---|
-| 🟢 **01** | **Combinational Logic** | `17` | Easy · Med | MUX, ALU, Adders, Priority Encoders, Decoders |
-| 🟢 **02** | **Sequential Circuits** | `11` | Easy · Med | Flip-Flops, Shift Registers, Counters, LFSR |
-| 🟡 **03** | **Finite State Machines** | `9` | Medium | Mealy/Moore, Traffic Lights, Arbiters, PWM |
-| 🟡 **04** | **Memory & FIFOs** | `4` | Med · Hard | Single/Dual-Port RAM, Sync FIFO, Stack (LIFO) |
-| 🟡 **05** | **Clock Domain Crossing** | `5` | Med · Hard | 2-FF Sync, Pulse Synchronizer, Gray Code, Async FIFO |
-| 🟠 **06** | **Interfaces & Protocols** | `13` | Med · Hard | UART, SPI, I2C, AXI4-Lite, AXI-Stream |
-| 🟠 **07** | **DSP & Pipelined Datapaths** | `10` | Med · Hard | Pipelined Multiplier, MAC Unit, FIR Filter, CRC-8 |
-| 🔴 **08** | **RISC-V Architecture** | `10` | Hard | 32-bit RegFile, ALU, Branch, Hazard & Forwarding |
-| 🔴 **09** | **Caches & Memory Hierarchy** | `8` | Hard | Direct-Mapped, Set-Assoc, Pseudo-LRU, TLB Entry |
-| 🔴 **10** | **System Accelerators & NPU** | `13` | Hard | Systolic Array, SIMD, Quantizer, NPU Controller |
+| 🟢 **01** | **Combinational Logic** | `17` | Easy · Med | MUX, ALU, Adders, Priority Encoders, Decoders, Comparators |
+| 🟢 **02** | **Sequential Circuits** | `11` | Easy · Med | Flip-Flops (D, JK, T), Shift Registers, Counters, LFSR |
+| 🟡 **03** | **Finite State Machines** | `9` | Medium | Mealy/Moore Detectors, Traffic Lights, Arbiters, PWM |
+| 🟡 **04** | **Memory & FIFOs** | `4` | Med · Hard | Single/Dual-Port RAM, Synchronous FIFO, Stack (LIFO) |
+| 🟡 **05** | **Clock Domain Crossing** | `5` | Med · Hard | 2-FF Synchronizers, Pulse Sync, Gray Code, Async FIFO |
+| 🟠 **06** | **Interfaces & Protocols** | `13` | Med · Hard | UART, SPI, I2C, AXI4-Lite, AXI-Stream Skid Buffers |
+| 🟠 **07** | **DSP & Pipelined Datapaths** | `10` | Med · Hard | Pipelined Multiplier, MAC Unit, FIR Filters, CRC-8, NCO |
+| 🔴 **08** | **RISC-V Architecture** | `10` | Hard | 32-bit RegFile, ALU, Branch Unit, Hazard Detection, Forwarding |
+| 🔴 **09** | **Caches & Memory Hierarchy**| `8` | Hard | Direct-Mapped, 2-Way Set-Assoc, Pseudo-LRU, TLB Entry |
+| 🔴 **10** | **System Accelerators & NPU** | `13` | Hard | 2x2 Systolic Array, SIMD Adder, Quantizer, NPU FSM Controller |
 
 </div>
 
 <details>
-<summary><b>🔍 Click to expand the complete problem curriculum (all 100 problems)</b></summary>
+<summary><b>🔍 Click to view the full 100-Problem Curriculum with Circuit Diagram links</b></summary>
 <br/>
 
-#### 🟢 1. Combinational Logic (17)
-`NOT Gate` · `AND Gate` · `OR Gate` · `NAND Gate` · `NOR Gate` · `XOR Gate` · `XNOR Gate` · `2-to-1 Multiplexer` · `4-to-1 Multiplexer` · `1-to-2 Demultiplexer` · `2-to-4 Decoder` · `4-to-2 Priority Encoder` · `7-Segment Display Decoder` · `Half Adder` · `Full Adder` · `4-bit Comparator` · `4-bit Arithmetic Logic Unit (ALU)`
+#### 🟢 Track 01 · Combinational Logic (17 Problems)
+- [`NOT Gate`](frontend/public/diagrams/not_gate.svg) · [`AND Gate`](frontend/public/diagrams/and_gate.svg) · [`OR Gate`](frontend/public/diagrams/or_gate.svg) · [`NAND Gate`](frontend/public/diagrams/nand_gate.svg) · [`NOR Gate`](frontend/public/diagrams/nor_gate.svg) · [`XOR Gate`](frontend/public/diagrams/xor_gate.svg) · [`XNOR Gate`](frontend/public/diagrams/xnor_gate.svg)
+- [`2-to-1 Multiplexer`](frontend/public/diagrams/mux_2to1.svg) · [`4-to-1 Multiplexer`](frontend/public/diagrams/mux_4to1.svg) · [`1-to-2 Demultiplexer`](frontend/public/diagrams/dmux_1to2.svg)
+- [`2-to-4 Decoder`](frontend/public/diagrams/decoder_2to4.svg) · [`4-to-2 Priority Encoder`](frontend/public/diagrams/encoder_4to2.svg) · [`7-Segment Display Decoder`](frontend/public/diagrams/seven_segment.svg)
+- [`Half Adder`](frontend/public/diagrams/half_adder.svg) · [`Full Adder`](frontend/public/diagrams/full_adder.svg) · [`4-bit Comparator`](frontend/public/diagrams/comparator_4bit.svg) · [`4-bit ALU`](frontend/public/diagrams/alu_4bit.svg)
 
-#### 🟢 2. Sequential Circuits (11)
-`SR Latch` · `D Latch` · `D Flip-Flop` · `D Flip-Flop with Async Reset` · `JK Flip-Flop` · `T Flip-Flop` · `SR Flip-Flop` · `4-bit Shift Register` · `4-bit Up/Down Counter` · `Clock Divider by 2` · `4-bit LFSR`
+#### 🟢 Track 02 · Sequential Circuits (11 Problems)
+- [`SR Latch`](frontend/public/diagrams/sr_latch.svg) · [`D Latch`](frontend/public/diagrams/d_latch.svg) · [`D Flip-Flop`](frontend/public/diagrams/d_ff.svg) · [`D Flip-Flop with Async Reset`](frontend/public/diagrams/d_ff_async_rst.svg)
+- [`JK Flip-Flop`](frontend/public/diagrams/jk_ff.svg) · [`T Flip-Flop`](frontend/public/diagrams/t_ff.svg) · [`SR Flip-Flop`](frontend/public/diagrams/sr_ff.svg)
+- [`4-bit Shift Register`](frontend/public/diagrams/shift_reg.svg) · [`4-bit Up/Down Counter`](frontend/public/diagrams/up_counter.svg) · [`Clock Divider by 2`](frontend/public/diagrams/clk_div_2.svg) · [`4-bit LFSR`](frontend/public/diagrams/lfsr_4bit.svg)
 
-#### 🟡 3. Finite State Machines (9)
-`1011 Sequence Detector (Mealy)` · `1011 Sequence Detector (Moore)` · `Vending Machine FSM` · `Traffic Light Controller` · `Debouncer Circuit` · `Priority Arbiter` · `Round-Robin Arbiter` · `PWM Generator` · `Edge Detector (Rising/Falling)`
+#### 🟡 Track 03 · Finite State Machines (9 Problems)
+- [`1011 Sequence Detector (Mealy)`](frontend/public/diagrams/seq_1011_mealy.svg) · [`1011 Sequence Detector (Moore)`](frontend/public/diagrams/seq_1011_moore.svg)
+- [`Vending Machine FSM`](frontend/public/diagrams/vending_machine.svg) · [`Traffic Light Controller`](frontend/public/diagrams/traffic_light.svg) · [`Debouncer Circuit`](frontend/public/diagrams/debouncer.svg)
+- [`Priority Arbiter`](frontend/public/diagrams/priority_arbiter.svg) · [`Round-Robin Arbiter`](frontend/public/diagrams/round_robin.svg) · [`PWM Generator`](frontend/public/diagrams/pwm_generator.svg) · [`Edge Detector`](frontend/public/diagrams/edge_detector.svg)
 
-#### 🟡 4. Memory & FIFOs (4)
-`Single-Port RAM` · `Simple Dual-Port RAM` · `Synchronous FIFO` · `Synchronous LIFO (Stack)`
+#### 🟡 Track 04 · Memory & FIFOs (4 Problems)
+- [`Single-Port RAM`](frontend/public/diagrams/single_port_ram.svg) · [`Simple Dual-Port RAM`](frontend/public/diagrams/dual_port_ram.svg)
+- [`Synchronous FIFO`](frontend/public/diagrams/sync_fifo.svg) · [`Synchronous LIFO (Stack)`](frontend/public/diagrams/sync_lifo.svg)
 
-#### 🟡 5. Clock Domain Crossing (5)
-`2-FF Synchronizer` · `Pulse Synchronizer` · `Binary-to-Gray Converter` · `Gray-to-Binary Converter` · `Asynchronous FIFO`
+#### 🟡 Track 05 · Clock Domain Crossing (5 Problems)
+- [`2-FF Synchronizer`](frontend/public/diagrams/synchronizer_2ff.svg) · [`Pulse Synchronizer`](frontend/public/diagrams/pulse_sync.svg)
+- [`Binary-to-Gray Converter`](frontend/public/diagrams/bin_to_gray.svg) · [`Gray-to-Binary Converter`](frontend/public/diagrams/gray_to_bin.svg) · [`Asynchronous FIFO`](frontend/public/diagrams/async_fifo.svg)
 
-#### 🟠 6. Interfaces & Bus Protocols (13)
-`UART Transmitter (TX)` · `UART Receiver (RX)` · `Baud Rate Generator` · `SPI Master (Mode 0)` · `SPI Slave` · `I2C Master Transmitter` · `AXI4-Lite Write Master` · `AXI4-Lite Read Master` · `AXI-Stream Broadcaster` · `AXI-Stream Multiplexer` · `AXI-Stream Skid Buffer` · `AXI-Stream Downconverter (32b to 8b)` · `AXI-Stream Upconverter (8b to 32b)`
+#### 🟠 Track 06 · Interfaces & Bus Protocols (13 Problems)
+- [`UART Transmitter (TX)`](frontend/public/diagrams/uart_tx.svg) · [`UART Receiver (RX)`](frontend/public/diagrams/uart_rx.svg) · [`Baud Rate Generator`](frontend/public/diagrams/baud_gen.svg)
+- [`SPI Master (Mode 0)`](frontend/public/diagrams/spi_master.svg) · [`SPI Slave`](frontend/public/diagrams/spi_slave.svg) · [`I2C Master Transmitter`](frontend/public/diagrams/i2c_tx.svg)
+- [`AXI4-Lite Write Master`](frontend/public/diagrams/axil_write.svg) · [`AXI4-Lite Read Master`](frontend/public/diagrams/axil_read.svg)
+- [`AXI-Stream Broadcaster`](frontend/public/diagrams/axis_broadcaster.svg) · [`AXI-Stream Multiplexer`](frontend/public/diagrams/axis_mux.svg) · [`AXI-Stream Skid Buffer`](frontend/public/diagrams/axis_skid.svg)
+- [`AXI-Stream Downconverter (32b→8b)`](frontend/public/diagrams/axis_downconvert.svg) · [`AXI-Stream Upconverter (8b→32b)`](frontend/public/diagrams/axis_upconvert.svg)
 
-#### 🟠 7. DSP & Pipelined Datapaths (10)
-`Pipelined Multiplier (2-stage)` · `Multiply-Accumulate (MAC) Unit` · `4-Input Adder Tree` · `3-Tap FIR Filter` · `Moving Average Filter (4-sample)` · `Phase Accumulator (NCO/DDS)` · `LFSR Pseudo-Random Scrambler` · `CRC-8 Generator` · `Even Parity Generator` · `Parity Checker with Error Flag`
+#### 🟠 Track 07 · DSP & Pipelined Datapaths (10 Problems)
+- [`Pipelined Multiplier (2-stage)`](frontend/public/diagrams/pipe_mult.svg) · [`Multiply-Accumulate (MAC) Unit`](frontend/public/diagrams/mac_unit.svg)
+- [`4-Input Adder Tree`](frontend/public/diagrams/adder_tree.svg) · [`3-Tap FIR Filter`](frontend/public/diagrams/fir_filter.svg) · [`Moving Average Filter`](frontend/public/diagrams/moving_avg.svg)
+- [`Phase Accumulator (NCO/DDS)`](frontend/public/diagrams/phase_acc.svg) · [`LFSR Scrambler`](frontend/public/diagrams/lfsr_scrambler.svg)
+- [`CRC-8 Generator`](frontend/public/diagrams/crc_8.svg) · [`Even Parity Generator`](frontend/public/diagrams/parity_gen.svg) · [`Parity Checker with Error Flag`](frontend/public/diagrams/parity_check.svg)
 
-#### 🔴 8. RISC-V Computer Architecture (10)
-`32-bit Register File (32x32)` · `RISC-V 32-bit ALU` · `Immediate Generator (I/S/B/J-type)` · `Branch Target Calculator` · `Hazard Detection Unit` · `Forwarding Unit` · `Instruction Decoder` · `Main Control Unit` · `2-bit Saturating Branch Predictor` · `Instruction Fetch Unit (PC + 4)`
+#### 🔴 Track 08 · RISC-V Computer Architecture (10 Problems)
+- [`32-bit Register File (32x32)`](frontend/public/diagrams/reg_file.svg) · [`RISC-V 32-bit ALU`](frontend/public/diagrams/riscv_alu.svg)
+- [`Immediate Generator (I/S/B/J-type)`](frontend/public/diagrams/imm_gen.svg) · [`Branch Target Calculator`](frontend/public/diagrams/branch_target.svg)
+- [`Hazard Detection Unit`](frontend/public/diagrams/hazard_unit.svg) · [`Forwarding Unit`](frontend/public/diagrams/forward_unit.svg)
+- [`Instruction Decoder`](frontend/public/diagrams/instr_decoder.svg) · [`Main Control Unit`](frontend/public/diagrams/control_unit.svg)
+- [`2-bit Saturating Branch Predictor`](frontend/public/diagrams/sat_counter.svg) · [`Instruction Fetch Unit (PC + 4)`](frontend/public/diagrams/fetch_unit.svg)
 
-#### 🔴 9. Caches & Memory Hierarchy (8)
-`Cache Tag Comparator` · `Direct-Mapped Cache Controller` · `2-Way Set-Associative Cache Tag Array` · `Cache Controller FSM` · `Write Buffer (FIFO-backed)` · `Pseudo-LRU (Tree PLRU)` · `Stream Buffer Prefetcher` · `Translation Lookaside Buffer (TLB) Entry`
+#### 🔴 Track 09 · Caches & Memory Hierarchy (8 Problems)
+- [`Cache Tag Comparator`](frontend/public/diagrams/tag_compare.svg) · [`Direct-Mapped Cache Controller`](frontend/public/diagrams/direct_mapped.svg)
+- [`2-Way Set-Associative Cache Array`](frontend/public/diagrams/two_way_cache.svg) · [`Cache Controller FSM`](frontend/public/diagrams/cache_fsm.svg)
+- [`Write Buffer (FIFO-backed)`](frontend/public/diagrams/write_buffer.svg) · [`Pseudo-LRU (Tree PLRU)`](frontend/public/diagrams/plru_tree.svg)
+- [`Stream Buffer Prefetcher`](frontend/public/diagrams/prefetcher.svg) · [`Translation Lookaside Buffer (TLB) Entry`](frontend/public/diagrams/tlb_entry.svg)
 
-#### 🔴 10. System Accelerators & NPU (13)
-`Processing Element (PE)` · `2x2 Systolic Array Core` · `ReLU Activation Unit` · `Max Pooling Unit (2x2)` · `LUT-based Sigmoid Activation` · `SIMD 8-bit Vector Adder (4-lane)` · `4x4 Matrix Transpose Unit` · `Dot Product Engine (4-element)` · `Weight Quantizer (FP16 to INT8)` · `Weight Double-Buffer (Ping-Pong)` · `NPU Controller FSM` · `AXI-Stream to Matrix Packetizer` · `NPU Core Top Wrapper`
+#### 🔴 Track 10 · System Accelerators & NPU (13 Problems)
+- [`Processing Element (PE)`](frontend/public/diagrams/npu_pe.svg) · [`2x2 Systolic Array Core`](frontend/public/diagrams/systolic_2x2.svg)
+- [`ReLU Activation Unit`](frontend/public/diagrams/npu_relu.svg) · [`Max Pooling Unit (2x2)`](frontend/public/diagrams/npu_maxpool.svg) · [`LUT Sigmoid Activation`](frontend/public/diagrams/npu_lut.svg)
+- [`SIMD 8-bit Vector Adder (4-lane)`](frontend/public/diagrams/npu_simd.svg) · [`4x4 Matrix Transpose Unit`](frontend/public/diagrams/npu_transpose.svg)
+- [`Dot Product Engine (4-element)`](frontend/public/diagrams/npu_dot.svg) · [`Weight Quantizer (FP16→INT8)`](frontend/public/diagrams/npu_quantize.svg)
+- [`Weight Double-Buffer (Ping-Pong)`](frontend/public/diagrams/npu_weightbuf.svg) · [`NPU Controller FSM`](frontend/public/diagrams/npu_fsm.svg)
+- [`AXI-Stream to Matrix Packetizer`](frontend/public/diagrams/npu_packet.svg) · [`NPU Core Top Wrapper`](frontend/public/diagrams/npu_wrapper.svg)
 
 </details>
 
 ---
 
-## 🎯 Who Is This For?
+<a id="target-audience"></a>
+## 🎯 Built For the Entire Silicon Ecosystem
 
 <table>
 <tr>
 <td align="center" width="25%">
-<br/>
-<b>🎓 Students</b><br/>
-<sub>Learning digital design? Practice on real problems with instant automated grading — no EDA setup required.</sub>
+
+### 🎓 Students
+Practice digital logic, state machines, and microarchitecture assignments with instant automated grading — no EDA licensing friction.
+
 </td>
 <td align="center" width="25%">
-<br/>
-<b>💼 Job Seekers</b><br/>
-<sub>Preparing for NVIDIA, Intel, Apple Silicon interviews? Our problem set mirrors real interview circuits.</sub>
+
+### 💼 Interview Candidates
+Prep for silicon engineering interviews at **NVIDIA, Intel, Apple, Qualcomm, AMD, and Broadcom**. Mirror real interview circuits.
+
 </td>
 <td align="center" width="25%">
-<br/>
-<b>🔬 Researchers</b><br/>
-<sub>Rapid RTL prototyping without EDA licensing overhead or environment setup friction.</sub>
+
+### 🔬 RTL Architects
+Prototype digital blocks, arbiters, skid buffers, and CDC synchronizers rapidly with real gate-level feedback.
+
 </td>
 <td align="center" width="25%">
-<br/>
-<b>🌍 Open-Source Contributors</b><br/>
-<sub>Add problems, write testbenches, expand tracks. This platform grows with the community.</sub>
+
+### 🌍 Open Source EDA
+Help build the world's most accessible hardware knowledge repository. Add problems, testbenches, and tracks.
+
 </td>
 </tr>
 </table>
@@ -328,36 +455,52 @@ Software judges measure execution latency and heap allocation. **LeetVari measur
 ---
 
 <a id="quickstart"></a>
-## 🚀 Quick Start
+## 🚀 Quick Start Guide
 
 ### Prerequisites
+Ensure your local development environment has:
 - **Go 1.22+**
 - **Node.js 18+** & npm
 - **Docker**
-- **PostgreSQL**
+- **PostgreSQL 14+**
 
+### 1. Clone & Set Up the Repository
 ```bash
-# 1. Clone the repository
 git clone https://github.com/mujii88/LeetVari.git
 cd LeetVari
+```
 
-# 2. Build & launch the Docker sandboxes (RAM-backed /dev/shm)
-cd backend && docker build -t leetvari-sandbox .
+### 2. Launch In-RAM Sandbox Containers
+Build the debian-based Verilog/Yosys sandbox image and launch 3 RAM-mounted (`/dev/shm`) execution workers:
+```bash
+cd backend
+docker build -t leetvari-sandbox .
+
+# Mount to /dev/shm for ultra-fast in-memory synthesis & simulation
 docker run -d --name leetvari-worker-1 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
 docker run -d --name leetvari-worker-2 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
 docker run -d --name leetvari-worker-3 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
-
-# 3. Start the Go backend
-go run main.go
-
-# 4. Start the Next.js frontend (in a separate terminal)
-cd ../frontend && npm install && npm run dev
 ```
 
-Open [`http://localhost:3000`](http://localhost:3000) to begin writing and verifying RTL. 🎉
+### 3. Start the Go Engine
+```bash
+# Still in backend/
+go run main.go
+# 🚀 LeetVari backend running on port 8080 (3 workers ready)
+```
+
+### 4. Launch the Next.js Frontend
+```bash
+# In a new terminal window:
+cd LeetVari/frontend
+npm install
+npm run dev
+```
+
+Navigate to [**http://localhost:3000**](http://localhost:3000) and start writing hardware! 🎉
 
 <details>
-<summary><b>🔧 Configuration & Environment (.env)</b></summary>
+<summary><b>🔧 Environment Configuration (.env files)</b></summary>
 <br/>
 
 **`backend/.env`**
@@ -380,76 +523,84 @@ NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
 ---
 
 <a id="contribute"></a>
-## 🤝 Contribute & Add Your Own Problems
+## 🤝 Contribute a Problem in 4 Steps
 
-**LeetVari is a living, community-expanded platform.** We welcome problems across every domain — from basic logic gates to PCIe, NVMe, RISC-V extensions, and DSP cores!
+**LeetVari is open-source and community-driven.** We welcome new circuits, tricky corner-case testbenches, and entire curriculum tracks (e.g. PCIe, NVMe, DDR4, RISC-V extensions, Floating Point).
 
-### Adding a New Problem in 4 Steps
+```txt
+  1. Circuit Spec ──────► 2. SVG Diagram ──────► 3. Hidden Testbench ──────► 4. Pull Request
+ (Interface & rules)      (Save to diagrams/)     (Emits LEETVARI_PASS)        (Ship to world)
+```
 
-1. **📋 Problem Specification**: Define interface ports, behavior, clocking rules, and edge cases.
-2. **🖼️ Circuit Diagram**: Add an SVG schematic to `frontend/public/diagrams/`.
-3. **🔬 Hidden Testbench**: Write a Verilog testbench that outputs `LEETVARI_PASS` upon success:
-   ```verilog
-   initial begin
-     // Test stimulus...
-     if (errors == 0) begin
-       $display("LEETVARI_PASS");
-     end else begin
-       $display("FAIL: %0d vector mismatch(es)", errors);
-     end
-     $finish;
-   end
-   ```
-4. **🚀 Submit a Pull Request**: Add your problem to the `Problems` seed table and open a PR!
+### Step 1 · Define Interface & Spec
+Specify the module ports, clock domains, reset polarity, and functional requirements.
 
-> **🏅 Contributors get credit** in the problem description and the project's contributors section. Your testbench will run thousands of times — that's your hardware legacy.
+### Step 2 · Add Schematic Diagram
+Export an SVG schematic of the circuit and drop it into `frontend/public/diagrams/<problem_id>.svg`.
+
+### Step 3 · Author Hidden Testbench
+Write a robust Verilog testbench that prints `LEETVARI_PASS` on success:
+```verilog
+`timescale 1ns/1ps
+
+module tb_problem();
+  reg  clk, reset, din;
+  wire dout;
+  integer errors = 0;
+
+  // Instantiate student unit under test (UUT)
+  dut uut (.clk(clk), .reset(reset), .din(din), .dout(dout));
+
+  initial begin
+    // Apply comprehensive test vectors...
+    #100;
+    if (errors == 0) begin
+      $display("LEETVARI_PASS");
+    end else begin
+      $display("FAIL: %0d vector mismatch(es) detected", errors);
+    end
+    $finish;
+  end
+endmodule
+```
+
+### Step 4 · Submit Your PR
+Add the problem metadata into the database seed files and submit a pull request!
+Your testbench will run thousands of times for engineers around the world.
 
 ---
 
 <a id="roadmap"></a>
-## 🗺️ Roadmap
+## 🗺️ Engineering Roadmap
 
-| Status | Feature | Target |
-|:---:|:---|:---|
-| ✅ | 100 Problems across 10 Tracks | v1.0 |
-| ✅ | Docker RAM-backed Sandbox | v1.0 |
-| ✅ | Yosys Gate-Level Synthesis Metrics | v1.0 |
-| ✅ | Google OAuth | v1.0 |
-| 🔄 | **Interactive Waveform Viewer** — In-browser VCD/GTKWave | v1.1 |
-| 🔄 | **SystemVerilog Support** — SV-2012 syntax & assertions | v1.1 |
-| 🔄 | **Silicon Optimization Leaderboard** — compete for lowest gate count | v1.1 |
-| 🔄 | **FPGA Bitstream Target** — NextPNR flow for Ice40 / ECP5 | v1.2 |
-| 💡 | **AI RTL Hints** — LLM-powered design suggestions without spoilers | v2.0 |
-| 💡 | **VHDL Support** — full synthesis and simulation parity | v2.0 |
+| Phase | Milestone | Status | Details |
+|:---:|:---|:---:|:---|
+| **v1.0** | **Curated Core Platform** | ✅ Shipped | 100 problems, Docker RAM sandbox, Yosys gate metrics, Google OAuth |
+| **v1.1** | **Interactive Waveform Viewer** | 🔄 In Progress | In-browser VCD / GTKWave timing strobe viewer |
+| **v1.1** | **SystemVerilog-2012 Support** | 🔄 In Progress | SystemVerilog interface, packages, assertions (`SVA`), and structs |
+| **v1.1** | **Silicon Optimization Leaderboard** | 🔄 In Progress | Community competition for minimum LUT4 and DFF gate counts |
+| **v1.2** | **FPGA Bitstream Target** | 💡 Planned | NextPNR place-and-route targeting Ice40 and ECP5 FPGAs |
+| **v2.0** | **AI Hardware Debug Companion** | 💡 Planned | Context-aware hints and timing closure guidance without code spoilers |
+| **v2.0** | **VHDL-2008 & Chisel Support** | 💡 Planned | Multi-language hardware description synthesis |
 
 ---
 
 <a id="star"></a>
 <div align="center">
 
----
+## ⭐ Support Open Hardware Education
 
-## ⭐ If You Made It This Far...
-
-<br/>
-
-You've just seen what hardware education should look like in 2025.
-
-**No 47 GB downloads. No expired licenses. No boilerplate testbenches.**
+**No 47 GB downloads. No expired license daemons. No boilerplate testbenches.**
 
 Just you, your RTL, and instant silicon feedback — in a browser tab.
 
+> *"LeetVari is the platform I wish existed when I was studying digital logic and computer architecture."*
+
+If LeetVari helps you prepare for hardware interviews, saves you EDA setup friction, or helps even one student fall in love with digital circuit design:
+
 <br/>
 
-> *"LeetVari is the platform I wish existed when I was studying computer architecture."*
-
-<br/>
-
-If this project helps you land that NVIDIA / Intel / Apple Silicon job,
-if it saves you hours of EDA setup pain,
-if it helps even one student fall in love with hardware design —
-
-**please hit that ⭐ star button. It takes 2 seconds and means the world.**
+**⭐ Hit the Star button — it takes 2 seconds and powers open-source hardware education!**
 
 <br/>
 
@@ -458,7 +609,7 @@ if it helps even one student fall in love with hardware design —
 </a>
 &nbsp;&nbsp;
 <a href="https://github.com/mujii88/LeetVari/fork">
-  <img src="https://img.shields.io/badge/🍴_Fork-Build_Something-38bdf8?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Fork LeetVari"/>
+  <img src="https://img.shields.io/badge/🍴_Fork-Build_Your_Own-38bdf8?style=for-the-badge&logo=github&logoColor=white&labelColor=090a0f" alt="Fork LeetVari"/>
 </a>
 &nbsp;&nbsp;
 <a href="https://github.com/mujii88/LeetVari/pulls">
@@ -467,16 +618,26 @@ if it helps even one student fall in love with hardware design —
 
 <br/><br/>
 
-### Activity
+### Star History Over Time
+
+<a href="https://star-history.com/#mujii88/LeetVari&Date">
+  <img src="https://api.star-history.com/svg?repos=mujii88/LeetVari&type=Date" alt="Star History Chart" width="80%"/>
+</a>
+
+<br/><br/>
+
+### Community & Repository Pulse
 
 [![Repobeats analytics](https://repobeats.axiom.co/api/embed/mujii88-leetvari.svg "Repobeats analytics image")](https://github.com/mujii88/LeetVari)
 
 <br/>
 
+---
+
 <sub>
 Distributed under the <strong><a href="LICENSE">MIT License</a></strong>.<br/>
-Built with ❤️ for hardware engineers, FPGA designers, and computer architects by <a href="https://github.com/mujii88">@mujii88</a>.<br/>
-Powered by <b>Icarus Verilog · Yosys · Docker · Go · Next.js 15</b>
+Crafted with ❤️ for hardware engineers, FPGA architects, and digital designers by <a href="https://github.com/mujii88"><strong>@mujii88</strong></a>.<br/>
+Powered by <b>Icarus Verilog · Yosys Open EDA · Docker · Go · Next.js 16 App Router · Monaco Editor</b>
 </sub>
 
 <br/><br/>
