@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 28" width="100%" height="28" fill="none">
+  <defs>
+    <!-- Glow Filter for Silicon Data Packets -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="amberGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComponentTransfer in="blur" result="boost">
+        <feFuncA type="linear" slope="1.8"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="boost"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="traceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.05"/>
+      <stop offset="15%" stop-color="#38bdf8" stop-opacity="0.3"/>
+      <stop offset="35%" stop-color="#f59e0b" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#22c55e" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.7"/>
+      <stop offset="85%" stop-color="#38bdf8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <linearGradient id="packetAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+
+    <linearGradient id="packetCyan" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes flowRight {
+      0% { transform: translateX(0px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(900px); opacity: 0; }
+    }
+
+    @keyframes flowLeft {
+      0% { transform: translateX(900px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(0px); opacity: 0; }
+    }
+
+    @keyframes viaPulseAmber {
+      0%, 100% { r: 2; opacity: 0.4; }
+      50% { r: 3.2; opacity: 1; filter: drop-shadow(0 0 3px #f59e0b); }
+    }
+
+    @keyframes viaPulseCyan {
+      0%, 100% { r: 2; opacity: 0.4; }
+      50% { r: 3.2; opacity: 1; filter: drop-shadow(0 0 3px #38bdf8); }
+    }
+
+    @keyframes centerNode {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .pkt-amber {
+      animation: flowRight 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .pkt-cyan {
+      animation: flowLeft 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation-delay: 1.6s;
+    }
+
+    .via-a { animation: viaPulseAmber 2.4s ease-in-out infinite; }
+    .via-b { animation: viaPulseCyan 2.8s ease-in-out infinite; animation-delay: 0.6s; }
+    .via-c { animation: viaPulseAmber 2.2s ease-in-out infinite; animation-delay: 1.1s; }
+    .via-d { animation: viaPulseCyan 2.6s ease-in-out infinite; animation-delay: 1.7s; }
+
+    .center-diamond {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: centerNode 2s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Background Base Track -->
+  <line x1="10" y1="14" x2="890" y2="14" stroke="#161922" stroke-width="2"/>
+  <line x1="40" y1="14" x2="860" y2="14" stroke="url(#traceGrad)" stroke-width="1.2"/>
+
+  <!-- Secondary Bus Routing Steppes -->
+  <path d="M 120 14 L 132 8 L 220 8 L 232 14" stroke="#222838" stroke-width="1" fill="none"/>
+  <path d="M 680 14 L 692 20 L 780 20 L 792 14" stroke="#222838" stroke-width="1" fill="none"/>
+  <path d="M 330 14 L 340 20 L 410 20 L 420 14" stroke="#222838" stroke-width="1" fill="none"/>
+  <path d="M 480 14 L 490 8 L 560 8 L 570 14" stroke="#222838" stroke-width="1" fill="none"/>
+
+  <!-- Vias (Circuit Nodes) -->
+  <circle cx="126" cy="11" r="2.2" fill="#f59e0b" class="via-a"/>
+  <circle cx="226" cy="11" r="2.2" fill="#38bdf8" class="via-b"/>
+  <circle cx="335" cy="17" r="2.2" fill="#38bdf8" class="via-b"/>
+  <circle cx="415" cy="17" r="2.2" fill="#22c55e" class="via-c"/>
+  <circle cx="485" cy="11" r="2.2" fill="#22c55e" class="via-c"/>
+  <circle cx="565" cy="11" r="2.2" fill="#38bdf8" class="via-d"/>
+  <circle cx="686" cy="17" r="2.2" fill="#f59e0b" class="via-a"/>
+  <circle cx="786" cy="17" r="2.2" fill="#38bdf8" class="via-d"/>
+
+  <!-- Center Silicon Chip Core Motif -->
+  <g class="center-diamond" filter="url(#glow)">
+    <rect x="444" y="8" width="12" height="12" rx="2" fill="#0d111a" stroke="#22c55e" stroke-width="1" transform="rotate(45 450 14)"/>
+    <circle cx="450" cy="14" r="2" fill="#4ade80"/>
+  </g>
+
+  <!-- Left Bus Pad -->
+  <rect x="20" y="11" width="6" height="6" rx="1" fill="#1e2538" stroke="#38bdf8" stroke-width="0.8"/>
+  <circle cx="23" cy="14" r="1.5" fill="#38bdf8" opacity="0.8"/>
+
+  <!-- Right Bus Pad -->
+  <rect x="874" y="11" width="6" height="6" rx="1" fill="#1e2538" stroke="#f59e0b" stroke-width="0.8"/>
+  <circle cx="877" cy="14" r="1.5" fill="#f59e0b" opacity="0.8"/>
+
+  <!-- Fast Traveling Electron Signal Packets -->
+  <g class="pkt-amber">
+    <ellipse cx="0" cy="14" rx="28" ry="1.8" fill="url(#packetAmber)" filter="url(#amberGlow)"/>
+    <circle cx="26" cy="14" r="2" fill="#ffffff" filter="url(#glow)"/>
+  </g>
+
+  <g class="pkt-cyan">
+    <ellipse cx="0" cy="14" rx="24" ry="1.8" fill="url(#packetCyan)" filter="url(#glow)"/>
+    <circle cx="-22" cy="14" r="1.8" fill="#ffffff"/>
+  </g>
+</svg>

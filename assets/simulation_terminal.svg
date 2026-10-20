@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0e1017"/>
+      <stop offset="100%" stop-color="#090a0f"/>
+    </linearGradient>
+
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#141724"/>
+      <stop offset="50%" stop-color="#181c2b"/>
+      <stop offset="100%" stop-color="#141724"/>
+    </linearGradient>
+
+    <linearGradient id="pbarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+
+    <linearGradient id="verdictGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#092618"/>
+      <stop offset="50%" stop-color="#0d3321"/>
+      <stop offset="100%" stop-color="#092618"/>
+    </linearGradient>
+
+    <filter id="neonGreen" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+
+    /* Timeline Keyframes (12s total duration) */
+    @keyframes cursorPulse {
+      0%, 45% { opacity: 1; }
+      50%, 95% { opacity: 0; }
+    }
+
+    @keyframes typingCmd {
+      0% { opacity: 0; }
+      3%, 94% { opacity: 1; }
+      97%, 100% { opacity: 0; }
+    }
+
+    @keyframes step1Fade {
+      0%, 10% { opacity: 0; transform: translateY(4px); }
+      14%, 93% { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; }
+    }
+
+    @keyframes step2Fade {
+      0%, 26% { opacity: 0; transform: translateY(4px); }
+      30%, 93% { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; }
+    }
+
+    @keyframes progressBarAnim {
+      0%, 30% { width: 0px; }
+      52%, 93% { width: 310px; }
+      97%, 100% { width: 0px; }
+    }
+
+    @keyframes step3Fade {
+      0%, 54% { opacity: 0; transform: translateY(4px); }
+      58%, 93% { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; }
+    }
+
+    @keyframes verdictFade {
+      0%, 74% { opacity: 0; transform: translateY(6px); }
+      78%, 93% { opacity: 1; transform: translateY(0); }
+      97%, 100% { opacity: 0; }
+    }
+
+    @keyframes verdictPulse {
+      0%, 100% { stroke: #16a34a; filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.4)); }
+      50% { stroke: #4ade80; filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.7)); }
+    }
+
+    @keyframes statusDotBlink {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; filter: drop-shadow(0 0 4px #22c55e); }
+    }
+
+    .cursor { animation: cursorPulse 0.9s infinite; }
+    .cmd-line { animation: typingCmd 12s infinite; }
+    .stage-1 { animation: step1Fade 12s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .stage-2 { animation: step2Fade 12s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .progress-bar { animation: progressBarAnim 12s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .stage-3 { animation: step3Fade 12s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .stage-verdict {
+      animation: verdictFade 12s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .verdict-box {
+      animation: verdictPulse 2.5s ease-in-out infinite;
+    }
+    .live-dot {
+      animation: statusDotBlink 1.8s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Terminal Window Outer Frame -->
+  <rect width="920" height="430" rx="10" fill="url(#termBg)" stroke="#1e2230" stroke-width="1.2"/>
+
+  <!-- Terminal Header / Titlebar -->
+  <path d="M 0 10 Q 0 0 10 0 L 910 0 Q 920 0 920 10 L 920 34 L 0 34 Z" fill="url(#headerGrad)"/>
+  <line x1="0" y1="34" x2="920" y2="34" stroke="#222634" stroke-width="1"/>
+
+  <!-- macOS Window Controls -->
+  <g transform="translate(18, 12)">
+    <circle cx="0" cy="5" r="5" fill="#ef4444" opacity="0.9"/>
+    <circle cx="16" cy="5" r="5" fill="#f59e0b" opacity="0.9"/>
+    <circle cx="32" cy="5" r="5" fill="#22c55e" opacity="0.9"/>
+  </g>
+
+  <!-- Terminal Title & RAM Sandbox Tag -->
+  <text x="460" y="21" class="mono" font-size="11" fill="#94a3b8" text-anchor="middle" font-weight="500">
+    leetvari-sandbox · bash 80x24 · RAM /dev/shm · PID: 48921
+  </text>
+  <g transform="translate(814, 12)">
+    <rect width="92" height="18" rx="4" fill="#0d1f14" stroke="#1b4d2e" stroke-width="0.8"/>
+    <circle cx="10" cy="9" r="3" fill="#22c55e" class="live-dot"/>
+    <text x="20" y="12.5" class="mono" font-size="9" fill="#4ade80" font-weight="600">IN-RAM 18ms</text>
+  </g>
+
+  <!-- ==================== TERMINAL CONTENT ==================== -->
+
+  <!-- Command Line Prompt -->
+  <g class="cmd-line" transform="translate(24, 62)">
+    <text class="mono" font-size="12.5" font-weight="600">
+      <tspan fill="#38bdf8">leetvari-runner@sandbox</tspan><tspan fill="#64748b">:</tspan><tspan fill="#a855f7">/dev/shm</tspan><tspan fill="#f1f5f9">$ </tspan>
+      <tspan fill="#facc15" font-weight="600">leetvari test</tspan>
+      <tspan fill="#e2e8f0"> --problem 08-riscv-alu --track "RISC-V Architecture"</tspan>
+    </text>
+    <rect x="735" y="-12" width="7" height="15" fill="#38bdf8" class="cursor"/>
+  </g>
+
+  <!-- Stage 1: Elaboration -->
+  <g class="stage-1" transform="translate(24, 98)">
+    <rect width="872" height="48" rx="6" fill="#11131c" stroke="#1f2434" stroke-width="0.8"/>
+    <text x="14" y="20" class="mono" font-size="11" font-weight="600" fill="#38bdf8">[0.002s] ⚙️  STAGE 1 · AST Elaboration &amp; Formal Linting</text>
+    <text x="858" y="20" class="mono" font-size="10" fill="#22c55e" text-anchor="end" font-weight="600">iverilog -Wall ✓</text>
+    <text x="14" y="38" class="mono" font-size="10" fill="#94a3b8">
+      ✓ Hierarchy resolved: <tspan fill="#e2e8f0" font-weight="500">module alu_32bit (top)</tspan> &#183;
+      Syntax: <tspan fill="#4ade80">Verilog-2005 compliant</tspan> (0 errors, 0 warnings)
+    </text>
+  </g>
+
+  <!-- Stage 2: In-RAM Simulation & Vector Progress -->
+  <g class="stage-2" transform="translate(24, 158)">
+    <rect width="872" height="106" rx="6" fill="#10131a" stroke="#1e2536" stroke-width="0.8"/>
+    <text x="14" y="20" class="mono" font-size="11" font-weight="600" fill="#f59e0b">[0.009s] 🧪  STAGE 2 · RAM-Backed Testbench Simulation Sandbox (/dev/shm)</text>
+    <text x="858" y="20" class="mono" font-size="10" fill="#f59e0b" text-anchor="end" font-weight="600">vvp RAM sandbox</text>
+
+    <!-- Vector Summary Lines -->
+    <g class="mono" font-size="10" fill="#94a3b8" transform="translate(14, 40)">
+      <text x="0" y="0">✓ Vectors [000..063] : <tspan fill="#e2e8f0">Arithmetic (ADD, SUB, SLT, SLTU)</tspan> <tspan fill="#22c55e" font-weight="600">→ PASS (64/64)</tspan></text>
+      <text x="440" y="0">✓ Vectors [064..127] : <tspan fill="#e2e8f0">Barrel Shifter (SLL, SRL, SRA)</tspan> <tspan fill="#22c55e" font-weight="600">→ PASS (64/64)</tspan></text>
+      <text x="0" y="19">✓ Vectors [128..191] : <tspan fill="#e2e8f0">Logic Bitwise (AND, OR, XOR, NOR)</tspan> <tspan fill="#22c55e" font-weight="600">→ PASS (64/64)</tspan></text>
+      <text x="440" y="19">✓ Vectors [192..255] : <tspan fill="#e2e8f0">Corner Cases &amp; Sign Extensions</tspan> <tspan fill="#22c55e" font-weight="600">→ PASS (64/64)</tspan></text>
+    </g>
+
+    <!-- Progress Bar Track -->
+    <g transform="translate(14, 78)">
+      <rect width="310" height="14" rx="4" fill="#181c28"/>
+      <rect class="progress-bar" height="14" rx="4" fill="url(#pbarGrad)"/>
+      <text x="325" y="11" class="mono" font-size="9.5" fill="#4ade80" font-weight="600">
+        256/256 Hidden Vectors Verified · LEETVARI_PASS
+      </text>
+    </g>
+  </g>
+
+  <!-- Stage 3: Gate Netlist Synthesis -->
+  <g class="stage-3" transform="translate(24, 276)">
+    <rect width="872" height="58" rx="6" fill="#11131c" stroke="#1f2434" stroke-width="0.8"/>
+    <text x="14" y="20" class="mono" font-size="11" font-weight="600" fill="#c084fc">[0.016s] 🔬  STAGE 3 · Gate-Level Silicon Netlist Synthesis</text>
+    <text x="858" y="20" class="mono" font-size="10" fill="#c084fc" text-anchor="end" font-weight="600">yosys synth -auto-top</text>
+
+    <!-- Metrics Badges -->
+    <g transform="translate(14, 32)" class="mono" font-size="10">
+      <text x="0" y="12" fill="#94a3b8">🔲 Logic Cells: <tspan fill="#f59e0b" font-weight="600">142 LUT4</tspan></text>
+      <text x="170" y="12" fill="#94a3b8">⏱️  State Registers: <tspan fill="#38bdf8" font-weight="600">0 DFF</tspan> <tspan fill="#64748b">(combinational)</tspan></text>
+      <text x="410" y="12" fill="#94a3b8">🔌 Interconnect Wires: <tspan fill="#c084fc" font-weight="600">318 Nets</tspan></text>
+      <text x="650" y="12" fill="#94a3b8">💾 Synthesized RAM: <tspan fill="#22c55e" font-weight="600">0 Bits</tspan></text>
+    </g>
+  </g>
+
+  <!-- Final Acceptance Banner -->
+  <g class="stage-verdict" transform="translate(24, 346)">
+    <rect class="verdict-box" width="872" height="66" rx="8" fill="url(#verdictGrad)" stroke="#16a34a" stroke-width="1.4"/>
+
+    <g transform="translate(16, 17)">
+      <circle cx="16" cy="16" r="14" fill="#14532d" opacity="0.8"/>
+      <circle cx="16" cy="16" r="11" fill="#16a34a"/>
+      <path d="M 11 16 L 15 20 L 22 13" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <text x="42" y="14" class="sans" font-size="16" font-weight="700" fill="#4ade80" letter-spacing="-0.3">
+        [0.018s] VERIFIED &amp; ACCEPTED
+      </text>
+      <text x="42" y="28" class="mono" font-size="10" fill="#a7f3d0">
+        Grade: 100% · Turnaround: 18.2ms · In-RAM Footprint: 14.1 MB · Zero Vivado Overhead 🚀
+      </text>
+    </g>
+
+    <!-- Right-aligned Quick Tags -->
+    <g transform="translate(680, 24)" class="mono" font-size="10">
+      <rect width="80" height="20" rx="4" fill="#0d281a" stroke="#22c55e" stroke-width="0.8"/>
+      <text x="40" y="14" fill="#4ade80" text-anchor="middle" font-weight="600">256/256 ✓</text>
+
+      <rect x="88" y="0" width="86" height="20" rx="4" fill="#162338" stroke="#38bdf8" stroke-width="0.8"/>
+      <text x="131" y="14" fill="#38bdf8" text-anchor="middle" font-weight="600">18.2ms ⚡</text>
+    </g>
+  </g>
+</svg>

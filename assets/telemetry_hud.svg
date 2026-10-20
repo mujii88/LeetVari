@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 160" width="100%" height="100%">
+  <defs>
+    <!-- Card Gradients -->
+    <linearGradient id="hudCardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#12151f"/>
+      <stop offset="100%" stop-color="#0c0e15"/>
+    </linearGradient>
+
+    <linearGradient id="meterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+
+    @keyframes pulseHeartbeat {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); filter: drop-shadow(0 0 4px #22c55e); }
+    }
+
+    @keyframes sparklineWave {
+      0% { stroke-dashoffset: 200; }
+      50% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -200; }
+    }
+
+    @keyframes fillGauge {
+      0%, 10% { width: 0px; }
+      60%, 90% { width: 170px; }
+      100% { width: 0px; }
+    }
+
+    @keyframes cardBorderPulse {
+      0%, 100% { stroke: #23283a; }
+      50% { stroke: #3b425b; }
+    }
+
+    .heartbeat {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseHeartbeat 1.8s ease-in-out infinite;
+    }
+
+    .sparkline {
+      stroke-dasharray: 80 20;
+      animation: sparklineWave 3.6s linear infinite;
+    }
+
+    .gauge-fill {
+      animation: fillGauge 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .hud-card {
+      animation: cardBorderPulse 4s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- ==================== 4 METRIC TILES ==================== -->
+
+  <!-- Tile 1: Latency -->
+  <g transform="translate(10, 10)">
+    <rect class="hud-card" width="212" height="106" rx="8" fill="url(#hudCardBg)" stroke="#23283a" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="4" rx="2" fill="#38bdf8"/>
+
+    <g transform="translate(16, 26)">
+      <text class="sans" font-size="28" font-weight="800" fill="#f8fafc">~18 ms</text>
+      <text y="24" class="sans" font-size="11" font-weight="600" fill="#94a3b8">Verdict Latency</text>
+      <text y="40" class="mono" font-size="9" fill="#64748b">In-RAM /dev/shm execution</text>
+
+      <!-- Sparkline Wave -->
+      <path d="M 0 54 Q 25 46 50 56 T 100 52 T 150 54 T 180 50" fill="none" stroke="#38bdf8" stroke-width="1.6" class="sparkline"/>
+    </g>
+  </g>
+
+  <!-- Tile 2: Curriculum -->
+  <g transform="translate(236, 10)">
+    <rect class="hud-card" width="212" height="106" rx="8" fill="url(#hudCardBg)" stroke="#23283a" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="4" rx="2" fill="#f59e0b"/>
+
+    <g transform="translate(16, 26)">
+      <text class="sans" font-size="28" font-weight="800" fill="#f8fafc">100+</text>
+      <text y="24" class="sans" font-size="11" font-weight="600" fill="#94a3b8">Curated Circuits</text>
+      <text y="40" class="mono" font-size="9" fill="#64748b">100 custom SVG schematics</text>
+
+      <!-- Chips row -->
+      <g transform="translate(0, 48)" class="mono" font-size="8.5">
+        <rect width="52" height="16" rx="3" fill="#1b1712" stroke="#4a3717" stroke-width="0.8"/>
+        <text x="26" y="11.5" fill="#f59e0b" text-anchor="middle">RISC-V</text>
+
+        <rect x="58" width="46" height="16" rx="3" fill="#17121e" stroke="#452758" stroke-width="0.8"/>
+        <text x="81" y="11.5" fill="#c084fc" text-anchor="middle">AXI-4</text>
+
+        <rect x="110" width="68" height="16" rx="3" fill="#11191e" stroke="#234658" stroke-width="0.8"/>
+        <text x="144" y="11.5" fill="#38bdf8" text-anchor="middle">Systolic</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Tile 3: Vectors -->
+  <g transform="translate(462, 10)">
+    <rect class="hud-card" width="212" height="106" rx="8" fill="url(#hudCardBg)" stroke="#23283a" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="4" rx="2" fill="#22c55e"/>
+
+    <g transform="translate(16, 26)">
+      <text class="sans" font-size="28" font-weight="800" fill="#f8fafc">256 / 256</text>
+      <text y="24" class="sans" font-size="11" font-weight="600" fill="#94a3b8">Exhaustive Vectors</text>
+      <text y="40" class="mono" font-size="9" fill="#64748b">100% testbench coverage</text>
+
+      <!-- Animated Progress Gauge -->
+      <g transform="translate(0, 50)">
+        <rect width="180" height="8" rx="4" fill="#1a1e2b"/>
+        <rect class="gauge-fill" height="8" rx="4" fill="url(#meterGrad)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Tile 4: Zero EDA -->
+  <g transform="translate(688, 10)">
+    <rect class="hud-card" width="212" height="106" rx="8" fill="url(#hudCardBg)" stroke="#23283a" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="4" rx="2" fill="#c084fc"/>
+
+    <g transform="translate(16, 26)">
+      <text class="sans" font-size="28" font-weight="800" fill="#f8fafc">0 MB</text>
+      <text y="24" class="sans" font-size="11" font-weight="600" fill="#94a3b8">Local EDA Footprint</text>
+      <text y="40" class="mono" font-size="9" fill="#64748b">Zero Vivado / Zero Quartus</text>
+
+      <g transform="translate(0, 48)" class="mono" font-size="8.5">
+        <rect width="180" height="16" rx="3" fill="#1c1626" stroke="#4a2566" stroke-width="0.8"/>
+        <circle cx="10" cy="8" r="3" fill="#c084fc" class="heartbeat"/>
+        <text x="20" y="11.5" fill="#e9d5ff">100% Browser-Native</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== WORKER FLEET STATUS BAR ==================== -->
+  <g transform="translate(10, 126)">
+    <rect width="900" height="26" rx="5" fill="#0d0f17" stroke="#1d2232" stroke-width="1"/>
+
+    <!-- Left Label -->
+    <text x="14" y="17" class="mono" font-size="9" fill="#64748b" font-weight="600">IN-RAM SANDBOX FLEET:</text>
+
+    <!-- Worker 1 -->
+    <g transform="translate(160, 13)">
+      <circle cx="0" cy="0" r="3.5" fill="#22c55e" class="heartbeat"/>
+      <text x="8" y="3.5" class="mono" font-size="9" fill="#4ade80" font-weight="500">worker-1: RUNNING (/dev/shm)</text>
+    </g>
+
+    <!-- Worker 2 -->
+    <g transform="translate(390, 13)">
+      <circle cx="0" cy="0" r="3.5" fill="#22c55e" class="heartbeat"/>
+      <text x="8" y="3.5" class="mono" font-size="9" fill="#4ade80" font-weight="500">worker-2: RUNNING (/dev/shm)</text>
+    </g>
+
+    <!-- Worker 3 -->
+    <g transform="translate(620, 13)">
+      <circle cx="0" cy="0" r="3.5" fill="#38bdf8" class="heartbeat"/>
+      <text x="8" y="3.5" class="mono" font-size="9" fill="#93c5fd" font-weight="500">worker-3: READY (HOT POOL)</text>
+    </g>
+
+    <!-- Right Live Ping -->
+    <text x="886" y="17" class="mono" font-size="9" fill="#22c55e" text-anchor="end" font-weight="600">18.2ms AVG</text>
+  </g>
+</svg>

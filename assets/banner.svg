@@ -48,6 +48,18 @@
       100% { stroke-dashoffset: 0; }
     }
 
+    @keyframes verdictBreathe {
+      0%, 100% { stroke: #166534; }
+      50% { stroke: #22c55e; filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.6)); }
+    }
+
+    @keyframes packetFlowBus {
+      0% { transform: translateX(474px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(512px); opacity: 0; }
+    }
+
     /* Animation Classes */
     .cursor {
       animation: cursorPulse 1s infinite;
@@ -67,6 +79,14 @@
     .bus-conduit {
       stroke-dasharray: 6 8;
       animation: busFlow 1.4s linear infinite;
+    }
+
+    .verdict-glow {
+      animation: verdictBreathe 3s ease-in-out infinite;
+    }
+
+    .bus-pkt {
+      animation: packetFlowBus 1.4s ease-in-out infinite;
     }
 
     /* Syntax Highlighting */
@@ -240,6 +260,10 @@
     <line x1="474" y1="185" x2="512" y2="185" stroke="#222634" stroke-width="2"/>
     <line x1="474" y1="185" x2="512" y2="185" stroke="#f59e0b" stroke-width="1.6" class="bus-conduit"/>
 
+    <g class="bus-pkt">
+      <circle cx="0" cy="185" r="2.5" fill="#f59e0b"/>
+    </g>
+
     <rect x="479" y="172" width="28" height="14" rx="3" fill="#13151d" stroke="#f59e0b" stroke-width="0.8"/>
     <text x="493" y="182" class="mono" font-size="7.5" fill="#f59e0b" text-anchor="middle" font-weight="700">[32]</text>
   </g>
@@ -286,7 +310,7 @@
 
     <!-- Hardware Verdict Card -->
     <g transform="translate(0, 218)">
-      <rect width="424" height="90" rx="8" fill="#0d1814" stroke="#166534" stroke-width="1.2"/>
+      <rect class="verdict-glow" width="424" height="90" rx="8" fill="#0d1814" stroke="#166534" stroke-width="1.2"/>
 
       <!-- Status Indicator -->
       <g transform="translate(18, 22)">

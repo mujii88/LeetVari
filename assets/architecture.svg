@@ -11,6 +11,14 @@
       <stop offset="0%" stop-color="#13151d"/>
       <stop offset="100%" stop-color="#0f1118"/>
     </linearGradient>
+
+    <filter id="neonBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
   <style>
@@ -23,19 +31,53 @@
     }
 
     @keyframes pulseLed {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes packetFlow1 {
+      0% { transform: translateX(200px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(238px); opacity: 0; }
+    }
+
+    @keyframes packetFlow2 {
+      0% { transform: translateX(422px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(460px); opacity: 0; }
+    }
+
+    @keyframes packetFlow3 {
+      0% { transform: translateX(714px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(752px); opacity: 0; }
+    }
+
+    @keyframes verdictGlow {
+      0%, 100% { stroke: #166534; filter: drop-shadow(0 0 2px rgba(34,197,94,0.3)); }
+      50% { stroke: #22c55e; filter: drop-shadow(0 0 8px rgba(34,197,94,0.6)); }
     }
 
     .conduit-flow {
       stroke-dasharray: 6 8;
-      animation: conduitFlow 1.4s linear infinite;
+      animation: conduitFlow 1.2s linear infinite;
     }
 
     .pulse-dot {
       transform-box: fill-box;
       transform-origin: center;
-      animation: pulseLed 2.2s ease-in-out infinite;
+      animation: pulseLed 1.8s ease-in-out infinite;
+    }
+
+    .pkt-1 { animation: packetFlow1 1.4s ease-in-out infinite; }
+    .pkt-2 { animation: packetFlow2 1.4s ease-in-out infinite; animation-delay: 0.45s; }
+    .pkt-3 { animation: packetFlow3 1.4s ease-in-out infinite; animation-delay: 0.9s; }
+
+    .verdict-card {
+      animation: verdictGlow 3s ease-in-out infinite;
     }
   </style>
 
@@ -57,11 +99,11 @@
     <rect y="18" width="180" height="8" fill="#141722"/>
     <line x1="0" y1="26" x2="180" y2="26" stroke="#1f2330" stroke-width="1"/>
     
-    <circle cx="14" cy="13" r="3" fill="#60a5fa"/>
+    <circle cx="14" cy="13" r="3" fill="#60a5fa" class="pulse-dot"/>
     <text x="24" y="16" class="sans" font-size="10" font-weight="600" fill="#e4e4e7">Client Interface</text>
 
     <!-- Content -->
-    <text x="14" y="48" class="mono" font-size="10.5" font-weight="600" fill="#93c5fd">Next.js 15 App</text>
+    <text x="14" y="48" class="mono" font-size="10.5" font-weight="600" fill="#93c5fd">Next.js 16 App</text>
     <text x="14" y="68" class="mono" font-size="9" fill="#71717a">• Monaco Verilog-2005</text>
     <text x="14" y="85" class="mono" font-size="9" fill="#71717a">• GTKWave Strobe</text>
     <text x="14" y="102" class="mono" font-size="9" fill="#71717a">• 100+ Schematics</text>
@@ -75,6 +117,9 @@
   <!-- Conduit 1: Client -> Go API -->
   <line x1="200" y1="110" x2="238" y2="110" stroke="#222634" stroke-width="2"/>
   <line x1="200" y1="110" x2="238" y2="110" stroke="#60a5fa" stroke-width="1.6" class="conduit-flow"/>
+  <g class="pkt-1">
+    <circle cx="0" cy="110" r="3" fill="#60a5fa" filter="url(#neonBlur)"/>
+  </g>
 
   <!-- ==================== BLOCK 2: GO API GATEWAY ==================== -->
   <g transform="translate(238, 24)">
@@ -99,6 +144,9 @@
   <!-- Conduit 2: Go API -> Sandbox -->
   <line x1="422" y1="110" x2="460" y2="110" stroke="#222634" stroke-width="2"/>
   <line x1="422" y1="110" x2="460" y2="110" stroke="#f59e0b" stroke-width="1.6" class="conduit-flow"/>
+  <g class="pkt-2">
+    <circle cx="0" cy="110" r="3" fill="#f59e0b" filter="url(#neonBlur)"/>
+  </g>
 
   <!-- ==================== BLOCK 3: DOCKER EDA SANDBOX ==================== -->
   <g transform="translate(460, 16)">
@@ -107,14 +155,14 @@
     <rect y="18" width="254" height="8" fill="#151824"/>
     <line x1="0" y1="26" x2="254" y2="26" stroke="#222634" stroke-width="1"/>
 
-    <circle cx="14" cy="13" r="3" fill="#38bdf8"/>
+    <circle cx="14" cy="13" r="3" fill="#38bdf8" class="pulse-dot"/>
     <text x="24" y="16" class="sans" font-size="10" font-weight="600" fill="#93c5fd">Docker Sandbox (RAM /dev/shm)</text>
 
     <!-- 3 Internal Stages -->
     <g transform="translate(10, 36)">
       <!-- 1. iverilog -->
       <rect width="234" height="34" rx="4" fill="#0d0e14" stroke="#1d202c" stroke-width="0.8"/>
-      <circle cx="12" cy="17" r="2.5" fill="#22c55e"/>
+      <circle cx="12" cy="17" r="2.5" fill="#22c55e" class="pulse-dot"/>
       <text x="22" y="16" class="mono" font-size="9.5" font-weight="600" fill="#f4f4f5">1. iverilog</text>
       <text x="224" y="16" class="mono" font-size="8" fill="#22c55e" text-anchor="end">3s limit</text>
       <text x="22" y="27" class="mono" font-size="8" fill="#71717a">AST elaboration &amp; syntax audit</text>
@@ -123,7 +171,7 @@
     <g transform="translate(10, 75)">
       <!-- 2. vvp -->
       <rect width="234" height="34" rx="4" fill="#0d0e14" stroke="#1d202c" stroke-width="0.8"/>
-      <circle cx="12" cy="17" r="2.5" fill="#38bdf8"/>
+      <circle cx="12" cy="17" r="2.5" fill="#38bdf8" class="pulse-dot"/>
       <text x="22" y="16" class="mono" font-size="9.5" font-weight="600" fill="#f4f4f5">2. vvp</text>
       <text x="224" y="16" class="mono" font-size="8" fill="#38bdf8" text-anchor="end">5s limit</text>
       <text x="22" y="27" class="mono" font-size="8" fill="#71717a">Hidden test vector suite execution</text>
@@ -132,7 +180,7 @@
     <g transform="translate(10, 114)">
       <!-- 3. yosys -->
       <rect width="234" height="34" rx="4" fill="#0d0e14" stroke="#1d202c" stroke-width="0.8"/>
-      <circle cx="12" cy="17" r="2.5" fill="#f59e0b"/>
+      <circle cx="12" cy="17" r="2.5" fill="#f59e0b" class="pulse-dot"/>
       <text x="22" y="16" class="mono" font-size="9.5" font-weight="600" fill="#f4f4f5">3. yosys</text>
       <text x="224" y="16" class="mono" font-size="8" fill="#f59e0b" text-anchor="end">5s limit</text>
       <text x="22" y="27" class="mono" font-size="8" fill="#71717a">RTL to gate mapping &amp; netlist stats</text>
@@ -146,15 +194,18 @@
   <!-- Conduit 3: Sandbox -> Verdict -->
   <line x1="714" y1="110" x2="752" y2="110" stroke="#222634" stroke-width="2"/>
   <line x1="714" y1="110" x2="752" y2="110" stroke="#22c55e" stroke-width="1.6" class="conduit-flow"/>
+  <g class="pkt-3">
+    <circle cx="0" cy="110" r="3" fill="#22c55e" filter="url(#neonBlur)"/>
+  </g>
 
   <!-- ==================== BLOCK 4: HARDWARE VERDICT ==================== -->
   <g transform="translate(752, 24)">
-    <rect width="148" height="172" rx="6" fill="#0c1511" stroke="#166534" stroke-width="1"/>
+    <rect class="verdict-card" width="148" height="172" rx="6" fill="#0c1511" stroke="#166534" stroke-width="1.2"/>
     <rect width="148" height="26" rx="6" fill="#0f2119"/>
     <rect y="18" width="148" height="8" fill="#0f2119"/>
     <line x1="0" y1="26" x2="148" y2="26" stroke="#166534" stroke-width="1"/>
 
-    <circle cx="14" cy="13" r="3" fill="#22c55e"/>
+    <circle cx="14" cy="13" r="3" fill="#22c55e" class="pulse-dot"/>
     <text x="24" y="16" class="sans" font-size="10" font-weight="600" fill="#4ade80">Silicon Verdict</text>
 
     <!-- Checkmark Circle -->

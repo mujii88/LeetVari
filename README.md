@@ -54,14 +54,18 @@
   <br/>
 </div>
 
----
+<p align="center">
+  <img src="assets/circuit_divider.svg" alt="Silicon Circuit Bus Divider" width="100%"/>
+</p>
 
 > [!IMPORTANT]
 > **LeetVari** is the open-source **"LeetCode for Hardware Engineers"**. Write Verilog in your browser, simulate against 256 hidden test vectors in shared RAM, and inspect real silicon gate counts in under 20 milliseconds.
 >
 > **Zero Vivado. Zero Quartus. Zero license daemons. 100% browser-native.**
 
----
+<p align="center">
+  <img src="assets/circuit_divider.svg" alt="Silicon Circuit Bus Divider" width="100%"/>
+</p>
 
 <a id="why-leetvari"></a>
 ## ⚡ The Paradigm Shift: Commercial EDA vs. LeetVari
@@ -129,8 +133,20 @@ Hardware engineers, students, and interview candidates have been marooned in the
 <br/>
 
 <div align="center">
+  <img src="assets/waveform_animated.svg" alt="GTKWave Timing Strobe Analyzer" width="96%"/>
+  <br/>
+  <sub><b>Live Hardware Timing Strobe</b> · 100 MHz clock strobe · GTKWave digital bus analyzer · Automated assertion checking · Sub-nanosecond resolution</sub>
+</div>
+
+<br/>
+
+<div align="center">
 
 ### 📊 The Numbers That Define LeetVari
+
+<img src="assets/telemetry_hud.svg" alt="LeetVari Silicon Telemetry HUD" width="96%"/>
+
+<br/><br/>
 
 <table>
 <tr>
@@ -211,12 +227,24 @@ Every challenge features an engineering schematic diagram in `frontend/public/di
 </tr>
 </table>
 
----
+<p align="center">
+  <img src="assets/circuit_divider.svg" alt="Silicon Circuit Bus Divider" width="100%"/>
+</p>
 
 <a id="simulation-preview"></a>
 ## 💻 Inside the Verification Pipeline
 
 When you submit Verilog to LeetVari, the execution engine launches a coordinated 3-stage validation sequence in memory:
+
+<div align="center">
+  <img src="assets/simulation_terminal.svg" alt="LeetVari Automated Verification Engine Replay" width="96%"/>
+</div>
+
+<br/>
+
+<details>
+<summary><b>📄 View Full Terminal Log Output (Click to expand)</b></summary>
+<br/>
 
 ```bash
 $ leetvari test --problem 08-riscv-alu --track "RISC-V Architecture"
@@ -241,7 +269,11 @@ $ leetvari test --problem 08-riscv-alu --track "RISC-V Architecture"
 [0.018s] ✅ VERIFIED & ACCEPTED — Grade: 100% · Latency: 18.2ms · Memory: 14.1 MB 🚀
 ```
 
----
+</details>
+
+<p align="center">
+  <img src="assets/circuit_divider.svg" alt="Silicon Circuit Bus Divider" width="100%"/>
+</p>
 
 <a id="architecture"></a>
 ## 🏗️ Execution Architecture
@@ -583,7 +615,9 @@ Your testbench will run thousands of times for engineers around the world.
 | **v2.0** | **AI Hardware Debug Companion** | 💡 Planned | Context-aware hints and timing closure guidance without code spoilers |
 | **v2.0** | **VHDL-2008 & Chisel Support** | 💡 Planned | Multi-language hardware description synthesis |
 
----
+<p align="center">
+  <img src="assets/circuit_divider.svg" alt="Silicon Circuit Bus Divider" width="100%"/>
+</p>
 
 <a id="star"></a>
 <div align="center">
