@@ -670,7 +670,7 @@ If LeetVari helps you prepare for hardware interviews, saves you EDA setup frict
 
 <sub>
 Distributed under the <strong><a href="LICENSE">MIT License</a></strong>.<br/>
-Crafted with ❤️ for hardware engineers, FPGA architects, and digital designers by <a href="https://github.com/mujii88"><strong>@mujii88</strong></a>.<br/>
+Crafted by <a href="https://github.com/mujii88"><strong>@mujii88</strong></a>.<br/>
 Powered by <b>Icarus Verilog · Yosys Open EDA · Docker · Go · Next.js 16 App Router · Monaco Editor</b>
 </sub>
 
