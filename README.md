@@ -506,7 +506,18 @@ git clone https://github.com/mujii88/LeetVari.git
 cd LeetVari
 ```
 
-### 2. Launch In-RAM Sandbox Containers
+### 2. Create the Database
+Create a PostgreSQL database, load the schema, and load the sample problems:
+```bash
+createdb leetvari
+export DATABASE_URL="postgres://postgres:password@localhost:5432/leetvari?sslmode=disable"
+psql "$DATABASE_URL" -f backend/db/schema.sql        # users, problems, user_problem_solved
+psql "$DATABASE_URL" -f backend/db/sample_seed.sql   # 3 public problems: AND Gate, Full Adder, 2-Flop Synchronizer
+```
+
+The full 100-problem curriculum and its hidden testbenches live only in the hosted database at [leetvari.vercel.app](https://leetvari.vercel.app). They are not in this repo, so a local install starts with the three sample problems. Use the same `DATABASE_URL` in `backend/.env` (see *Environment Configuration* below).
+
+### 3. Launch In-RAM Sandbox Containers
 Build the debian-based Verilog/Yosys sandbox image and launch 3 isolated execution workers:
 ```bash
 cd backend
@@ -525,14 +536,14 @@ docker run -d --name leetvari-worker-1 --restart unless-stopped --init \
 
 Nothing from the host is mounted. The backend streams each job into its own `/sandbox/<job_id>` directory, runs every tool under `timeout -s KILL` inside the container, and deletes the directory when the job ends.
 
-### 3. Start the Go Engine
+### 4. Start the Go Engine
 ```bash
 # Still in backend/
 go run main.go
 # 🚀 LeetVari backend running on port 8080 (3 workers ready)
 ```
 
-### 4. Launch the Next.js Frontend
+### 5. Launch the Next.js Frontend
 ```bash
 # In a new terminal window:
 cd LeetVari/frontend
@@ -582,21 +593,35 @@ Specify the module ports, clock domains, reset polarity, and functional requirem
 Export an SVG schematic of the circuit and drop it into `frontend/public/diagrams/<problem_id>.svg`.
 
 ### Step 3 · Author Hidden Testbench
-Write a robust Verilog testbench that prints `LEETVARI_PASS` on success:
+Write a robust Verilog testbench that prints `LEETVARI_PASS` only on success:
 ```verilog
 `timescale 1ns/1ps
 
-module tb_problem();
+module tb;
   reg  clk, reset, din;
   wire dout;
   integer errors = 0;
+  integer cycles;
 
   // Instantiate student unit under test (UUT)
   dut uut (.clk(clk), .reset(reset), .din(din), .dout(dout));
 
+  always #5 clk = ~clk;   // rising edges at 5, 15, 25, ...
+
   initial begin
-    // Apply comprehensive test vectors...
-    #100;
+    clk = 0; reset = 1; din = 0;
+    @(posedge clk); #1 reset = 0;      // change inputs 1 time unit AFTER an edge
+
+    din = 1;
+    @(posedge clk); #1;                // the DUT samples din at this edge...
+    if (dout !== 1'b1) errors = errors + 1;   // ...and you check 1 unit after it
+
+    din = 0;
+    // Never wait forever: bound every wait so a wrong design fails instead of timing out
+    cycles = 0;
+    while (dout !== 1'b0 && cycles < 50) begin @(posedge clk); #1; cycles = cycles + 1; end
+    if (dout !== 1'b0) errors = errors + 1;
+
     if (errors == 0) begin
       $display("LEETVARI_PASS");
     end else begin
@@ -607,8 +632,17 @@ module tb_problem();
 endmodule
 ```
 
+Timing rules. Breaking them makes a correct design pass or fail depending on simulator scheduling:
+- Never change an input in the same time step as the clock edge that samples it. Drive inputs `#1` after `@(posedge clk)`, or on `@(negedge clk)`.
+- Check outputs `#1` after the edge that produces them, not at the edge.
+- Replace `wait (...)` with a loop that checks once per cycle and counts an error after a fixed number of cycles. An unbounded wait hangs until the 5-second limit, and it can miss a 1-cycle pulse.
+- Before submitting, make sure a reference solution gets `LEETVARI_PASS`, the empty starter template does not, and at least one plausible buggy variant fails.
+
 ### Step 4 · Submit Your PR
-Add the problem metadata into the database seed files and submit a pull request!
+1. **Test it locally.** Add your problem to your local database using the same `INSERT` format as [`backend/db/sample_seed.sql`](backend/db/sample_seed.sql), then submit your reference solution and the empty starter through your local LeetVari.
+2. **Open a pull request** with the spec (Markdown description), the starter template and the SVG diagram.
+3. **Keep the testbench out of the PR.** Testbenches for the hosted curriculum are hidden and never committed to this public repo. Say in the PR that your testbench is ready, and the maintainer will arrange how to receive it and add it to the hosted database.
+
 Your testbench will run thousands of times for engineers around the world.
 
 ---
