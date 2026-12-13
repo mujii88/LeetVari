@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Stand-in for the docker CLI in engine tests. Runs `exec` commands on the
+# host with /sandbox mapped to $LV_FAKE_SANDBOX, and logs `restart` calls to
+# $LV_FAKE_LOG. Supports only the flags evaluator.go uses.
+set -u
+root="${LV_FAKE_SANDBOX:?}"
+
+map() {
+	case "$1" in
+	/sandbox) printf '%s' "$root" ;;
+	/sandbox/*) printf '%s/%s' "$root" "${1#/sandbox/}" ;;
+	*) printf '%s' "$1" ;;
+	esac
+}
+
+sub=$1
+shift
+case "$sub" in
+restart)
+	echo "restart $*" >>"${LV_FAKE_LOG:?}"
+	exit 0
+	;;
+exec) ;;
+*)
+	echo "fake-docker: unsupported command $sub" >&2
+	exit 2
+	;;
+esac
+
+workdir=/
+while [ $# -gt 0 ]; do
+	case "$1" in
+	-i) shift ;;
+	-w)
+		workdir=$(map "$2")
+		shift 2
+		;;
+	*) break ;;
+	esac
+done
+shift # worker name
+
+args=()
+for a in "$@"; do args+=("$(map "$a")"); done
+cd "$workdir" || exit 126
+exec "${args[@]}"

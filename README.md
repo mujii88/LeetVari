@@ -34,7 +34,7 @@
     <img src="https://img.shields.io/badge/Go-1.22+-38bdf8?style=flat-square&logo=go&logoColor=white&labelColor=090a0f" alt="Go 1.22"/>
     <img src="https://img.shields.io/badge/Next.js-16_App_Router-ffffff?style=flat-square&logo=next.js&logoColor=black&labelColor=090a0f" alt="Next.js 16"/>
     <img src="https://img.shields.io/badge/Synthesis-Yosys_Open_EDA-f59e0b?style=flat-square&logo=circuitverse&logoColor=white&labelColor=090a0f" alt="Yosys Synthesis"/>
-    <img src="https://img.shields.io/badge/Docker-RAM_Sandbox_%2Fdev%2Fshm-38bdf8?style=flat-square&logo=docker&logoColor=white&labelColor=090a0f" alt="Docker RAM Sandbox"/>
+    <img src="https://img.shields.io/badge/Docker-RAM_Sandbox_tmpfs-38bdf8?style=flat-square&logo=docker&logoColor=white&labelColor=090a0f" alt="Docker RAM Sandbox"/>
     <img src="https://img.shields.io/badge/Verification-~18ms_Turnaround-22c55e?style=flat-square&logoColor=white&labelColor=090a0f" alt="18ms Turnaround"/>
     <img src="https://img.shields.io/badge/PRs-Welcome-c084fc?style=flat-square&logo=github&logoColor=white&labelColor=090a0f" alt="PRs Welcome"/>
   </p>
@@ -49,6 +49,10 @@
     <a href="#problems"><b>📚 100+ Curriculum</b></a> &nbsp;·&nbsp;
     <a href="#quickstart"><b>🚀 Quick Start</b></a> &nbsp;·&nbsp;
     <a href="#contribute"><b>🤝 Contribute</b></a>
+  </p>
+
+  <p>
+    <a href="https://leetvari.vercel.app"><b>🌐 Try it live at leetvari.vercel.app</b></a>
   </p>
 
   <br/>
@@ -189,7 +193,7 @@ Hardware engineers, students, and interview candidates have been marooned in the
 <td width="33%" valign="top">
 
 ### ⚡ Sub-20ms In-RAM Judge
-Every compilation, simulation, and synthesis cycle executes directly inside Linux shared memory (`/dev/shm`). Zero disk I/O bottlenecks guarantees near-instant verdicts.
+Every compilation, simulation, and synthesis cycle runs in a private, RAM-backed tmpfs directory inside a locked-down worker container (no network, 256 MB RAM, 1 CPU, 64 processes). No disk I/O, so verdicts come back almost instantly.
 
 </td>
 <td width="33%" valign="top">
@@ -253,7 +257,7 @@ $ leetvari test --problem 08-riscv-alu --track "RISC-V Architecture"
          ✓ Hierarchy resolved : module alu_32bit (top)
          ✓ Syntax             : Verilog-2005 compliant (0 errors, 0 warnings)
 
-[0.009s] 🧪  Stage 2: RAM-Backed Simulation Sandbox (/dev/shm)
+[0.009s] 🧪  Stage 2: RAM-Backed Simulation Sandbox (tmpfs)
          ✓ Vector [000..063]  : Arithmetic (ADD, SUB, SLT, SLTU)  → PASS
          ✓ Vector [064..127]  : Barrel Shifter (SLL, SRL, SRA)   → PASS
          ✓ Vector [128..191]  : Logic Bitwise (AND, OR, XOR)      → PASS
@@ -303,9 +307,9 @@ Every submission is dispatched asynchronously through **Go buffered worker chann
                          │  ✓ Elaboration clean
                          ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│  Stage 2 · vvp  ──  RAM-backed Simulation Sandbox (/dev/shm)     │
+│  Stage 2 · vvp  ──  RAM-backed Simulation Sandbox (tmpfs)        │
 │  • Executes hidden problem testbench (256+ exhaustive vectors)   │
-│  • Runs in /dev/shm shared memory with strict memory & CPU quotas│
+│  • Private per-job tmpfs dir · no network · 256 MB RAM · 1 CPU   │
 │  • Validates LEETVARI_PASS token                                 │
 │  • Hard cap: 5-second timeout                                    │
 └──────────────────────────────────────────────────────────────────┘
@@ -344,7 +348,7 @@ LeetVari extracts true hardware telemetry on every accepted design:
 - **Execution Latency**: Wall-clock duration to simulate the complete test suite
 - **Vector Coverage**: Exact count of passing vectors (`256/256`)
 - **Assertion Failure Pinpointing**: Pinpoints the exact cycle and vector where output diverged
-- **RAM Footprint**: Memory usage inside the `/dev/shm` sandbox
+- **RAM Footprint**: Memory usage inside the sandbox
 
 </td>
 <td valign="top">
@@ -503,16 +507,23 @@ cd LeetVari
 ```
 
 ### 2. Launch In-RAM Sandbox Containers
-Build the debian-based Verilog/Yosys sandbox image and launch 3 RAM-mounted (`/dev/shm`) execution workers:
+Build the debian-based Verilog/Yosys sandbox image and launch 3 isolated execution workers:
 ```bash
 cd backend
 docker build -t leetvari-sandbox .
-
-# Mount to /dev/shm for ultra-fast in-memory synthesis & simulation
-docker run -d --name leetvari-worker-1 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
-docker run -d --name leetvari-worker-2 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
-docker run -d --name leetvari-worker-3 -v /dev/shm:/dev/shm leetvari-sandbox sleep infinity
+./scripts/start-workers.sh
 ```
+
+Each worker is started like this (see [`backend/scripts/start-workers.sh`](backend/scripts/start-workers.sh)):
+```bash
+docker run -d --name leetvari-worker-1 --restart unless-stopped \
+  --network none --memory=256m --memory-swap=256m --cpus=1.0 --pids-limit=64 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --tmpfs /sandbox:rw,noexec,nosuid,size=256m,mode=1777 \
+  leetvari-sandbox sleep infinity
+```
+
+Nothing from the host is mounted. The backend streams each job into its own `/sandbox/<job_id>` directory, runs every tool under `timeout -s KILL` inside the container, and deletes the directory when the job ends.
 
 ### 3. Start the Go Engine
 ```bash

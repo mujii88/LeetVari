@@ -1,20 +1,73 @@
 package engine
 
 import (
+	"archive/tar"
 	"bytes"
 	"context"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
-	"os"
+	"errors"
+	"fmt"
 	"os/exec"
-	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
-const maxOutputBytes = 64 * 1024 // 64 KB output cap
+// DockerBin is the docker CLI the engine shells out to. Tests point it at a stub.
+var DockerBin = "docker"
+
+const (
+	maxOutputBytes = 64 * 1024 // 64 KB output cap
+
+	// sandboxRoot is a tmpfs mounted inside each worker container
+	// (see backend/scripts/start-workers.sh). Each job gets its own
+	// /sandbox/<job_id> directory, removed when the job finishes.
+	sandboxRoot = "/sandbox"
+
+	// In-container limits, enforced with `timeout -s KILL` so a runaway
+	// process is killed inside the container, not just the docker CLI.
+	compileLimit = 3 * time.Second
+	simLimit     = 5 * time.Second
+	synthLimit   = 5 * time.Second
+
+	// hostGrace is how long past the in-container limit the Go side waits
+	// before giving up on `docker exec` itself and restarting the worker.
+	hostGrace = 3 * time.Second
+
+	// passMarker is what problem testbenches print on success. It is
+	// replaced with a per-job random token before the testbench is run.
+	passMarker = "LEETVARI_PASS"
+
+	// killedExitCode is what `timeout -s KILL` (and the OOM killer) produce.
+	killedExitCode = 128 + 9
+)
 
 var validWorkerName = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
+
+// forbiddenTasks are system tasks a submitted design may not use: file and
+// process access, simulation control and plusarg probing belong to the testbench.
+var forbiddenTasks = []string{
+	"$fopen", "$fclose", "$fread", "$fscanf", "$fgets", "$fgetc", "$ungetc",
+	"$fseek", "$ftell", "$rewind", "$fwrite", "$fdisplay", "$fstrobe", "$fmonitor", "$fflush",
+	"$readmemh", "$readmemb", "$writememh", "$writememb",
+	"$system", "$finish", "$stop",
+	"$value$plusargs", "$test$plusargs",
+}
+
+var forbiddenTaskRe = func() *regexp.Regexp {
+	quoted := make([]string, len(forbiddenTasks))
+	for i, t := range forbiddenTasks {
+		quoted[i] = regexp.QuoteMeta(t)
+	}
+	// A system task name ends where identifier characters end.
+	return regexp.MustCompile(`(` + strings.Join(quoted, "|") + `)(?:[^A-Za-z0-9_$]|$)`)
+}()
+
+var includeRe = regexp.MustCompile("`\\s*include\\b")
 
 type Result struct {
 	Status  string `json:"status"`
@@ -47,48 +100,301 @@ type YosysJSON struct {
 	} `json:"design"`
 }
 
-// Elaborate runs iverilog with the -t null target to perform full elaboration
-// (parsing + syntax checking + semantic analysis) without generating simulation output.
-// This is used by the /run endpoint to quickly check if the code is valid.
-func Elaborate(code string, workerName string) Result {
-	tempDir, err := os.MkdirTemp("/dev/shm", "leetvari_elab_*")
-	if err != nil {
-		return Result{Status: "Internal Error", Error: "Failed to create the temporary directory", Output: "null"}
+// ── job workspace ─────────────────────────────────────────────────────────
+
+// job is one submission's private directory inside a worker's tmpfs.
+type job struct {
+	worker string
+	id     string
+}
+
+func (j job) dir() string { return sandboxRoot + "/" + j.id }
+
+// execResult is the outcome of one `docker exec`.
+type execResult struct {
+	stdout   string
+	stderr   string
+	exitCode int
+	elapsed  time.Duration
+	hostKill bool // the Go-side backstop fired: docker exec itself hung
+}
+
+func randomHex(nBytes int) (string, error) {
+	b := make([]byte, nBytes)
+	if _, err := rand.Read(b); err != nil {
+		return "", err
 	}
-	defer os.RemoveAll(tempDir)
+	return hex.EncodeToString(b), nil
+}
 
-	codepath := filepath.Join(tempDir, "code.v")
+// newJob uploads files into a fresh /sandbox/<job_id> on the worker.
+func newJob(worker string, files map[string]string) (job, error) {
+	if !validWorkerName.MatchString(worker) {
+		return job{}, errors.New("invalid worker name")
+	}
+	id, err := randomHex(16)
+	if err != nil {
+		return job{}, err
+	}
+	j := job{worker: worker, id: id}
 
-	if err := os.WriteFile(codepath, []byte(code), 0644); err != nil {
-		return Result{
-			Status: "Error in writing the code to temp file",
-			Error:  err.Error(),
+	archive, err := buildJobTar(id, files)
+	if err != nil {
+		return job{}, err
+	}
+	// tar is extracted by the container's own unprivileged user, straight into its tmpfs.
+	res := dockerExec(worker, sandboxRoot, archive, 5*time.Second, "tar", "-x", "-f", "-", "-C", sandboxRoot)
+	if res.exitCode != 0 {
+		j.cleanup()
+		return job{}, fmt.Errorf("upload to worker failed: %s", strings.TrimSpace(res.stderr))
+	}
+	return j, nil
+}
+
+// cleanup removes the job directory. Safe to call from defer.
+func (j job) cleanup() {
+	dockerExec(j.worker, sandboxRoot, nil, 5*time.Second, "rm", "-rf", "--", j.dir())
+}
+
+// run executes argv inside the job directory under `timeout -s KILL limit`.
+func (j job) run(limit time.Duration, argv ...string) execResult {
+	secs := strconv.FormatFloat(limit.Seconds(), 'f', -1, 64)
+	full := append([]string{"timeout", "-s", "KILL", secs}, argv...)
+	res := dockerExec(j.worker, j.dir(), nil, limit+hostGrace, full...)
+	if res.hostKill {
+		// The in-container timeout should always fire first. If docker exec
+		// itself hung, restart the worker: that kills everything in it and
+		// wipes its tmpfs.
+		restartWorker(j.worker)
+	}
+	return res
+}
+
+// timedOut reports whether the command was killed for running past limit.
+func (r execResult) timedOut(limit time.Duration) bool {
+	return r.hostKill || (r.exitCode == killedExitCode && r.elapsed >= limit)
+}
+
+// killed reports a SIGKILL; before the time limit that means the OOM killer.
+func (r execResult) killed() bool {
+	return r.exitCode == killedExitCode
+}
+
+func dockerExec(worker, workdir string, stdin []byte, deadline time.Duration, argv ...string) execResult {
+	ctx, cancel := context.WithTimeout(context.Background(), deadline)
+	defer cancel()
+
+	args := []string{"exec"}
+	if stdin != nil {
+		args = append(args, "-i")
+	}
+	args = append(args, "-w", workdir, worker)
+	args = append(args, argv...)
+
+	cmd := exec.CommandContext(ctx, DockerBin, args...)
+	if stdin != nil {
+		cmd.Stdin = bytes.NewReader(stdin)
+	}
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &limitedWriter{buf: &stdout, limit: maxOutputBytes}
+	cmd.Stderr = &limitedWriter{buf: &stderr, limit: maxOutputBytes}
+
+	start := time.Now()
+	err := cmd.Run()
+	res := execResult{stdout: stdout.String(), stderr: stderr.String(), elapsed: time.Since(start)}
+
+	var exitErr *exec.ExitError
+	switch {
+	case ctx.Err() == context.DeadlineExceeded:
+		res.hostKill = true
+		res.exitCode = -1
+	case errors.As(err, &exitErr):
+		res.exitCode = exitErr.ExitCode()
+		// `timeout -s KILL` signals its whole process group, itself included.
+		// Report death by signal as 128+signal, as a shell (and docker) does.
+		if ws, ok := exitErr.Sys().(syscall.WaitStatus); ok && ws.Signaled() {
+			res.exitCode = 128 + int(ws.Signal())
 		}
+	case err != nil:
+		res.exitCode = -1
+		res.stderr += err.Error()
+	}
+	return res
+}
+
+func restartWorker(worker string) {
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	_ = exec.CommandContext(ctx, DockerBin, "restart", "-t", "0", worker).Run()
+}
+
+func buildJobTar(id string, files map[string]string) ([]byte, error) {
+	var buf bytes.Buffer
+	tw := tar.NewWriter(&buf)
+	now := time.Now()
+	if err := tw.WriteHeader(&tar.Header{Name: id + "/", Typeflag: tar.TypeDir, Mode: 0o700, ModTime: now}); err != nil {
+		return nil, err
+	}
+	for name, content := range files {
+		hdr := &tar.Header{Name: id + "/" + name, Typeflag: tar.TypeReg, Mode: 0o600, Size: int64(len(content)), ModTime: now}
+		if err := tw.WriteHeader(hdr); err != nil {
+			return nil, err
+		}
+		if _, err := tw.Write([]byte(content)); err != nil {
+			return nil, err
+		}
+	}
+	if err := tw.Close(); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+// ── anti-cheat ────────────────────────────────────────────────────────────
+
+func newPassToken() (string, error) {
+	h, err := randomHex(16)
+	if err != nil {
+		return "", err
+	}
+	return "LV_PASS_" + h, nil
+}
+
+// injectPassToken swaps the testbench's pass marker for this job's token, so
+// a design that prints the well-known marker itself cannot fake a pass.
+func injectPassToken(testbench, token string) (string, error) {
+	if !strings.Contains(testbench, passMarker) {
+		return "", errors.New("testbench does not print " + passMarker)
+	}
+	return strings.ReplaceAll(testbench, passMarker, token), nil
+}
+
+// stripCommentsAndStrings blanks out comments and string literal contents so
+// that mentions of a system task in either don't count as uses.
+func stripCommentsAndStrings(src string) string {
+	var out strings.Builder
+	out.Grow(len(src))
+	const (
+		normal = iota
+		lineComment
+		blockComment
+		str
+	)
+	state := normal
+	for i := 0; i < len(src); i++ {
+		c := src[i]
+		var next byte
+		if i+1 < len(src) {
+			next = src[i+1]
+		}
+		switch state {
+		case normal:
+			switch {
+			case c == '/' && next == '/':
+				state = lineComment
+				i++
+			case c == '/' && next == '*':
+				state = blockComment
+				i++
+				out.WriteByte(' ')
+			case c == '"':
+				state = str
+				out.WriteByte('"')
+			default:
+				out.WriteByte(c)
+			}
+		case lineComment:
+			if c == '\n' {
+				state = normal
+				out.WriteByte('\n')
+			}
+		case blockComment:
+			if c == '*' && next == '/' {
+				state = normal
+				i++
+			} else if c == '\n' {
+				out.WriteByte('\n')
+			}
+		case str:
+			switch c {
+			case '\\':
+				i++ // skip the escaped character
+			case '"':
+				state = normal
+				out.WriteByte('"')
+			case '\n':
+				state = normal // unterminated string; let the compiler complain
+				out.WriteByte('\n')
+			}
+		}
+	}
+	return out.String()
+}
+
+// checkSource rejects forbidden constructs in a submission. It runs on the
+// raw source and again on the preprocessed source, so macros can't assemble
+// a forbidden task name.
+func checkSource(src string) error {
+	clean := stripCommentsAndStrings(src)
+	if includeRe.MatchString(clean) {
+		return errors.New("`include is not allowed in submissions")
+	}
+	if m := forbiddenTaskRe.FindStringSubmatch(clean); m != nil {
+		return fmt.Errorf("system task %s is not allowed in submissions", m[1])
+	}
+	return nil
+}
+
+// screenSubmission checks the raw code, then the code as the preprocessor
+// expands it inside the sandbox.
+func screenSubmission(j job, code string) *Result {
+	if err := checkSource(code); err != nil {
+		return &Result{Status: "Compile Error", Error: err.Error()}
+	}
+	pp := j.run(compileLimit, "iverilog", "-E", "-o", "/dev/stdout", "code.v")
+	if pp.timedOut(compileLimit) {
+		return &Result{Status: "Compile Error", Error: "Preprocessing timed out (code too large or complex)"}
+	}
+	if pp.exitCode != 0 {
+		return &Result{Status: "Compile Error", Error: cleanPaths(pp.stderr, j)}
+	}
+	if len(pp.stdout) >= maxOutputBytes {
+		return &Result{Status: "Compile Error", Error: "Preprocessed source is too large"}
+	}
+	if err := checkSource(pp.stdout); err != nil {
+		return &Result{Status: "Compile Error", Error: err.Error()}
+	}
+	return nil
+}
+
+func cleanPaths(s string, j job) string {
+	return strings.ReplaceAll(s, j.dir()+"/", "")
+}
+
+// ── public API ────────────────────────────────────────────────────────────
+
+// Elaborate runs a Yosys check and iverilog -t null elaboration (parsing,
+// syntax and semantic checks, no simulation). Used by the /run endpoint.
+func Elaborate(code string, workerName string) Result {
+	j, err := newJob(workerName, map[string]string{"code.v": code})
+	if err != nil {
+		return Result{Status: "Internal Error", Error: "Failed to prepare the sandbox", Output: "null"}
+	}
+	defer j.cleanup()
+
+	if r := screenSubmission(j, code); r != nil {
+		return *r
 	}
 
 	// ── Step 1: Yosys check (better error messages than iverilog) ──
-	yosysCtx, yosysCancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer yosysCancel()
-
-	yosysCmd := exec.CommandContext(yosysCtx, "docker", "exec", workerName,
-		"yosys", "-q", "-p", "read_verilog "+codepath+"; hierarchy -auto-top; proc; check",
-	)
-
-	var yosysStdout, yosysStderr bytes.Buffer
-	yosysCmd.Stdout = &yosysStdout
-	yosysCmd.Stderr = &yosysStderr
-
-	if err := yosysCmd.Run(); err != nil {
-		if yosysCtx.Err() == context.DeadlineExceeded {
-			return Result{Status: "Compile Error", Error: "Elaboration timed out (code too large or complex)"}
-		}
-		// Yosys outputs errors to stderr — extract the useful lines
-		errOutput := yosysStderr.String()
-		cleanError := strings.ReplaceAll(errOutput, tempDir+"/", "")
-		// Filter to only show lines with ERROR or the actual error message
-		lines := strings.Split(cleanError, "\n")
+	ys := j.run(compileLimit, "yosys", "-q", "-p", "read_verilog code.v; hierarchy -auto-top; proc; check")
+	if ys.timedOut(compileLimit) {
+		return Result{Status: "Compile Error", Error: "Elaboration timed out (code too large or complex)"}
+	}
+	if ys.exitCode != 0 {
+		cleanError := cleanPaths(ys.stderr, j)
 		var errorLines []string
-		for _, line := range lines {
+		for _, line := range strings.Split(cleanError, "\n") {
 			trimmed := strings.TrimSpace(line)
 			if trimmed == "" {
 				continue
@@ -101,30 +407,17 @@ func Elaborate(code string, workerName string) Result {
 		if len(errorLines) == 0 {
 			errorLines = []string{cleanError}
 		}
-		return Result{
-			Status: "Compile Error",
-			Error:  strings.Join(errorLines, "\n"),
-		}
+		return Result{Status: "Compile Error", Error: strings.Join(errorLines, "\n")}
 	}
 
 	// ── Step 2: iverilog -Wall for additional warnings (implicit nets, etc.) ──
-	ivCtx, ivCancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer ivCancel()
-
-	ivCmd := exec.CommandContext(ivCtx, "docker", "exec", workerName, "iverilog", "-Wall", "-t", "null", codepath)
-
-	var ivErr bytes.Buffer
-	ivCmd.Stderr = &ivErr
-
-	_ = ivCmd.Run() // ignore exit code — we already know syntax is OK from Yosys
-
-	// Check for warnings from iverilog
-	if warnings := strings.TrimSpace(ivErr.String()); warnings != "" {
-		cleanWarnings := strings.ReplaceAll(warnings, tempDir+"/", "")
+	iv := j.run(compileLimit, "iverilog", "-Wall", "-t", "null", "code.v")
+	// Exit code is ignored: Yosys already confirmed the syntax is OK.
+	if warnings := strings.TrimSpace(iv.stderr); warnings != "" && !iv.timedOut(compileLimit) {
 		return Result{
 			Status: "Warning",
 			Output: "Design elaborated with warnings.",
-			Error:  cleanWarnings,
+			Error:  cleanPaths(warnings, j),
 		}
 	}
 
@@ -135,109 +428,76 @@ func Elaborate(code string, workerName string) Result {
 }
 
 func Evaluate(code string, testbench string, workerName string) Result {
-	// Validate workerName to prevent command injection
-	if !validWorkerName.MatchString(workerName) {
-		return Result{Status: "Internal Error", Error: "Invalid worker name"}
-	}
-
-	tempDir, err := os.MkdirTemp("/dev/shm", "leetvari_*")
+	token, err := newPassToken()
 	if err != nil {
-		return Result{Status: "Internal Error", Error: "Failed to create the temporary directory", Output: "null"}
+		return Result{Status: "Internal Error", Error: "Failed to generate job token"}
 	}
-	defer os.RemoveAll(tempDir)
-
-	codepath := filepath.Join(tempDir, "code.v")
-	tbpath := filepath.Join(tempDir, "tb.v")
-	simpath := filepath.Join(tempDir, "sim.vvp")
-	statsPath := filepath.Join(tempDir, "stats.json")
-
-	if err := os.WriteFile(codepath, []byte(code), 0644); err != nil {
-		return Result{
-			Status: "Error in writing the code to temp file",
-			Error:  err.Error(),
-		}
+	tb, err := injectPassToken(testbench, token)
+	if err != nil {
+		return Result{Status: "Internal Error", Error: "Problem testbench is misconfigured"}
 	}
 
-	if err := os.WriteFile(tbpath, []byte(testbench), 0644); err != nil {
-		return Result{
-			Status: "Error in writing the testbench to temp file",
-			Error:  err.Error(),
-		}
+	j, err := newJob(workerName, map[string]string{"code.v": code, "tb.v": tb})
+	if err != nil {
+		return Result{Status: "Internal Error", Error: "Failed to prepare the sandbox", Output: "null"}
+	}
+	defer j.cleanup()
+
+	if r := screenSubmission(j, code); r != nil {
+		return *r
 	}
 
-	compileCtx, compileCancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer compileCancel()
-
-	cmd := exec.CommandContext(compileCtx, "docker", "exec", workerName, "iverilog", codepath, tbpath, "-o", simpath)
-
-	var compileErr bytes.Buffer
-	cmd.Stderr = &compileErr
-
-	if err := cmd.Run(); err != nil {
-		if compileCtx.Err() == context.DeadlineExceeded {
-			return Result{Status: "Compile Error", Error: "Compilation timed out (code too large or complex)"}
-		}
-		cleanError := strings.ReplaceAll(compileErr.String(), tempDir+"/", "")
-		return Result{
-			Status: "Compile Error",
-			Error:  cleanError,
-		}
-
+	comp := j.run(compileLimit, "iverilog", "-o", "sim.vvp", "code.v", "tb.v")
+	if comp.timedOut(compileLimit) {
+		return Result{Status: "Compile Error", Error: "Compilation timed out (code too large or complex)"}
+	}
+	if comp.exitCode != 0 {
+		return Result{Status: "Compile Error", Error: cleanPaths(comp.stderr, j)}
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-
-	cmd2 := exec.CommandContext(ctx, "docker", "exec", workerName, "vvp", simpath)
-
-	simOut := &bytes.Buffer{}
-	cmd2.Stdout = &limitedWriter{buf: simOut, limit: maxOutputBytes}
-
-	if err := cmd2.Run(); err != nil {
-
-		if ctx.Err() == context.DeadlineExceeded {
-			return Result{
-				Status: "Time Limit Exceeded",
-			}
-		}
-		return Result{
-			Status: "Run time error",
-			Error:  err.Error(),
-		}
-
+	// -n: a $stop in the testbench ends the run instead of opening vvp's interactive prompt.
+	sim := j.run(simLimit, "vvp", "-n", "sim.vvp")
+	if sim.timedOut(simLimit) {
+		return Result{Status: "Time Limit Exceeded"}
+	}
+	if sim.killed() {
+		return Result{Status: "Memory Limit Exceeded"}
+	}
+	if sim.exitCode != 0 {
+		return Result{Status: "Run time error", Error: cleanPaths(strings.TrimSpace(sim.stderr), j)}
 	}
 
-	logs := simOut.String()
+	// The token is never shown to the user: put the familiar marker back.
+	logs := cleanPaths(sim.stdout, j)
+	passed := strings.Contains(logs, token)
+	logs = strings.ReplaceAll(logs, token, passMarker)
 
-	if strings.Contains(logs, "LEETVARI_PASS") {
-		cleanoutput := strings.ReplaceAll(logs, tempDir+"/", "")
-		yosys_ctx, yosys_cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer yosys_cancel()
+	if !passed {
+		return Result{Status: "WRONG_ANSWER", Output: logs}
+	}
 
-		// Sanitize statsPath — ensure it doesn't contain shell metacharacters
-		safeStatsPath := filepath.Clean(statsPath)
-		yosysScript := "synth -auto-top; tee -o " + safeStatsPath + " stat -json"
+	syn := j.run(synthLimit, "yosys", "-q", "-p", "synth -auto-top; tee -o stats.json stat -json", "code.v")
+	if syn.timedOut(synthLimit) {
+		return Result{Status: "INTERNAL_ERROR", Error: "Synthesis timed out", Output: "null"}
+	}
+	if syn.exitCode != 0 {
+		return Result{Status: "INTERNAL_ERROR", Error: cleanPaths(strings.TrimSpace(syn.stderr), j), Output: "null"}
+	}
 
-		cmd3 := exec.CommandContext(yosys_ctx, "docker", "exec", workerName, "yosys", "-q", "-p", yosysScript, codepath)
+	stats := dockerExec(j.worker, j.dir(), nil, 5*time.Second, "cat", "stats.json")
+	if stats.exitCode != 0 {
+		return Result{Status: "INTERNAL_ERROR", Error: "Failed to read synthesis results"}
+	}
 
-		if err := cmd3.Run(); err != nil {
-			return Result{Status: "INTERNAL_ERROR", Error: err.Error(), Output: "null"}
-		}
+	var parsedYosys YosysJSON
+	if err := json.Unmarshal([]byte(stats.stdout), &parsedYosys); err != nil {
+		return Result{Status: "INTERNAL_ERROR", Error: "Failed to parse synthesis results"}
+	}
 
-		statsBytes, err := os.ReadFile(statsPath)
-		if err != nil {
-			return Result{Status: "INTERNAL_ERROR", Error: "Failed to read stats.json file from /dev/shm"}
-		}
-
-		var parsedYosys YosysJSON
-		if err := json.Unmarshal(statsBytes, &parsedYosys); err != nil {
-			return Result{
-				Status: "INTERNAL_ERROR",
-				Error:  "Failed to parse synthesis results",
-			}
-		}
-
-		finalMetrics := Metric{
+	return Result{
+		Status: "Accepted",
+		Output: logs,
+		Metrics: Metric{
 			Number_of_wires:            parsedYosys.Design.NumWires,
 			Number_of_wire_bits:        parsedYosys.Design.NumWireBits,
 			Number_of_public_wires:     parsedYosys.Design.NumPubWires,
@@ -246,22 +506,8 @@ func Evaluate(code string, testbench string, workerName string) Result {
 			Number_of_memory_bits:      parsedYosys.Design.NumMemoryBits,
 			Number_of_processes:        parsedYosys.Design.NumProcesses,
 			Number_of_cells:            parsedYosys.Design.NumCells,
-		}
-
-		return Result{
-			Status:  "Accepted",
-			Output:  cleanoutput,
-			Metrics: finalMetrics,
-		}
-
+		},
 	}
-
-	cleanOutput := strings.ReplaceAll(logs, tempDir+"/", "")
-	return Result{
-		Status: "WRONG_ANSWER",
-		Output: cleanOutput,
-	}
-
 }
 
 // limitedWriter caps the amount of data written to prevent memory exhaustion from
@@ -272,14 +518,15 @@ type limitedWriter struct {
 }
 
 func (lw *limitedWriter) Write(p []byte) (int, error) {
+	n := len(p)
 	remaining := lw.limit - lw.buf.Len()
 	if remaining <= 0 {
-		return len(p), nil // silently discard
+		return n, nil // silently discard
 	}
 	if len(p) > remaining {
 		p = p[:remaining]
 	}
 	lw.buf.Write(p)
-	// Return original length so exec doesn't error
-	return len(p), nil
+	// Report the full length: a short count would make exec fail with io.ErrShortWrite.
+	return n, nil
 }
