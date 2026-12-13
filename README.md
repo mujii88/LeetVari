@@ -516,7 +516,7 @@ docker build -t leetvari-sandbox .
 
 Each worker is started like this (see [`backend/scripts/start-workers.sh`](backend/scripts/start-workers.sh)):
 ```bash
-docker run -d --name leetvari-worker-1 --restart unless-stopped \
+docker run -d --name leetvari-worker-1 --restart unless-stopped --init \
   --network none --memory=256m --memory-swap=256m --cpus=1.0 --pids-limit=64 \
   --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /sandbox:rw,noexec,nosuid,size=256m,mode=1777 \
