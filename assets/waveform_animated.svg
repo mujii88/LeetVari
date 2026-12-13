@@ -81,7 +81,7 @@
   <g transform="translate(16, 21)">
     <circle cx="0" cy="0" r="4" fill="#22c55e" class="live-status"/>
     <text x="12" y="3.5" class="mono" font-size="10.5" font-weight="600" fill="#f1f5f9">
-      GTKWAVE HARDWARE TIMING STROBE · IN-RAM VCD DUMP (/dev/shm)
+      GTKWAVE HARDWARE TIMING STROBE · IN-RAM VCD DUMP (tmpfs)
     </text>
   </g>
 
@@ -269,7 +269,7 @@
       TRIGGER: <tspan fill="#38bdf8">POSEDGE clk</tspan> &#183;
       DEPTH: <tspan fill="#4ade80">256 CYCLES</tspan> &#183;
       ASSERTIONS: <tspan fill="#22c55e">0 VIOLATIONS</tspan> &#183;
-      SANDBOX: <tspan fill="#f59e0b">RAM /dev/shm</tspan>
+      SANDBOX: <tspan fill="#f59e0b">RAM tmpfs</tspan>
     </text>
   </g>
 

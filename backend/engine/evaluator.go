@@ -331,10 +331,33 @@ func stripCommentsAndStrings(src string) string {
 	return out.String()
 }
 
+var moduleDeclRe = regexp.MustCompile(`\b(?:macro)?module\s+\\?([A-Za-z_][A-Za-z0-9_$]*)`)
+
+// testbenchScopes returns the names a design could use for an upward
+// hierarchical reference into the testbench (e.g. `tb_problem.errors = 0`):
+// "tb" plus every module the testbench declares.
+func testbenchScopes(testbench string) []string {
+	names := []string{"tb"}
+	for _, m := range moduleDeclRe.FindAllStringSubmatch(stripCommentsAndStrings(testbench), -1) {
+		names = append(names, m[1])
+	}
+	return names
+}
+
+// hierRefRe matches `<scope>.` for any of the given scope names, including
+// the escaped-identifier form `\<scope> .`.
+func hierRefRe(scopes []string) *regexp.Regexp {
+	quoted := make([]string, len(scopes))
+	for i, s := range scopes {
+		quoted[i] = regexp.QuoteMeta(s)
+	}
+	return regexp.MustCompile(`(?:^|[^A-Za-z0-9_$])\\?(` + strings.Join(quoted, "|") + `)\s*\.`)
+}
+
 // checkSource rejects forbidden constructs in a submission. It runs on the
 // raw source and again on the preprocessed source, so macros can't assemble
-// a forbidden task name.
-func checkSource(src string) error {
+// a forbidden task name or testbench reference.
+func checkSource(src string, tbScopes []string) error {
 	clean := stripCommentsAndStrings(src)
 	if includeRe.MatchString(clean) {
 		return errors.New("`include is not allowed in submissions")
@@ -342,13 +365,16 @@ func checkSource(src string) error {
 	if m := forbiddenTaskRe.FindStringSubmatch(clean); m != nil {
 		return fmt.Errorf("system task %s is not allowed in submissions", m[1])
 	}
+	if m := hierRefRe(tbScopes).FindStringSubmatch(clean); m != nil {
+		return fmt.Errorf("hierarchical references into the testbench (%s.) are not allowed in submissions", m[1])
+	}
 	return nil
 }
 
 // screenSubmission checks the raw code, then the code as the preprocessor
 // expands it inside the sandbox.
-func screenSubmission(j job, code string) *Result {
-	if err := checkSource(code); err != nil {
+func screenSubmission(j job, code string, tbScopes []string) *Result {
+	if err := checkSource(code, tbScopes); err != nil {
 		return &Result{Status: "Compile Error", Error: err.Error()}
 	}
 	pp := j.run(compileLimit, "iverilog", "-E", "-o", "/dev/stdout", "code.v")
@@ -361,7 +387,7 @@ func screenSubmission(j job, code string) *Result {
 	if len(pp.stdout) >= maxOutputBytes {
 		return &Result{Status: "Compile Error", Error: "Preprocessed source is too large"}
 	}
-	if err := checkSource(pp.stdout); err != nil {
+	if err := checkSource(pp.stdout, tbScopes); err != nil {
 		return &Result{Status: "Compile Error", Error: err.Error()}
 	}
 	return nil
@@ -382,7 +408,7 @@ func Elaborate(code string, workerName string) Result {
 	}
 	defer j.cleanup()
 
-	if r := screenSubmission(j, code); r != nil {
+	if r := screenSubmission(j, code, testbenchScopes("")); r != nil {
 		return *r
 	}
 
@@ -443,7 +469,7 @@ func Evaluate(code string, testbench string, workerName string) Result {
 	}
 	defer j.cleanup()
 
-	if r := screenSubmission(j, code); r != nil {
+	if r := screenSubmission(j, code, testbenchScopes(testbench)); r != nil {
 		return *r
 	}
 

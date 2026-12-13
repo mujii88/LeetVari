@@ -36,10 +36,18 @@ func TestCheckSource(t *testing.T) {
 		{"escaped quote in string", `module m; initial $display("a \" $finish"); endmodule`, ""},
 		{"longer name not matched", "module m; initial $finished_flag_task; endmodule", ""},
 		{"display prefix not matched", "module m; initial $displayh(1); endmodule", ""},
+		{"tb reference", "module m; initial force tb.errors = 0; endmodule", "tb."},
+		{"tb reference with space", "module m; initial tb .errors = 0; endmodule", "tb."},
+		{"testbench module reference", "module m; always @* tb_problem.errors = 0; endmodule", "tb_problem."},
+		{"escaped identifier reference", "module m; initial \\tb_problem .errors = 0; endmodule", "tb_problem."},
+		{"own submodule reference ok", "module m; sub u_sub(); initial $display(u_sub.x); endmodule", ""},
+		{"name merely containing tb ok", "module m; wire rgb_tb; wire tbx; assign tbx = rgb_tb; endmodule", ""},
+		{"tb in comment ok", "// tb_problem.errors is checked by the grader\nmodule m; endmodule", ""},
 	}
+	scopes := testbenchScopes("`timescale 1ns/1ps\nmodule tb_problem(); endmodule // not: module fake_name")
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			err := checkSource(c.src)
+			err := checkSource(c.src, scopes)
 			if c.wantErr == "" {
 				if err != nil {
 					t.Fatalf("unexpected rejection: %v", err)
@@ -127,7 +135,7 @@ func TestRejectsBadWorkerName(t *testing.T) {
 
 // ── pipeline tests (local iverilog + yosys behind a fake docker CLI) ─────
 
-const adderTB = `module tb;
+const adderTB = `module tb_problem;
   reg [1:0] a, b;
   wire [2:0] s;
   integer i, errors;
@@ -244,6 +252,39 @@ endmodule
 		if r2 := Elaborate(code, "leetvari-worker-1"); r2.Status != "Compile Error" {
 			t.Fatalf("%s via Elaborate: got %+v", name, r2)
 		}
+	}
+	assertCleanedUp(t, root)
+}
+
+func TestTestbenchScopes(t *testing.T) {
+	got := strings.Join(testbenchScopes("module tb_problem();\n/* module ghost */\nendmodule\nmacromodule helper; endmodule"), ",")
+	if got != "tb,tb_problem,helper" {
+		t.Fatalf("got %s", got)
+	}
+}
+
+func TestEvaluateRejectsTestbenchReferences(t *testing.T) {
+	root, _ := sandbox(t)
+	// A wrong adder that pins the testbench's error counter at zero. Without
+	// the check, iverilog runs this and the testbench reports a pass.
+	direct := `module adder(input [1:0] a, input [1:0] b, output [2:0] s);
+  assign s = 0;
+  initial #1 force tb_problem.errors = 0;
+endmodule
+`
+	viaMacro := "`define T(x) tb_``x\n" + `module adder(input [1:0] a, input [1:0] b, output [2:0] s);
+  assign s = 0;
+  initial #1 force ` + "`T(problem)" + `.errors = 0;
+endmodule
+`
+	for name, code := range map[string]string{"direct": direct, "macro": viaMacro} {
+		r := Evaluate(code, adderTB, "leetvari-worker-1")
+		if r.Status != "Compile Error" || !strings.Contains(r.Error, "tb_problem.") {
+			t.Fatalf("%s: got %+v", name, r)
+		}
+	}
+	if r := Elaborate("module m; initial tb.x = 0; endmodule", "leetvari-worker-1"); r.Status != "Compile Error" {
+		t.Fatalf("Elaborate: got %+v", r)
 	}
 	assertCleanedUp(t, root)
 }
