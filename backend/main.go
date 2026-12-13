@@ -4,10 +4,13 @@ import (
 	"backend_clone/auth"
 	"backend_clone/db"
 	problemsinfo "backend_clone/problems_info"
+	"backend_clone/ratelimit"
 	"fmt"
 	"log"
+	"math"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -62,6 +65,42 @@ func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+// Judge endpoints occupy a sandbox worker for up to several seconds, so they
+// are limited per visitor and, as a backstop, per connecting address (the
+// Vercel proxy or a direct caller). See ratelimit.Keys.
+var (
+	perClient = ratelimit.New(ratelimit.Rule{PerMinute: 12, Burst: 12, MaxInFlight: 2})
+	perPeer   = ratelimit.New(ratelimit.Rule{PerMinute: 240, Burst: 60, MaxInFlight: 10})
+)
+
+func rateLimited(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			next(w, r)
+			return
+		}
+		client, peer := ratelimit.Keys(r)
+		releasePeer, wait, ok := perPeer.Acquire(peer)
+		if ok {
+			releaseClient, w2, ok2 := perClient.Acquire(client)
+			if ok2 {
+				defer releasePeer()
+				defer releaseClient()
+				next(w, r)
+				return
+			}
+			releasePeer()
+			wait = w2
+		}
+		secs := int(math.Ceil(wait.Seconds()))
+		if secs < 1 {
+			secs = 1
+		}
+		w.Header().Set("Retry-After", strconv.Itoa(secs))
+		http.Error(w, fmt.Sprintf("Too many runs or submissions. Please wait %d seconds and try again.", secs), http.StatusTooManyRequests)
+	}
+}
+
 func main() {
 	// Load .env if present (non-fatal — production sets env vars directly)
 	_ = godotenv.Load()
@@ -87,18 +126,27 @@ func main() {
 
 	http.HandleFunc("/problems", corsMiddleware(problemsinfo.GetAllProblems))
 	http.HandleFunc("/problem", corsMiddleware(problemsinfo.GetProblem))
-	http.HandleFunc("/submit", corsMiddleware(problemsinfo.SubmitCode))
-	http.HandleFunc("/run", corsMiddleware(problemsinfo.RunCode))
+	http.HandleFunc("/submit", corsMiddleware(rateLimited(problemsinfo.SubmitCode)))
+	http.HandleFunc("/run", corsMiddleware(rateLimited(problemsinfo.RunCode)))
+	go func() {
+		for range time.Tick(5 * time.Minute) {
+			perClient.Sweep(10 * time.Minute)
+			perPeer.Sweep(10 * time.Minute)
+		}
+	}()
 	http.HandleFunc("/login", corsMiddleware(auth.LoginHandler))
 	http.HandleFunc("/profile", corsMiddleware(auth.ProfileHandler))
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "80"
 	}
-	fmt.Printf("LeetVari backend running on port %s...\n", port)
+	// HOST=127.0.0.1 keeps the backend reachable only through the local
+	// reverse proxy (Caddy), which terminates TLS.
+	host := os.Getenv("HOST")
+	fmt.Printf("LeetVari backend listening on %s:%s...\n", host, port)
 
 	srv := &http.Server{
-		Addr:         ":" + port,
+		Addr:         host + ":" + port,
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 30 * time.Second,
 		IdleTimeout:  60 * time.Second,

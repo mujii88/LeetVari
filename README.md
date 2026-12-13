@@ -564,6 +564,9 @@ JWT_SECRET=your_super_secret_jwt_key_at_least_32_characters_long
 GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
 FRONTEND_ORIGIN=http://localhost:3000
 PORT=8080
+# Optional: interface to bind. Leave empty for all interfaces; use
+# 127.0.0.1 in production so only the local reverse proxy can reach it.
+HOST=
 ```
 
 **`frontend/.env.local`**
@@ -571,6 +574,27 @@ PORT=8080
 NEXT_PUBLIC_API_URL=http://localhost:8080
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
 ```
+
+</details>
+
+<details>
+<summary><b>🌐 Production deployment (HTTPS, rate limits)</b></summary>
+<br/>
+
+The hosted site runs the backend as an unprivileged `leetvari` user (in the `docker` group) bound to `HOST=127.0.0.1`, behind [Caddy](https://caddyserver.com), which obtains a Let's Encrypt certificate and forwards requests:
+
+```caddy
+api.example.com {
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy 127.0.0.1:8080 {
+		header_up X-Forwarded-For "{http.request.header.X-Forwarded-For}, {http.request.remote.host}"
+	}
+}
+```
+
+`/run` and `/submit` are rate-limited per visitor: 12 per minute, at most 2 at a time, answered with HTTP 429 and `Retry-After` beyond that. The backend takes the last `X-Forwarded-For` entry (the address that connected to Caddy) as the connecting peer. For requests proxied by Vercel (`X-Vercel-Id` present) it uses the entry before that as the visitor. A wider per-peer limit (240 per minute, 10 at a time) caps the Vercel proxy and anyone who forges those headers. Both endpoints reject request bodies over 1 MB.
 
 </details>
 

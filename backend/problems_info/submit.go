@@ -221,6 +221,7 @@ func RunCode(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req RunRequest
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20) // 1 MB limit
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request", http.StatusBadRequest)
 		return

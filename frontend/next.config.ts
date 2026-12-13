@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: "http://20.215.190.250/:path*",
+        destination: "https://20-215-190-250.sslip.io/:path*",
       },
     ];
   },
